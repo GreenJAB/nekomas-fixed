@@ -32,6 +32,8 @@
     "defaultRequire": 1
   },
   "mixins": [
+    "AtlasManagerMixin",
+    "BannerRendererMixin",
     "IllagerModelMixin"
   ]
 }
