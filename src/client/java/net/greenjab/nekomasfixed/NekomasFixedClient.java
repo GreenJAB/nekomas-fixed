@@ -21,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class NekomasFixedClient implements ClientModInitializer {
     public static final ResourceLocation WILDFIRE_TRIDENT_IN_HAND = NekomasFixed.id("item/wildfire_trident_in_hand");
+    public static final ResourceLocation SLINGSHOT_PULLING = NekomasFixed.id("item/slingshot_pulling");
 
     @Override
     public void onInitializeClient() {
@@ -56,8 +57,13 @@ public class NekomasFixedClient implements ClientModInitializer {
                 (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
         ItemPropertiesAccessor.invokeRegister(ItemRegistry.WILDFIRE_TRIDENT, ResourceLocation.withDefaultNamespace("throwing"),
                 (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+        ItemPropertiesAccessor.invokeRegister(ItemRegistry.SLINGSHOT, ResourceLocation.withDefaultNamespace("pulling"),
+                (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+        ItemPropertiesAccessor.invokeRegister(ItemRegistry.SLINGSHOT, ResourceLocation.withDefaultNamespace("pull"),
+                (stack, level, entity, seed) -> entity != null && entity.getUseItem() == stack
+                        ? (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / 10.0F : 0.0F);
         BuiltinItemRendererRegistry.INSTANCE.register(ItemRegistry.WILDFIRE_SHIELD, new WildfireShieldModelRenderer());
         BuiltinItemRendererRegistry.INSTANCE.register(ItemRegistry.WILDFIRE_TRIDENT, new WildfireTridentModelRenderer());
-        ModelLoadingPlugin.register(context -> context.addModels(WILDFIRE_TRIDENT_IN_HAND));
+        ModelLoadingPlugin.register(context -> context.addModels(WILDFIRE_TRIDENT_IN_HAND, SLINGSHOT_PULLING));
     }
 }
