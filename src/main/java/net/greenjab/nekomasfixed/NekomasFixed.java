@@ -62,6 +62,7 @@ public class NekomasFixed implements ModInitializer {
         ItemRegistry.registerItems();
         VillagerRegistry.registerVillagers();
         ItemRegistry.DYED_BRUSHES.values().forEach(brush -> DispenserBlock.registerBehavior(brush, new DyedBrushBehaviour()));
+        DispenserBlock.registerProjectileBehavior(ItemRegistry.TIPPED_ARROW_CUSTOM);
         ScreenHandlerRegistry.registerScreenHandlers();
         EntityTypeRegistry.registerEntityType();
         BiomeAdditions.addSpawns();

@@ -138,6 +138,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         getOrCreateTagBuilder(ItemTags.CHEST_ARMOR).add(BuiltInRegistries.ITEM.getKey(ItemRegistry.TURTLE_CHESTPLATE));
         getOrCreateTagBuilder(ItemTags.LEG_ARMOR).add(BuiltInRegistries.ITEM.getKey(ItemRegistry.TURTLE_LEGGINGS));
         getOrCreateTagBuilder(ItemTags.FOOT_ARMOR).add(BuiltInRegistries.ITEM.getKey(ItemRegistry.TURTLE_BOOTS));
+        getOrCreateTagBuilder(ItemTags.ARROWS)
+                .add(BuiltInRegistries.ITEM.getKey(ItemRegistry.TIPPED_ARROW_CUSTOM));
         // Slingshot: supported projectile set (1.21.1 has no copper/resin nuggets).
         getOrCreateTagBuilder(ModTags.SLINGSHOT_PROJECTILES)
                 .add(BuiltInRegistries.ITEM.getKey(Items.GOLD_NUGGET))

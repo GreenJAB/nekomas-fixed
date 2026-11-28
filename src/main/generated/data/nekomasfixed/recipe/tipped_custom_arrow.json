@@ -1,0 +1,12 @@
+{
+  "type": "nekomasfixed:tipped_custom_arrow",
+  "arrow": {
+    "item": "minecraft:arrow"
+  },
+  "potion": {
+    "item": "minecraft:potion"
+  },
+  "result": {
+    "id": "nekomasfixed:tipped_arrow_custom"
+  }
+}

@@ -190,6 +190,9 @@ public class ModModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators generator) {
         ItemRegistry.DYED_BRUSHES.values().forEach(brush -> generator.generateFlatItem(brush, ModelTemplates.FLAT_ITEM));
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ItemRegistry.TIPPED_ARROW_CUSTOM),
+                TextureMapping.layered(NekomasFixed.id("item/custom_tipped_arrow_base"), NekomasFixed.id("item/custom_tipped_arrow_head")),
+                generator.output);
         ItemRegistry.FLOWER_CROWNS.values().forEach(crown -> generator.generateFlatItem(crown, ModelTemplates.FLAT_ITEM));
         ItemRegistry.GOAT_HORN_HELMETS.values().forEach(helmet -> generator.generateArmorTrims((ArmorItem) helmet));
         generator.generateFlatItem(ItemRegistry.BOAT_UPGRADE_TEMPLATE, ModelTemplates.FLAT_ITEM);

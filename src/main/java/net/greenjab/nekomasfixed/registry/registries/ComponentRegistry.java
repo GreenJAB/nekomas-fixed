@@ -5,6 +5,7 @@ import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
 import net.greenjab.nekomasfixed.registry.other.ComboComponent;
 import net.greenjab.nekomasfixed.registry.other.StoredTimeComponent;
+import net.greenjab.nekomasfixed.registry.other.TippedArrowCustomComponent;
 import net.greenjab.nekomasfixed.util.BannerEffects;
 import net.greenjab.nekomasfixed.util.EchoingLayer;
 import net.minecraft.core.Registry;
@@ -48,6 +49,11 @@ public class ComponentRegistry {
             "echoing_layers", builder -> builder
                     .persistent(EchoingLayer.CODEC.listOf(1, NekomasFixed.ECHOING_LAYER_LIMIT))
                     .networkSynchronized(EchoingLayer.PACKET_CODEC.apply(ByteBufCodecs.list()))
+                    .cacheEncoding());
+    public static final DataComponentType<TippedArrowCustomComponent> TIPPED_POTION_CONTENTS = register(
+            "tipped_potion_contents", builder -> builder
+                    .persistent(TippedArrowCustomComponent.CODEC)
+                    .networkSynchronized(TippedArrowCustomComponent.PACKET_CODEC)
                     .cacheEncoding());
     public static final List<Boolean> DEFAULT_SHERD_GLOW_OVERRIDES = List.of(false, false, false, false);
 

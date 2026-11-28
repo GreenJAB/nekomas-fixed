@@ -36,6 +36,7 @@
     "PistonBaseBlockMixin",
     "PlayerMixin",
     "PoiTypesMixin",
+    "ResultSlotMixin",
     "RedStoneWireBlockMixin",
     "ServerLevelMixin",
     "SheepMixin",

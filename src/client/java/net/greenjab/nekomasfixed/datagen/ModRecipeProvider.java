@@ -3,6 +3,7 @@ package net.greenjab.nekomasfixed.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.greenjab.nekomasfixed.NekomasFixed;
+import net.greenjab.nekomasfixed.registry.recipe.CustomTippedArrowRecipe;
 import net.greenjab.nekomasfixed.registry.recipe.KilnRecipe;
 import net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingFadeRecipe;
 import net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingPigmentRecipe;
@@ -415,6 +416,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         generateFlowerCrowns(output);
         generateTurtleRecipes(output);
         generateSlingshotRecipe(output);
+        generateTippedArrowRecipe(output);
         generateSickleRecipes(output);
         generateNautilusRecipes(output);
         generatePyrotechnicsRecipe(output);
@@ -586,6 +588,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .define('$', Items.LEATHER)
                 .unlockedBy("has_leather", has(Items.LEATHER))
                 .save(output, NekomasFixed.id("slingshot"));
+    }
+
+    private void generateTippedArrowRecipe(RecipeOutput output) {
+        ResourceLocation id = NekomasFixed.id("tipped_custom_arrow");
+        output.accept(id,
+                new CustomTippedArrowRecipe(Ingredient.of(Items.ARROW), Ingredient.of(Items.POTION), new ItemStack(ItemRegistry.TIPPED_ARROW_CUSTOM)),
+                output.advancement()
+                        .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))
+                        .addCriterion("has_arrow", has(Items.ARROW))
+                        .addCriterion("has_potion", has(Items.POTION))
+                        .rewards(AdvancementRewards.Builder.recipe(id))
+                        .requirements(AdvancementRequirements.Strategy.OR)
+                        .build(NekomasFixed.id("recipes/misc/tipped_custom_arrow")));
     }
 
     private void generateSickleRecipes(RecipeOutput output) {

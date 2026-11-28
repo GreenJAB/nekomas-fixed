@@ -4,13 +4,16 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.greenjab.nekomasfixed.mixin.client.ItemPropertiesAccessor;
 import net.greenjab.nekomasfixed.registries.ModBlockEntityRendererRegistry;
 import net.greenjab.nekomasfixed.registries.ModEntityRendererRegistry;
 import net.greenjab.nekomasfixed.render.entity.WildfireShieldModelRenderer;
 import net.greenjab.nekomasfixed.render.entity.WildfireTridentModelRenderer;
+import net.greenjab.nekomasfixed.registry.other.TippedArrowCustomComponent;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ClamStateProperty;
+import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ScreenHandlerRegistry;
 import net.greenjab.nekomasfixed.screen.KilnScreen;
@@ -28,6 +31,10 @@ public class NekomasFixedClient implements ClientModInitializer {
         ClientSyncHandler.init();
         MenuScreens.register(ScreenHandlerRegistry.KILN, KilnScreen::new);
         MenuScreens.register(ScreenHandlerRegistry.PYROTECHNICS, PyrotechnicsTableScreen::new);
+        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
+            TippedArrowCustomComponent component = stack.get(ComponentRegistry.TIPPED_POTION_CONTENTS);
+            return tintIndex == 1 && component != null ? component.getColor() : -1;
+        }, ItemRegistry.TIPPED_ARROW_CUSTOM);
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.BAOBAB_SAPLING, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.BAOBAB_FRUIT, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.GHOST_PEPPER_SHRUB, RenderType.cutout());
