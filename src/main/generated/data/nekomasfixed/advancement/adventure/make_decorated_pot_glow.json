@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft:adventure/craft_decorated_pot_using_only_sherds",
+  "criteria": {
+    "make_decorated_pot_glow": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "minecraft:decorated_pot"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:glow_ink_sac"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nekomasfixed.adventure.make_decorated_pot_glow.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:pot_decorations": [
+          "minecraft:brick",
+          "minecraft:heart_pottery_sherd",
+          "minecraft:brick",
+          "minecraft:explorer_pottery_sherd"
+        ],
+        "nekomasfixed:sherd_glow_overrides": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "count": 1,
+      "id": "minecraft:decorated_pot"
+    },
+    "title": {
+      "translate": "advancements.nekomasfixed.adventure.make_decorated_pot_glow.title"
+    }
+  },
+  "requirements": [
+    [
+      "make_decorated_pot_glow"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

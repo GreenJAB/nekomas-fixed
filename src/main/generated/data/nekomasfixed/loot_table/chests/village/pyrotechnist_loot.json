@@ -99,5 +99,6 @@
         "min": 1.0
       }
     }
-  ]
+  ],
+  "random_sequence": "nekomasfixed:chests/village/pyrotechnist_loot"
 }

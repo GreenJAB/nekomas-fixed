@@ -4,12 +4,19 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.recipe.KilnRecipe;
+import net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingFadeRecipe;
+import net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingPigmentRecipe;
+import net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingTwinkleRecipe;
+import net.greenjab.nekomasfixed.registry.recipe.SmithingGlowingRecipe;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.util.AllDyes;
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
 import net.greenjab.nekomasfixed.util.BoatWoods;
 import net.greenjab.nekomasfixed.util.ModTags;
+import net.minecraft.advancements.AdvancementRequirements;
+import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.*;
@@ -20,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
@@ -413,6 +421,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         generateKilnRecipes(output);
         generateBoatRecipes(output);
         generateWildfireRecipes(output);
+        generateSmithingEffects(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ItemRegistry.CLEAR_ITEM_FRAME)
+                .requires(Items.ITEM_FRAME).requires(Items.PHANTOM_MEMBRANE)
+                .unlockedBy("has_phantom_membrane", has(Items.PHANTOM_MEMBRANE))
+                .save(output);
 
         for (AllDyes dye : AllDyes.values()) {
             Item dyeItem = dyeItem(dye);
@@ -502,6 +515,29 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                                 Ingredient.of(ItemRegistry.NETHER_HEART), RecipeCategory.COMBAT, crown)
                         .unlocks(getHasName(crownTemplate), has(crownTemplate))
                         .save(output, NekomasFixed.id(getItemName(crown) + "_smithing")));
+    }
+
+    private void generateSmithingEffects(RecipeOutput output) {
+        Ingredient echoShard = Ingredient.of(Items.ECHO_SHARD);
+        Ingredient armor = Ingredient.of(ItemTags.TRIMMABLE_ARMOR);
+        smithingEffect(output, "glowing_smithing", Items.GLOW_INK_SAC,
+                new SmithingGlowingRecipe(Ingredient.of(Items.GLOW_INK_SAC), armor, Ingredient.of(Items.GLOW_INK_SAC)));
+        smithingEffect(output, "echoing_fade_smithing", Items.ECHO_SHARD,
+                new SmithingEchoingFadeRecipe(echoShard, armor, Ingredient.of(Items.PHANTOM_MEMBRANE)));
+        smithingEffect(output, "echoing_pigment_smithing", Items.ECHO_SHARD,
+                new SmithingEchoingPigmentRecipe(echoShard, armor, Ingredient.of(ItemTags.TRIM_MATERIALS)));
+        smithingEffect(output, "echoing_twinkle_smithing", Items.ECHO_SHARD,
+                new SmithingEchoingTwinkleRecipe(echoShard, armor, Ingredient.of(Items.GLOW_INK_SAC)));
+    }
+
+    private void smithingEffect(RecipeOutput output, String rid, Item unlock, Recipe<?> recipe) {
+        ResourceLocation id = NekomasFixed.id(rid);
+        output.accept(id, recipe, output.advancement()
+                .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))
+                .addCriterion("has_" + BuiltInRegistries.ITEM.getKey(unlock).getPath(), has(unlock))
+                .rewards(AdvancementRewards.Builder.recipe(id))
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .build(NekomasFixed.id("recipes/decorations/" + rid)));
     }
 
     private void generateBoatRecipes(RecipeOutput output) {

@@ -20,5 +20,6 @@
         "min": 2.0
       }
     }
-  ]
+  ],
+  "random_sequence": "nekomasfixed:chests/village/pyrotechnist_dispenser"
 }

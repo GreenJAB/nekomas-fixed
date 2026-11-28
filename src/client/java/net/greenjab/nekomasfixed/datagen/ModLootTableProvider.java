@@ -2,7 +2,9 @@ package net.greenjab.nekomasfixed.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
+import net.greenjab.nekomasfixed.registry.block.BaobabFruitBlock;
 import net.greenjab.nekomasfixed.registry.block.GhostPepperShrubBlock;
+import net.greenjab.nekomasfixed.registry.block.MelonBlock;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
@@ -13,12 +15,16 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.storage.loot.IntRange;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -26,12 +32,15 @@ import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
+import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 
 /**
  * Generates the colour-suite block loot tables.
@@ -45,6 +54,11 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
 
     private static boolean isModBlock(Block block) {
         return BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("nekomasfixed");
+    }
+
+    @Override
+    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+        super.generate((key, table) -> output.accept(key, table.setRandomSequence(key.location())));
     }
 
     @Override
@@ -97,16 +111,11 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
                 .filter(ModLootTableProvider::isModBlock)
                 .forEach(this::dropSelf);
 
-        // Baobab wood-family self-drop blocks (baobab_fruit has a custom fortune/
-        // alternatives loot, and the boats are items, so both stay hand-written).
-        // The slab drops 2 in the double (stacked) state.
         this.dropSelf(BlockRegistry.BAOBAB_BUTTON);
         this.dropSelf(BlockRegistry.BAOBAB_DOOR);
         this.dropSelf(BlockRegistry.BAOBAB_FENCE);
         this.dropSelf(BlockRegistry.BAOBAB_FENCE_GATE);
         this.dropSelf(BlockRegistry.BAOBAB_HANGING_SIGN);
-        // baobab_leaves has bespoke shears/silk-touch/fortune loot (drops sapling/
-        // stick), and baobab_fruit/boats are bespoke too, so ALL three stay hand-written.
         this.dropSelf(BlockRegistry.BAOBAB_LOG);
         this.dropSelf(BlockRegistry.BAOBAB_WOOD);
         this.dropSelf(BlockRegistry.STRIPPED_BAOBAB_LOG);
@@ -188,6 +197,32 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         this.add(BlockRegistry.NAUTILUS_BLOCK, nautilusDrop(BlockRegistry.NAUTILUS_BLOCK, ItemRegistry.NAUTILUS_BLOCK));
         this.add(BlockRegistry.ZOMBIE_NAUTILUS_BLOCK, nautilusDrop(BlockRegistry.ZOMBIE_NAUTILUS_BLOCK, ItemRegistry.ZOMBIE_NAUTILUS_BLOCK));
         this.add(BlockRegistry.CORAL_NAUTILUS_BLOCK, nautilusDrop(BlockRegistry.CORAL_NAUTILUS_BLOCK, ItemRegistry.CORAL_NAUTILUS_BLOCK));
+
+        this.add(BlockRegistry.BAOBAB_LEAVES, createLeavesDrops(BlockRegistry.BAOBAB_LEAVES, BlockRegistry.BAOBAB_SAPLING, 0.1F, 0.133F, 0.166F, 0.2F));
+        LootItemCondition.Builder ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(BlockRegistry.BAOBAB_FRUIT)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BaobabFruitBlock.AGE, 1));
+        this.add(BlockRegistry.BAOBAB_FRUIT, this.applyExplosionDecay(BlockRegistry.BAOBAB_FRUIT, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .add(LootItem.lootTableItem(ItemRegistry.BAOBAB_FRUIT).when(ripe)
+                                .otherwise(LootItem.lootTableItem(ItemRegistry.BAOBAB_SEEDS))))
+                .withPool(LootPool.lootPool()
+                        .when(ripe)
+                        .add(LootItem.lootTableItem(ItemRegistry.BAOBAB_SEEDS)
+                                .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 2))))));
+        StatePropertiesPredicate.Builder whole = StatePropertiesPredicate.Builder.properties();
+        for (BooleanProperty corner : new BooleanProperty[]{MelonBlock.CORNER_1, MelonBlock.CORNER_2, MelonBlock.CORNER_3, MelonBlock.CORNER_4,
+                MelonBlock.CORNER_5, MelonBlock.CORNER_6, MelonBlock.CORNER_7, MelonBlock.CORNER_8}) {
+            whole.hasProperty(corner, true);
+        }
+        this.add(BlockRegistry.GLISTERING_MELON, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .add(LootItem.lootTableItem(BlockRegistry.GLISTERING_MELON)
+                                .when(this.hasSilkTouch())
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(BlockRegistry.GLISTERING_MELON).setProperties(whole))
+                                .otherwise(this.applyExplosionDecay(BlockRegistry.GLISTERING_MELON, LootItem.lootTableItem(Items.GLISTERING_MELON_SLICE)
+                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 7)))
+                                        .apply(ApplyBonusCount.addUniformBonusCount(fortune))
+                                        .apply(LimitCount.limitCount(IntRange.upperBound(9))))))));
     }
 
     // One age-gated pepper pool: uniform count [min, max] plus the Fortune uniform-bonus roll.

@@ -33,7 +33,8 @@ public class ModChestLootTableProvider extends SimpleFabricLootTableProvider {
     }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> exporter) {
+        BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output = (key, table) -> exporter.accept(key, table.setRandomSequence(key.location()));
         output.accept(LootTableRegistry.PYROTECHNIST_LOOT, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(UniformGenerator.between(1.0F, 5.0F))

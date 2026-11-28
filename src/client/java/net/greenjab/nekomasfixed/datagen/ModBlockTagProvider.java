@@ -112,6 +112,15 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         getOrCreateTagBuilder(BlockTags.SNIFFER_DIGGABLE_BLOCK).add(Blocks.SAND, Blocks.RED_SAND);
         getOrCreateTagBuilder(BlockTags.CLIMBABLE).add(BuiltInRegistries.BLOCK.getKey(BlockRegistry.ROPE));
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(BuiltInRegistries.BLOCK.getKey(BlockRegistry.KILN));
+        getOrCreateTagBuilder(ModTags.WALL_BANNERS)
+                .add(Blocks.WHITE_WALL_BANNER, Blocks.ORANGE_WALL_BANNER, Blocks.MAGENTA_WALL_BANNER, Blocks.LIGHT_BLUE_WALL_BANNER,
+                        Blocks.YELLOW_WALL_BANNER, Blocks.LIME_WALL_BANNER, Blocks.PINK_WALL_BANNER, Blocks.GRAY_WALL_BANNER,
+                        Blocks.LIGHT_GRAY_WALL_BANNER, Blocks.CYAN_WALL_BANNER, Blocks.PURPLE_WALL_BANNER, Blocks.BLUE_WALL_BANNER,
+                        Blocks.BROWN_WALL_BANNER, Blocks.GREEN_WALL_BANNER, Blocks.RED_WALL_BANNER, Blocks.BLACK_WALL_BANNER)
+                .add(BuiltInRegistries.BLOCK.getKey(BlockRegistry.AMBER_WALL_BANNER))
+                .add(BuiltInRegistries.BLOCK.getKey(BlockRegistry.AQUA_WALL_BANNER))
+                .add(BuiltInRegistries.BLOCK.getKey(BlockRegistry.INDIGO_WALL_BANNER))
+                .add(BuiltInRegistries.BLOCK.getKey(BlockRegistry.MAROON_WALL_BANNER));
         // No BlockTags.LOGS_THAT_BURN constant in 1.21.1; reference by name.
         getOrCreateTagBuilder(TagKey.create(Registries.BLOCK, ResourceLocation.withDefaultNamespace("logs_that_burn")))
                 .addTag(ModTags.BAOBAB_LOGS);

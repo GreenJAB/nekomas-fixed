@@ -1,5 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column", "textures": {
-  "end": "nekomasfixed:block/sakura_froglight_top", "side": "nekomasfixed:block/sakura_froglight_side"
-}
-}

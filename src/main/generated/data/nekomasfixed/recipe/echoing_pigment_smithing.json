@@ -1,0 +1,12 @@
+{
+  "type": "nekomasfixed:smithing_echoing_pigment",
+  "addition": {
+    "tag": "minecraft:trim_materials"
+  },
+  "base": {
+    "tag": "minecraft:trimmable_armor"
+  },
+  "template": {
+    "item": "minecraft:echo_shard"
+  }
+}

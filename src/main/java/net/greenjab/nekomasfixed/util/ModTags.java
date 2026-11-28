@@ -27,6 +27,7 @@ public class ModTags {
     // Hollow-log family: all hollow log/stem/block variants (one per wood type).
     public static final TagKey<Block> HOLLOW_LOGS = blockTag("hollow_logs");
     public static final TagKey<Block> SIEVABLE_BLOCKS = blockTag("sievable_blocks");
+    public static final TagKey<Block> WALL_BANNERS = blockTag("wall_banners");
     public static final TagKey<Item> HOLLOW_LOGS_ITEM = itemTag("hollow_logs");
     // Stripped hollow logs (axe-stripped variants of the above).
     public static final TagKey<Block> STRIPPED_HOLLOW_LOGS = blockTag("stripped_hollow_logs");
@@ -34,7 +35,6 @@ public class ModTags {
     // Moobloom food: the flowers a moobloom eats / is tempted by.
     public static final TagKey<Item> MOOBLOOM_FLOWERS = itemTag("moobloom_flowers");
 
-    // Biomes where Rime spawns (data/nekomasfixed/tags/worldgen/biome/spawns_rime.json).
     public static final TagKey<Biome> SPAWNS_RIME = TagKey.create(Registries.BIOME, NekomasFixed.id("spawns_rime"));
 
     // Colour-suite tags (block + item, mirroring the committed JSON pairs).

@@ -19,6 +19,7 @@ public class NekomasFixedDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ModTrimPatternProvider::new);
         pack.addProvider(ModEntityTypeTagProvider::new);
         pack.addProvider(ModPoiTypeTagProvider::new);
+        pack.addProvider(ModBiomeTagProvider::new);
         pack.addProvider(ModChestLootTableProvider::new);
         pack.addProvider(ModEntityLootTableProvider::new);
     }

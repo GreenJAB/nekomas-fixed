@@ -1,0 +1,12 @@
+{
+  "type": "nekomasfixed:smithing_echoing_fade",
+  "addition": {
+    "item": "minecraft:phantom_membrane"
+  },
+  "base": {
+    "tag": "minecraft:trimmable_armor"
+  },
+  "template": {
+    "item": "minecraft:echo_shard"
+  }
+}

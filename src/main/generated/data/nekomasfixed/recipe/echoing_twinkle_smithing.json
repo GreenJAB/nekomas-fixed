@@ -1,0 +1,12 @@
+{
+  "type": "nekomasfixed:smithing_echoing_twinkle",
+  "addition": {
+    "item": "minecraft:glow_ink_sac"
+  },
+  "base": {
+    "tag": "minecraft:trimmable_armor"
+  },
+  "template": {
+    "item": "minecraft:echo_shard"
+  }
+}

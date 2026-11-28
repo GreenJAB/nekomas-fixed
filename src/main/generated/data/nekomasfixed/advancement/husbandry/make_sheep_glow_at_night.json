@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:husbandry/make_a_sign_glow",
+  "criteria": {
+    "make_sheep_glow_at_night": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:time_check",
+            "period": 24000,
+            "value": {
+              "max": 22330.0,
+              "min": 13670.0
+            }
+          },
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "minecraft:sheep"
+            }
+          }
+        ],
+        "item": {
+          "items": "minecraft:glow_ink_sac"
+        }
+      },
+      "trigger": "minecraft:player_interacted_with_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nekomasfixed.husbandry.make_sheep_glow_at_night.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:white_wool"
+    },
+    "title": {
+      "translate": "advancements.nekomasfixed.husbandry.make_sheep_glow_at_night.title"
+    }
+  },
+  "requirements": [
+    [
+      "make_sheep_glow_at_night"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

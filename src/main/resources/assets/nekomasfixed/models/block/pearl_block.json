@@ -1,5 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all", "textures": {
-  "all": "nekomasfixed:block/pearl_block"
-}
-}
