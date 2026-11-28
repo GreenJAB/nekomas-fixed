@@ -216,7 +216,8 @@ public class ModModelProvider extends FabricModelProvider {
             generator.generateFlatItem(item, ModelTemplates.FLAT_HANDHELD_ITEM);
         }
         for (Item egg : new Item[]{ItemRegistry.MOOBLOOM_SPAWN_EGG, ItemRegistry.DERELICT_SPAWN_EGG, ItemRegistry.DRENCHED_SPAWN_EGG,
-                ItemRegistry.RIME_SPAWN_EGG, ItemRegistry.SUSPICIOUS_SPIDER_SPAWN_EGG, ItemRegistry.WILDFIRE_SPAWN_EGG}) {
+                ItemRegistry.RIME_SPAWN_EGG, ItemRegistry.SUSPICIOUS_SPIDER_SPAWN_EGG, ItemRegistry.WILDFIRE_SPAWN_EGG,
+                ItemRegistry.TERMITE_SPAWN_EGG}) {
             generator.generateFlatItem(egg, SPAWN_EGG);
         }
     }

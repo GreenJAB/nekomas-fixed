@@ -70,6 +70,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.RIME_SPAWN_EGG);
                         entries.accept(ItemRegistry.SUSPICIOUS_SPIDER_SPAWN_EGG);
                         entries.accept(ItemRegistry.WILDFIRE_SPAWN_EGG);
+                        entries.accept(ItemRegistry.TERMITE_SPAWN_EGG);
                         entries.accept(ItemRegistry.NETHER_HEART);
                         entries.accept(ItemRegistry.WILDFIRE_TRIDENT);
                         entries.accept(ItemRegistry.WILDFIRE_SHIELD);

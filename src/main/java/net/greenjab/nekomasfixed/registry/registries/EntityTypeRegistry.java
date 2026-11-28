@@ -133,6 +133,12 @@ public class EntityTypeRegistry {
                     .fireImmune().sized(0.75F, 1.975F).clientTrackingRange(8)
     );
 
+    public static final EntityType<Termite> TERMITE = register(
+            "termite",
+            EntityType.Builder.of(Termite::new, MobCategory.MONSTER)
+                    .sized(0.5F, 0.5F)
+    );
+
     public static final SensorType<WildfireAttackablesSensor> WILDFIRE_ATTACK_ENTITY_SENSOR = Registry.register(
             BuiltInRegistries.SENSOR_TYPE, NekomasFixed.id("wildfire_attack_entity_sensor"), new SensorType<>(WildfireAttackablesSensor::new));
 
@@ -150,6 +156,7 @@ public class EntityTypeRegistry {
         FabricDefaultAttributeRegistry.register(RIME, Zombie.createAttributes());
         FabricDefaultAttributeRegistry.register(SUSPICIOUS_SPIDER, SuspiciousSpider.createSuspiciousSpiderAttributes());
         FabricDefaultAttributeRegistry.register(WILDFIRE, WildfireEntity.createWildfireAttributes());
+        FabricDefaultAttributeRegistry.register(TERMITE, Termite.createAttributes());
         SpawnPlacements.register(DERELICT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules);
         SpawnPlacements.register(DRENCHED, SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

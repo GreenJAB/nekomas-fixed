@@ -87,6 +87,7 @@ public class ItemRegistry {
     public static final Item RIME_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.RIME, 0x608775, 0x136161);
     public static final Item SUSPICIOUS_SPIDER_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.SUSPICIOUS_SPIDER, 0x120E0A, 0xCC9978);
     public static final Item WILDFIRE_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.WILDFIRE, 0x4A2410, 0xF6B201);
+    public static final Item TERMITE_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.TERMITE, 0xE1C080, 0xBB7F3D);
     public static final Item NETHER_HEART = Registry.register(BuiltInRegistries.ITEM, NekomasFixed.id("nether_heart"),
             new SmithingTemplateItem(
                     Component.translatable("item.nekomasfixed.smithing_template.ingredients_shield_trident").withStyle(ChatFormatting.BLUE),

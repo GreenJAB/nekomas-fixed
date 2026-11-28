@@ -15,6 +15,7 @@ import net.greenjab.nekomasfixed.render.entity.RimeRenderer;
 import net.greenjab.nekomasfixed.render.entity.SuspiciousSpiderRenderer;
 import net.greenjab.nekomasfixed.render.entity.MoobloomRenderer;
 import net.greenjab.nekomasfixed.render.entity.TargetDummyRenderer;
+import net.greenjab.nekomasfixed.render.entity.TermiteRenderer;
 import net.greenjab.nekomasfixed.render.entity.ThrownWildfireTridentRenderer;
 import net.greenjab.nekomasfixed.render.entity.WildfireRenderer;
 import net.greenjab.nekomasfixed.render.entity.model.*;
@@ -64,6 +65,8 @@ public class ModEntityRendererRegistry {
             new ModelLayerLocation(NekomasFixed.id("suspicious_spider"), "main");
     public static final ModelLayerLocation WILDFIRE =
             new ModelLayerLocation(NekomasFixed.id("wildfire"), "main");
+    public static final ModelLayerLocation TERMITE =
+            new ModelLayerLocation(NekomasFixed.id("termite"), "main");
 
     public static void registerEntityRenderer() {
         EntityModelLayerRegistry.registerModelLayer(BAOBAB_BOAT_LAYER, BoatModel::createBodyModel);
@@ -91,6 +94,7 @@ public class ModEntityRendererRegistry {
         EntityModelLayerRegistry.registerModelLayer(RIME_OUTER_LAYER, RimeModel::createOuterLayer);
         EntityModelLayerRegistry.registerModelLayer(SUSPICIOUS_SPIDER, SuspiciousSpiderModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(WILDFIRE, WildfireModel::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(TERMITE, TermiteModel::getTexturedModelData);
         EntityModelLayerRegistry.registerModelLayer(FLOWER_CROWN, FlowerCrownModel::getTexturedModelData);
         EntityModelLayerRegistry.registerModelLayer(GOAT_HORN_HELMET, GoatHornHelmetModel::getTexturedModelData);
         EntityModelLayerRegistry.registerModelLayer(GOAT_HORN_HELMET_TRIM, GoatHornHelmetModel::getTexturedModelDataForTrim);
@@ -110,6 +114,7 @@ public class ModEntityRendererRegistry {
         EntityRendererRegistry.register(EntityTypeRegistry.RIME, RimeRenderer::new);
         EntityRendererRegistry.register(EntityTypeRegistry.SUSPICIOUS_SPIDER, SuspiciousSpiderRenderer::new);
         EntityRendererRegistry.register(EntityTypeRegistry.WILDFIRE, WildfireRenderer::new);
+        EntityRendererRegistry.register(EntityTypeRegistry.TERMITE, TermiteRenderer::new);
         EntityRendererRegistry.register(EntityTypeRegistry.FIRE_BOMB, FireBombRenderer::new);
         EntityRendererRegistry.register(EntityTypeRegistry.WILDFIRE_TRIDENT, ThrownWildfireTridentRenderer::new);
         EntityRendererRegistry.register(EntityTypeRegistry.SLOWNESS_SNOWBALL, ThrownItemRenderer::new);
