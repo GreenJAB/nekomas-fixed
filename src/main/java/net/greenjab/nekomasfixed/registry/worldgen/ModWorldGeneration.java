@@ -5,12 +5,14 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.worldgen.feature.ClamFeature;
 import net.greenjab.nekomasfixed.registry.worldgen.feature.GeyserBlockFeature;
+import net.greenjab.nekomasfixed.registry.worldgen.feature.TermiteMoundFeature;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.CountConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 
 public class ModWorldGeneration {
@@ -24,6 +26,11 @@ public class ModWorldGeneration {
     public static final GeyserBlockFeature GEYSER_FEATURE =
             Registry.register(BuiltInRegistries.FEATURE, NekomasFixed.id("geyser_feature"),
                     new GeyserBlockFeature(SimpleBlockConfiguration.CODEC));
+
+    @SuppressWarnings("unused")
+    public static final TermiteMoundFeature MOUND_FEATURE =
+            Registry.register(BuiltInRegistries.FEATURE, NekomasFixed.id("mound"),
+                    new TermiteMoundFeature(NoneFeatureConfiguration.CODEC));
 
     public static void generateModWorldGen() {
         BiomeModifications.addFeature(
@@ -42,5 +49,9 @@ public class ModWorldGeneration {
                 BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
                 ModPlacedFeatures.GHOST_PEPPER_SHRUB_KEY);
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA, Biomes.DESERT),
+                GenerationStep.Decoration.LOCAL_MODIFICATIONS,
+                ModPlacedFeatures.MOUND_PLACED_KEY);
     }
 }

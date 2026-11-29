@@ -11,6 +11,7 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CLAM_PLACED_KEY = registerKey("clam");
     public static final ResourceKey<PlacedFeature> GEYSER_PLACED_KEY = registerKey("geyser_feature");
     public static final ResourceKey<PlacedFeature> GHOST_PEPPER_SHRUB_KEY = registerKey("ghost_pepper_shrub");
+    public static final ResourceKey<PlacedFeature> MOUND_PLACED_KEY = registerKey("mound");
 
     public static ResourceKey<PlacedFeature> registerKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, NekomasFixed.id(name));
