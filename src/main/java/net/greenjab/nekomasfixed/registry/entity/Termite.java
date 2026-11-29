@@ -46,6 +46,7 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
@@ -178,17 +179,6 @@ public class Termite extends PathfinderMob {
     }
 
     @Nullable
-    private BlockPos findFreeHive() {
-        PoiManager poiManager = ((ServerLevel) this.level()).getPoiManager();
-        BlockPos pos = this.blockPosition();
-        return poiManager.getInRange(holder -> holder.is(EntityTypeRegistry.TERMITE_HIVE_POI), pos, 24, PoiManager.Occupancy.ANY)
-                .map(PoiRecord::getPos)
-                .filter(this::hasSpace)
-                .min(Comparator.comparingDouble(hive -> hive.distSqr(pos)))
-                .orElse(null);
-    }
-
-    @Nullable
     private BlockPos findNearbyFire() {
         BlockPos pos = this.blockPosition();
         for (BlockPos check : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
@@ -228,8 +218,12 @@ public class Termite extends PathfinderMob {
     }
 
     private class ReturnToHiveGoal extends Goal {
+        private final List<BlockPos> blacklist = new ArrayList<>();
+        @Nullable
+        private Path lastPath;
         private int searchCooldown;
         private int ticks;
+        private int ticksStuck;
 
         ReturnToHiveGoal() {
             this.setFlags(EnumSet.of(Flag.MOVE));
@@ -238,9 +232,9 @@ public class Termite extends PathfinderMob {
         @Override
         public boolean canUse() {
             if (!Termite.this.wantsToGoHome() || --this.searchCooldown > 0) return false;
-            this.searchCooldown = 20;
+            this.searchCooldown = 10;
             if (!Termite.this.hasSpace(Termite.this.homePos)) {
-                BlockPos free = Termite.this.findFreeHive();
+                BlockPos free = this.findFreeHive();
                 if (free != null) {
                     Termite.this.setHomePos(free);
                 }
@@ -251,39 +245,101 @@ public class Termite extends PathfinderMob {
         @Override
         public void start() {
             this.ticks = 0;
-            this.moveToHive();
+            this.ticksStuck = 0;
+            if (!this.moveToHive()) {
+                this.dropAndBlacklistHive();
+            }
         }
 
         @Override
         public boolean canContinueToUse() {
-            return this.ticks < 300 && Termite.this.wantsToGoHome() && Termite.this.hasSpace(Termite.this.homePos);
+            return Termite.this.wantsToGoHome() && Termite.this.hasSpace(Termite.this.homePos);
         }
 
         @Override
         public void stop() {
+            this.ticks = 0;
+            this.ticksStuck = 0;
             Termite.this.getNavigation().stop();
-            if (this.ticks >= 300) {
-                this.searchCooldown = 200;
-            }
+            Termite.this.getNavigation().resetMaxVisitedNodesMultiplier();
         }
 
         @Override
         public void tick() {
-            this.ticks++;
             BlockPos home = Termite.this.homePos;
-            if (Termite.this.distanceToSqr(Vec3.atCenterOf(home)) <= 4.0) {
+            if (home == null) return;
+            if (++this.ticks > 300) {
+                this.dropAndBlacklistHive();
+            } else if (Termite.this.distanceToSqr(Vec3.atCenterOf(home)) <= 4.0) {
                 TermitehiveBlockEntity hive = Termite.this.getHive(home);
                 if (hive != null) {
                     hive.tryEnterMound(Termite.this);
                 }
-            } else if (Termite.this.getNavigation().isDone() && this.ticks % 10 == 0) {
-                this.moveToHive();
+            } else if (!Termite.this.getNavigation().isInProgress()) {
+                if (!this.moveToHive()) {
+                    this.dropAndBlacklistHive();
+                } else {
+                    Path path = Termite.this.getNavigation().getPath();
+                    if (path != null && this.lastPath != null && path.sameAs(this.lastPath)) {
+                        if (++this.ticksStuck > 60) {
+                            this.dropHive();
+                            this.ticksStuck = 0;
+                        }
+                    } else {
+                        this.lastPath = path;
+                    }
+                }
             }
         }
 
-        private void moveToHive() {
+        private boolean moveToHive() {
             BlockPos home = Termite.this.homePos;
-            Termite.this.getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 0.5);
+            if (!home.closerToCenterThan(Termite.this.position(), 16)) {
+                Vec3 towards = LandRandomPos.getPosTowards(Termite.this, 10, 7, Vec3.atBottomCenterOf(home));
+                if (towards != null) {
+                    Termite.this.getNavigation().moveTo(towards.x, towards.y, towards.z, 0.5);
+                }
+                return true;
+            }
+            Termite.this.getNavigation().setMaxVisitedNodesMultiplier(10.0F);
+            Path path = Termite.this.getNavigation().createPath(home, 1);
+            if (path == null) {
+                return true;
+            }
+            Termite.this.getNavigation().moveTo(path, 0.5);
+            return path.canReach();
+        }
+
+        private void dropAndBlacklistHive() {
+            this.blacklist.add(Termite.this.homePos);
+            while (this.blacklist.size() > 3) {
+                this.blacklist.remove(0);
+            }
+            this.dropHive();
+        }
+
+        private void dropHive() {
+            Termite.this.setHomePos(null);
+            this.searchCooldown = 100;
+        }
+
+        @Nullable
+        private BlockPos findFreeHive() {
+            PoiManager poiManager = ((ServerLevel) Termite.this.level()).getPoiManager();
+            BlockPos pos = Termite.this.blockPosition();
+            List<BlockPos> hives = poiManager.getInRange(holder -> holder.is(EntityTypeRegistry.TERMITE_HIVE_POI), pos, 24, PoiManager.Occupancy.ANY)
+                    .map(PoiRecord::getPos)
+                    .filter(Termite.this::hasSpace)
+                    .sorted(Comparator.comparingDouble(hive -> hive.distSqr(pos)))
+                    .toList();
+            if (hives.isEmpty()) return null;
+            for (BlockPos hive : hives) {
+                if (!this.blacklist.contains(hive)) {
+                    return hive;
+                }
+            }
+            this.blacklist.clear();
+            return hives.get(0);
         }
     }
 
