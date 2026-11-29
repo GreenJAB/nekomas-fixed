@@ -5,6 +5,7 @@ import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
 import net.greenjab.nekomasfixed.registry.other.ComboComponent;
 import net.greenjab.nekomasfixed.registry.other.StoredTimeComponent;
+import net.greenjab.nekomasfixed.registry.other.TermitesComponent;
 import net.greenjab.nekomasfixed.registry.other.TippedArrowCustomComponent;
 import net.greenjab.nekomasfixed.util.BannerEffects;
 import net.greenjab.nekomasfixed.util.EchoingLayer;
@@ -61,6 +62,11 @@ public class ComponentRegistry {
             "combo_multiplier", builder -> builder
                     .persistent(ComboComponent.CODEC)
                     .networkSynchronized(ComboComponent.PACKET_CODEC)
+                    .cacheEncoding());
+    public static final DataComponentType<TermitesComponent> TERMITES = register(
+            "termites", builder -> builder
+                    .persistent(TermitesComponent.CODEC)
+                    .networkSynchronized(TermitesComponent.PACKET_CODEC)
                     .cacheEncoding());
     // Registered under minecraft: (not the mod namespace) so the clock loot table's copy_components
     // include can reference it as "minecraft:stored_time", exactly as main does.

@@ -140,6 +140,8 @@ public class ItemRegistry {
             new Item.Properties());
     public static final Item PEARL_BLOCK = register(BlockRegistry.PEARL_BLOCK);
     public static final Item GEYSER = register(BlockRegistry.GEYSER);
+    public static final Item TERMITE_BLOCK = register(BlockRegistry.TERMITE_BLOCK);
+    public static final Item TERMITE_HIVE = register(BlockRegistry.TERMITE_HIVE);
     public static final Item GLISTERING_MELON = register(BlockRegistry.GLISTERING_MELON);
     public static final Item TURTLE_CHESTPLATE = register("turtle_chestplate",
             settings -> new ArmorItem(ArmorMaterialRegistry.TURTLE_SCUTE, ArmorItem.Type.CHESTPLATE, settings),

@@ -62,6 +62,8 @@ public class BlockRegistry {
                     .strength(0.5f, 0.5f)
                     .lightLevel(state -> 15)
     );
+    public static final Block TERMITE_BLOCK = register("termite_block", BlockBehaviour.Properties.of().strength(1f));
+    public static final Block TERMITE_HIVE = register("termite_hive", TermitehiveBlock::new, BlockBehaviour.Properties.of().strength(1f));
     public static final Block CORRUPTED_BEACON = register(
             "corrupted_beacon",
             CorruptedBeaconBlock::new,

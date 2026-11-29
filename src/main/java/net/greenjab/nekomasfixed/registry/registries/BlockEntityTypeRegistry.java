@@ -90,6 +90,14 @@ public class BlockEntityTypeRegistry {
                             Set.of(BlockRegistry.KILN),
                             null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final BlockEntityType<TermitehiveBlockEntity> TERMITE_HIVE_BLOCK_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, NekomasFixed.id("termite_hive"),
+                    new BlockEntityType<>(
+                            TermitehiveBlockEntity::new,
+                            Set.of(BlockRegistry.TERMITE_HIVE),
+                            null));
+
     public static void registerBlockEntityTypes() {
         NekomasFixed.LOGGER.info("Registering block entity types");
     }

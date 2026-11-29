@@ -1,19 +1,27 @@
 package net.greenjab.nekomasfixed.registry.entity;
 
 import io.netty.buffer.ByteBuf;
+import net.greenjab.nekomasfixed.registry.block.entity.TermitehiveBlockEntity;
 import net.greenjab.nekomasfixed.registry.block.enums.HollowLogType;
+import net.greenjab.nekomasfixed.registry.registries.EntityTypeRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -21,44 +29,56 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.ai.util.LandRandomPos;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
-import java.util.Optional;
+import java.util.EnumSet;
+import java.util.List;
 import java.util.function.IntFunction;
-import java.util.function.Predicate;
 
-public class Termite extends Monster {
+public class Termite extends PathfinderMob {
     public static final EntityDataSerializer<State> STATE_SERIALIZER = EntityDataSerializer.forValueType(State.PACKET_CODEC);
     private static final EntityDataAccessor<State> STATE = SynchedEntityData.defineId(Termite.class, STATE_SERIALIZER);
     public final AnimationState swipeAnimationState = new AnimationState();
     private int swipeTicks;
+    private int hollowCooldown;
+    @Nullable
+    private BlockPos homePos;
 
     static {
         EntityDataSerializers.registerSerializer(STATE_SERIALIZER);
     }
 
-    public Termite(EntityType<? extends Monster> entityType, Level level) {
+    public Termite(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
     }
 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new SearchForLogGoal(this));
-        this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.4d));
-        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6.0f));
-        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 0.6F, false));
-        this.targetSelector.addGoal(1, (new HurtByTargetGoal(this)).setAlertOthers());
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.goalSelector.addGoal(1, new AvoidFireGoal());
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 0.6, false));
+        this.goalSelector.addGoal(3, new ReturnToHiveGoal());
+        this.goalSelector.addGoal(4, new HollowLogGoal());
+        this.goalSelector.addGoal(5, new WanderGoal());
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
     }
 
     @Override
@@ -84,6 +104,11 @@ public class Termite extends Monster {
         return super.doHurtTarget(target);
     }
 
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
     private void setState(State state) {
         this.entityData.set(STATE, state);
     }
@@ -96,7 +121,6 @@ public class Termite extends Monster {
             } else {
                 this.swipeAnimationState.stop();
             }
-            this.refreshDimensions();
         }
         super.onSyncedDataUpdated(data);
     }
@@ -104,81 +128,280 @@ public class Termite extends Monster {
     @Override
     public void tick() {
         super.tick();
-        if (!this.level().isClientSide && this.entityData.get(STATE) == State.SWIPING && --this.swipeTicks <= 0) {
-            this.setState(State.IDLING);
+        if (!this.level().isClientSide) {
+            if (this.entityData.get(STATE) == State.SWIPING && --this.swipeTicks <= 0) {
+                this.setState(State.IDLING);
+            }
+            if (this.hollowCooldown > 0) {
+                this.hollowCooldown--;
+            }
+            if (this.tickCount % 20 == 0 && !this.isHomeValid()) {
+                this.homePos = null;
+            }
         }
     }
 
-    private static class SearchForLogGoal extends Goal {
-        private final Termite termite;
-        private BlockPos targetPos;
-        private int running;
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (this.homePos != null) {
+            tag.put("hive_pos", NbtUtils.writeBlockPos(this.homePos));
+        }
+    }
 
-        public SearchForLogGoal(Termite termite) {
-            this.termite = termite;
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.setHomePos(NbtUtils.readBlockPos(tag, "hive_pos").orElse(null));
+    }
+
+    public void setHomePos(@Nullable BlockPos pos) {
+        this.homePos = pos;
+    }
+
+    private boolean isHomeValid() {
+        return this.homePos != null && this.homePos.closerToCenterThan(this.position(), 32) && this.getHive(this.homePos) != null;
+    }
+
+    private boolean wantsToGoHome() {
+        return this.getTarget() == null && (!this.level().isDay() || this.level().isRainingAt(this.blockPosition()));
+    }
+
+    @Nullable
+    private TermitehiveBlockEntity getHive(@Nullable BlockPos pos) {
+        return pos != null && this.level().getBlockEntity(pos) instanceof TermitehiveBlockEntity hive ? hive : null;
+    }
+
+    private boolean hasSpace(@Nullable BlockPos pos) {
+        TermitehiveBlockEntity hive = this.getHive(pos);
+        return hive != null && !hive.isFullOfTermites() && !hive.isFireNearby();
+    }
+
+    @Nullable
+    private BlockPos findFreeHive() {
+        PoiManager poiManager = ((ServerLevel) this.level()).getPoiManager();
+        BlockPos pos = this.blockPosition();
+        return poiManager.getInRange(holder -> holder.is(EntityTypeRegistry.TERMITE_HIVE_POI), pos, 24, PoiManager.Occupancy.ANY)
+                .map(PoiRecord::getPos)
+                .filter(this::hasSpace)
+                .min(Comparator.comparingDouble(hive -> hive.distSqr(pos)))
+                .orElse(null);
+    }
+
+    @Nullable
+    private BlockPos findNearbyFire() {
+        BlockPos pos = this.blockPosition();
+        for (BlockPos check : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
+            if (this.level().getBlockState(check).is(BlockTags.FIRE)) {
+                return check.immutable();
+            }
+        }
+        return null;
+    }
+
+    private class AvoidFireGoal extends Goal {
+        private Vec3 escape;
+
+        AvoidFireGoal() {
+            this.setFlags(EnumSet.of(Flag.MOVE));
         }
 
         @Override
         public boolean canUse() {
-            return termite.getRandom().nextInt(40) == 0
-                    && termite.level().isDay();
+            BlockPos fire = Termite.this.findNearbyFire();
+            if (fire == null && !Termite.this.isOnFire()) return false;
+            this.escape = fire != null
+                    ? DefaultRandomPos.getPosAway(Termite.this, 8, 4, Vec3.atBottomCenterOf(fire))
+                    : LandRandomPos.getPos(Termite.this, 8, 4);
+            return this.escape != null;
         }
 
         @Override
         public void start() {
-            this.running = 0;
-            Optional<BlockPos> target = Termite.findClosest(
-                    termite.blockPosition(),
-                    16,
-                    8,
-                    pos -> HollowLogType.getHollowBlock(termite.level().getBlockState(pos).getBlock()) != Blocks.AIR
-            );
-
-            target.ifPresent(pos -> {
-                this.targetPos = pos;
-                termite.getNavigation().moveTo(
-                        pos.getX(), pos.getY(), pos.getZ(), 0.4
-                );
-            });
-        }
-
-        @Override
-        public void tick() {
-            if (targetPos == null) return;
-            this.running++;
-            if (termite.blockPosition().closerThan(targetPos, 1.5)) {
-                BlockState state = termite.level().getBlockState(targetPos);
-                BlockState newState = HollowLogType.getHollowState(state);
-                if (newState != Blocks.AIR.defaultBlockState())
-                    termite.level().setBlockAndUpdate(
-                            targetPos,
-                            newState
-                    );
-
-                this.stop();
-            }
+            Termite.this.getNavigation().moveTo(this.escape.x, this.escape.y, this.escape.z, 0.6);
         }
 
         @Override
         public boolean canContinueToUse() {
-            return running < 200 && targetPos != null;
+            return !Termite.this.getNavigation().isDone();
+        }
+    }
+
+    private class ReturnToHiveGoal extends Goal {
+        private int searchCooldown;
+        private int ticks;
+
+        ReturnToHiveGoal() {
+            this.setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!Termite.this.wantsToGoHome() || --this.searchCooldown > 0) return false;
+            this.searchCooldown = 20;
+            if (!Termite.this.hasSpace(Termite.this.homePos)) {
+                BlockPos free = Termite.this.findFreeHive();
+                if (free != null) {
+                    Termite.this.setHomePos(free);
+                }
+            }
+            return Termite.this.hasSpace(Termite.this.homePos);
+        }
+
+        @Override
+        public void start() {
+            this.ticks = 0;
+            this.moveToHive();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.ticks < 300 && Termite.this.wantsToGoHome() && Termite.this.hasSpace(Termite.this.homePos);
         }
 
         @Override
         public void stop() {
-            this.running = -1;
-            this.targetPos = null;
+            Termite.this.getNavigation().stop();
+            if (this.ticks >= 300) {
+                this.searchCooldown = 200;
+            }
+        }
+
+        @Override
+        public void tick() {
+            this.ticks++;
+            BlockPos home = Termite.this.homePos;
+            if (Termite.this.distanceToSqr(Vec3.atCenterOf(home)) <= 4.0) {
+                TermitehiveBlockEntity hive = Termite.this.getHive(home);
+                if (hive != null) {
+                    hive.tryEnterMound(Termite.this);
+                }
+            } else if (Termite.this.getNavigation().isDone() && this.ticks % 10 == 0) {
+                this.moveToHive();
+            }
+        }
+
+        private void moveToHive() {
+            BlockPos home = Termite.this.homePos;
+            Termite.this.getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 0.5);
         }
     }
 
-    public static Optional<BlockPos> findClosest(BlockPos center, int horizontalRange, int verticalRange, Predicate<BlockPos> predicate) {
-        return BlockPos.betweenClosedStream(
-                        center.offset(-horizontalRange, -verticalRange, -horizontalRange),
-                        center.offset(horizontalRange, verticalRange, horizontalRange)
-                )
-                .filter(predicate)
-                .map(BlockPos::immutable)
-                .min(Comparator.comparingDouble(center::distSqr));
+    private class WanderGoal extends WaterAvoidingRandomStrollGoal {
+        WanderGoal() {
+            super(Termite.this, 0.4);
+        }
+
+        @Override
+        @Nullable
+        protected Vec3 getPosition() {
+            if (Termite.this.isHomeValid() && !Termite.this.homePos.closerToCenterThan(Termite.this.position(), 22)) {
+                Vec3 towards = LandRandomPos.getPosTowards(Termite.this, 10, 7, Vec3.atBottomCenterOf(Termite.this.homePos));
+                if (towards != null) {
+                    return towards;
+                }
+            }
+            return super.getPosition();
+        }
+    }
+
+    private class HollowLogGoal extends Goal {
+        private BlockPos log;
+        private BlockPos stand;
+        private int ticks;
+
+        HollowLogGoal() {
+            this.setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            Level level = Termite.this.level();
+            if (Termite.this.hollowCooldown > 0
+                    || Termite.this.getTarget() != null
+                    || !level.isDay()
+                    || !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
+                    || Termite.this.getRandom().nextInt(20) != 0) {
+                return false;
+            }
+
+            BlockPos center = Termite.this.blockPosition();
+            BlockPos home = Termite.this.isHomeValid() ? Termite.this.homePos : null;
+            List<BlockPos> logs = BlockPos.betweenClosedStream(center.offset(-10, -4, -10), center.offset(10, 4, 10))
+                    .filter(pos -> HollowLogType.getHollowBlock(level.getBlockState(pos).getBlock()) != Blocks.AIR)
+                    .filter(pos -> home == null || home.closerThan(pos, 22))
+                    .map(BlockPos::immutable)
+                    .sorted(Comparator.comparingDouble(pos -> pos.distSqr(center)))
+                    .limit(6)
+                    .toList();
+            for (BlockPos candidate : logs) {
+                BlockPos spot = this.findStandingSpot(candidate);
+                if (spot == null) continue;
+                Path path = Termite.this.getNavigation().createPath(spot, 0);
+                if (path != null && path.canReach()) {
+                    this.log = candidate;
+                    this.stand = spot;
+                    return true;
+                }
+            }
+            Termite.this.hollowCooldown = 200;
+            return false;
+        }
+
+        @Nullable
+        private BlockPos findStandingSpot(BlockPos log) {
+            Level level = Termite.this.level();
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                for (int dy = 0; dy >= -1; dy--) {
+                    BlockPos spot = log.relative(direction).above(dy);
+                    if (level.getBlockState(spot).getCollisionShape(level, spot).isEmpty()
+                            && level.getBlockState(spot.below()).isFaceSturdy(level, spot.below(), Direction.UP)) {
+                        return spot;
+                    }
+                }
+            }
+            return null;
+        }
+
+        @Override
+        public void start() {
+            this.ticks = 0;
+            Termite.this.getNavigation().moveTo(this.stand.getX() + 0.5, this.stand.getY(), this.stand.getZ() + 0.5, 0.4);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.log != null
+                    && this.ticks < 200
+                    && Termite.this.getTarget() == null
+                    && Termite.this.level().isDay()
+                    && HollowLogType.getHollowBlock(Termite.this.level().getBlockState(this.log).getBlock()) != Blocks.AIR;
+        }
+
+        @Override
+        public void stop() {
+            if (this.log != null) {
+                Termite.this.hollowCooldown = 200;
+            }
+            this.log = null;
+            this.stand = null;
+        }
+
+        @Override
+        public void tick() {
+            this.ticks++;
+            if (Termite.this.distanceToSqr(Vec3.atCenterOf(this.log)) <= 4.0) {
+                Level level = Termite.this.level();
+                BlockState state = level.getBlockState(this.log);
+                level.setBlockAndUpdate(this.log, HollowLogType.getHollowState(state));
+                level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, this.log, Block.getId(state));
+                Termite.this.hollowCooldown = 600 + Termite.this.getRandom().nextInt(600);
+                this.log = null;
+            } else if (Termite.this.getNavigation().isDone()) {
+                Termite.this.hollowCooldown = 200;
+                this.log = null;
+            }
+        }
     }
 
     public enum State {

@@ -167,6 +167,14 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         this.add(BlockRegistry.GEYSER, createSilkTouchOnlyTable(BlockRegistry.GEYSER));
         this.dropSelf(BlockRegistry.CORRUPTED_BEACON);
         this.dropSelf(BlockRegistry.KILN);
+        this.dropSelf(BlockRegistry.TERMITE_BLOCK);
+        this.add(BlockRegistry.TERMITE_HIVE, LootTable.lootTable().withPool(this.applyExplosionCondition(BlockRegistry.TERMITE_HIVE,
+                LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(BlockRegistry.TERMITE_HIVE)
+                                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                        .include(ComponentRegistry.TERMITES)
+                                        .when(this.hasSilkTouch()))))));
         this.dropSelf(BlockRegistry.PYROTECHNICS_TABLE);
         // Ghost pepper shrub: age-gated drops with Fortune (mirrors main's three state pools;
         // ages 0-1 drop nothing).

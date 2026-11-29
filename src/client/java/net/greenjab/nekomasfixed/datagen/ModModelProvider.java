@@ -3,6 +3,7 @@ package net.greenjab.nekomasfixed.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.greenjab.nekomasfixed.NekomasFixed;
+import net.greenjab.nekomasfixed.registry.block.TermitehiveBlock;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
 import net.minecraft.data.models.BlockModelGenerators;
@@ -144,6 +145,14 @@ public class ModModelProvider extends FabricModelProvider {
         for (Block block : BlockDyeMap.CONCRETE.values()) generator.createTrivialCube(block);
         for (Block block : BlockDyeMap.CONCRETE_POWDER.values()) generator.createTrivialCube(block);
         generator.createColoredBlockWithStateRotations(TexturedModel.GLAZED_TERRACOTTA, BlockDyeMap.GLAZED_TERRACOTTA.values().toArray(Block[]::new));
+
+        generator.createTrivialCube(BlockRegistry.TERMITE_BLOCK);
+        ResourceLocation hive = TexturedModel.CUBE.create(BlockRegistry.TERMITE_HIVE, generator.modelOutput);
+        ResourceLocation hiveTermite = ModelTemplates.CUBE_ALL.createWithSuffix(BlockRegistry.TERMITE_HIVE, "_termite",
+                TextureMapping.cube(TextureMapping.getBlockTexture(BlockRegistry.TERMITE_HIVE, "_termite")), generator.modelOutput);
+        generator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(BlockRegistry.TERMITE_HIVE).with(
+                PropertyDispatch.property(TermitehiveBlock.TERMITES).generate(termites ->
+                        Variant.variant().with(VariantProperties.MODEL, termites == 0 ? hive : hiveTermite))));
 
         BlockDyeMap.FROGLIGHT.values().stream()
                 .filter(block -> BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(NekomasFixed.NAMESPACE))

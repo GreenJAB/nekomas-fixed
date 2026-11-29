@@ -1,6 +1,7 @@
 package net.greenjab.nekomasfixed.registry.registries;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.world.poi.PointOfInterestHelper;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.entity.*;
 import net.greenjab.nekomasfixed.registry.entity.moobloom.Moobloom;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.sensing.SensorType;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -135,9 +137,13 @@ public class EntityTypeRegistry {
 
     public static final EntityType<Termite> TERMITE = register(
             "termite",
-            EntityType.Builder.of(Termite::new, MobCategory.MONSTER)
+            EntityType.Builder.of(Termite::new, MobCategory.CREATURE)
                     .sized(0.5F, 0.5F)
     );
+
+    public static final ResourceKey<PoiType> TERMITE_HIVE_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, NekomasFixed.id("termite_hive"));
+    @SuppressWarnings("unused")
+    public static final PoiType TERMITE_HIVE_POI_TYPE = PointOfInterestHelper.register(TERMITE_HIVE_POI.location(), 0, 1, BlockRegistry.TERMITE_HIVE);
 
     public static final SensorType<WildfireAttackablesSensor> WILDFIRE_ATTACK_ENTITY_SENSOR = Registry.register(
             BuiltInRegistries.SENSOR_TYPE, NekomasFixed.id("wildfire_attack_entity_sensor"), new SensorType<>(WildfireAttackablesSensor::new));
