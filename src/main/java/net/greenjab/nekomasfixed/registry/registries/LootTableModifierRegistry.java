@@ -11,6 +11,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.AbstractBannerBlock;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
+import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 
@@ -84,6 +86,12 @@ public class LootTableModifierRegistry {
                 } else if (registryKey.equals(BuiltInLootTables.SHIPWRECK_TREASURE)) {
                     tableBuilder.withPool(LootPool.lootPool()
                             .add(LootItem.lootTableItem(ItemRegistry.BOAT_UPGRADE_TEMPLATE))
+                            .add(EmptyLootItem.emptyItem()));
+                } else if (registryKey.equals(BuiltInLootTables.STRONGHOLD_LIBRARY)) {
+                    tableBuilder.withPool(LootPool.lootPool()
+                            .add(LootItem.lootTableItem(Items.BOOK)
+                                    .apply(EnchantRandomlyFunction.randomApplicableEnchantment(registries)
+                                            .withEnchantment(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(EnchantmentRegistry.LEECHING))))
                             .add(EmptyLootItem.emptyItem()));
                 }
         });
