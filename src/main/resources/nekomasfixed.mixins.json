@@ -49,6 +49,7 @@
     "SkeletonMixin",
     "SmithingMenuMixin",
     "SnifferMixin",
+    "ZombieMixin",
     "accessor.BeeAccessor",
     "accessor.BlockBehaviourAccessor",
     "accessor.FlowerPotBlockAccessor",

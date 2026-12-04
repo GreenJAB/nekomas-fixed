@@ -43,6 +43,8 @@ public class ModEntityTypeTagProvider extends FabricTagProvider.EntityTypeTagPro
                 .add(BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypeRegistry.WILDFIRE));
         getOrCreateTagBuilder(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)
                 .add(BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypeRegistry.WILDFIRE));
+        getOrCreateTagBuilder(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)
+                .add(BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypeRegistry.RIME));
         getOrCreateTagBuilder(EntityTypeTags.IMPACT_PROJECTILES)
                 .add(BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypeRegistry.FIRE_BOMB));
     }
