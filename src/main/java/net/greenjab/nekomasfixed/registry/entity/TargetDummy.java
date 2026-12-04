@@ -95,7 +95,7 @@ public class TargetDummy extends LivingEntity implements Shearable {
     }
 
     public static AttributeSupplier.Builder createTargetDummyAttributes() {
-        return createLivingAttributes().add(Attributes.STEP_HEIGHT, 0.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+        return createLivingAttributes().add(Attributes.STEP_HEIGHT, 0.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, 1.0);
     }
 
     @Override
