@@ -19,10 +19,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 // Combat enchantment hit effects (leeching) + turtle armour behaviour.
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
+
+    @Unique
+    private static final float BLOCKED_DAMAGE = 0.00123F;
 
     // Leeching: the attacker heals a fraction of the damage actually applied to this entity.
     @Inject(method = "actuallyHurt", at = @At("HEAD"))
@@ -45,12 +49,19 @@ public abstract class LivingEntityMixin {
         }
     }
 
-    // Turtle Shell chestplate: reduce melee damage from the front based on facing;
-    // a vanilla turtle helmet also absorbs Mace smash. A fully-blocked hit becomes a
-    // tiny sentinel so the hit still registers without dealing real damage.
+    // Turtle helmet absorbs a Mace smash (1.21.1 has no mace_smash damage type, so detect via
+    // the mace weapon + the mace's own smash predicate). Otherwise the Turtle Shell chestplate
+    // reduces hits from behind. A fully-blocked hit becomes a sentinel, cancelled in cancelBlockedHit.
     @ModifyVariable(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isSleeping()Z"), ordinal = 0, argsOnly = true)
-    private float turtleChestplateBlock(float damage, @Local(argsOnly = true) DamageSource source) {
+    private float turtleArmorBlock(float damage, @Local(argsOnly = true) DamageSource source) {
         LivingEntity self = (LivingEntity) (Object) this;
+        if (self.getItemBySlot(EquipmentSlot.HEAD).is(Items.TURTLE_HELMET)
+                && source.getDirectEntity() instanceof Player attacker
+                && attacker.getMainHandItem().is(Items.MACE)
+                && MaceItem.canSmashAttack(attacker)) {
+            self.getItemBySlot(EquipmentSlot.HEAD).hurtAndBreak((int) damage, self, EquipmentSlot.HEAD);
+            return BLOCKED_DAMAGE;
+        }
         if (self.getItemBySlot(EquipmentSlot.CHEST).is(ItemRegistry.TURTLE_CHESTPLATE)) {
             Vec3 vec3d = source.getSourcePosition();
             double d;
@@ -66,20 +77,15 @@ public abstract class LivingEntityMixin {
             if (f > 0.0F && source.getDirectEntity() instanceof LivingEntity) {
                 self.getItemBySlot(EquipmentSlot.CHEST).hurtAndBreak((f == damage ? 3 : 1), self, EquipmentSlot.CHEST);
             }
-            if (damage - f <= 0) return 0.00123f;
+            if (damage - f <= 0) return BLOCKED_DAMAGE;
             return damage - f;
         }
-        // vanilla turtle helmet absorbs a Mace smash (1.21.1 has no mace_smash damage
-        // type, so detect via the mace weapon + the mace's own smash predicate instead).
-        if (self.getItemBySlot(EquipmentSlot.HEAD).is(Items.TURTLE_HELMET)) {
-            if (source.getDirectEntity() instanceof Player attacker
-                    && attacker.getMainHandItem().is(Items.MACE)
-                    && MaceItem.canSmashAttack(attacker)) {
-                self.getItemBySlot(EquipmentSlot.HEAD).hurtAndBreak((int) damage, self, EquipmentSlot.CHEST);
-                return 0.00123f;
-            }
-        }
         return damage;
+    }
+
+    @Inject(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isDamageSourceBlocked(Lnet/minecraft/world/damagesource/DamageSource;)Z"), cancellable = true)
+    private void cancelBlockedHit(DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+        if (damage == BLOCKED_DAMAGE) cir.setReturnValue(true);
     }
 
     // Turtle Flippers: no sinking/falling while underwater.
