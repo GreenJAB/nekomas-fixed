@@ -24,6 +24,9 @@
 		],
 		"fabric-datagen": [
 			"net.greenjab.nekomasfixed.NekomasFixedDataGenerator"
+		],
+		"jei_mod_plugin": [
+			"com.greenjab.nekomasfixed.jei.Plugin"
 		]
 	},
 	"mixins": [
@@ -37,6 +40,9 @@
 		"java": ">=25",
 		"minecraft": ">=${minecraft}",
 		"fabric-api": ">=${fabric_api}"
+	},
+	"suggests": {
+		"jei": "*"
 	},
 	"accessWidener" : "nekomasfixed.accesswidener"
 }
