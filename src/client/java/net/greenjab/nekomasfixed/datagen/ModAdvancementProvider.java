@@ -3,37 +3,51 @@ package net.greenjab.nekomasfixed.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.greenjab.nekomasfixed.NekomasFixed;
+import net.greenjab.nekomasfixed.registry.block.enums.HollowLogType;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
+import net.greenjab.nekomasfixed.registry.registries.TrimRegistry;
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
+import net.greenjab.nekomasfixed.util.BoatWoods;
+import net.greenjab.nekomasfixed.util.CrownTiers;
 import net.greenjab.nekomasfixed.util.EchoingLayer;
+import net.greenjab.nekomasfixed.util.FlowerCrownVariants;
 import net.greenjab.nekomasfixed.util.ModTags;
+import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.BlockPredicate;
 import net.minecraft.advancements.critereon.ContextAwarePredicate;
 import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.ItemSubPredicates;
+import net.minecraft.advancements.critereon.ItemTrimPredicate;
 import net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger;
 import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.advancements.critereon.PlayerInteractTrigger;
 import net.minecraft.advancements.critereon.RecipeCraftedTrigger;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.armortrim.ArmorTrim;
 import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.item.armortrim.TrimMaterials;
+import net.minecraft.world.item.armortrim.TrimPattern;
 import net.minecraft.world.item.armortrim.TrimPatterns;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -44,6 +58,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.TimeCheck;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -62,6 +77,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         ancientDyes(consumer);
         adventure(registries, consumer);
         sheepGlow(consumer);
+        modTab(registries, consumer);
     }
 
     private static Advancement.Builder task(String parent, ItemStack icon, String key) {
@@ -157,5 +173,97 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                                 LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS,
                                         EntityPredicate.Builder.entity().of(EntityType.SHEEP)).build()))))
                 .save(consumer, NekomasFixed.id("husbandry/make_sheep_glow_at_night").toString());
+    }
+
+    private static Advancement.Builder mod(AdvancementHolder parent, ItemLike icon, String key, AdvancementType type) {
+        return Advancement.Builder.advancement()
+                .parent(parent)
+                .display(icon,
+                        Component.translatable("advancements.nekomasfixed." + key + ".title"),
+                        Component.translatable("advancements.nekomasfixed." + key + ".description"),
+                        null, type, true, true, false);
+    }
+
+    private static Advancement.Builder obtainAll(Advancement.Builder builder, Iterable<? extends ItemLike> items) {
+        for (ItemLike item : items) {
+            builder.addCriterion("obtained_" + BuiltInRegistries.ITEM.getKey(item.asItem()).getPath(),
+                    InventoryChangeTrigger.TriggerInstance.hasItems(item));
+        }
+        return builder;
+    }
+
+    private static Criterion<InventoryChangeTrigger.TriggerInstance> trimmed(Item item, Holder<TrimPattern> pattern) {
+        return InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(item)
+                .withSubPredicate(ItemSubPredicates.ARMOR_TRIM, new ItemTrimPredicate(Optional.empty(), Optional.of(HolderSet.direct(pattern)))));
+    }
+
+    private void modTab(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer) {
+        Holder<TrimPattern> jewel = registries.lookupOrThrow(Registries.TRIM_PATTERN).getOrThrow(TrimRegistry.JEWEL);
+
+        AdvancementHolder root = Advancement.Builder.advancement()
+                .display(ItemRegistry.TARGET_DUMMY,
+                        Component.empty()
+                                .append(Component.translatable("nekoma").withStyle(ChatFormatting.RED))
+                                .append(" ")
+                                .append(Component.translatable("fixed").withStyle(ChatFormatting.WHITE)),
+                        Component.translatable("advancements.nekomasfixed.root.description"),
+                        ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
+                        AdvancementType.TASK, false, false, false)
+                .addCriterion("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CRAFTING_TABLE))
+                .save(consumer, NekomasFixed.id("mod/root").toString());
+
+        mod(root, ItemRegistry.TURTLE_CHESTPLATE, "turtle_master", AdvancementType.TASK)
+                .addCriterion("turtle_master", InventoryChangeTrigger.TriggerInstance.hasItems(
+                        Items.TURTLE_HELMET, ItemRegistry.TURTLE_CHESTPLATE, ItemRegistry.TURTLE_LEGGINGS, ItemRegistry.TURTLE_BOOTS))
+                .save(consumer, NekomasFixed.id("mod/turtle_master").toString());
+
+        obtainAll(mod(root, ItemRegistry.WHITE_SPOTTED_WOOL, "rainbow_spotted_wool", AdvancementType.CHALLENGE), BlockDyeMap.SPOTTED_WOOL.values())
+                .save(consumer, NekomasFixed.id("mod/rainbow_spotted_wool").toString());
+
+        obtainAll(mod(root, ItemRegistry.HUGE_BOATS.get(BoatWoods.OAK), "ship_of_thesus", AdvancementType.GOAL), ItemRegistry.HUGE_BOATS.values())
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .save(consumer, NekomasFixed.id("mod/ship_of_thesus").toString());
+
+        Advancement.Builder ruler = mod(root, ItemRegistry.CROWN_SMITHING_TEMPLATE, "i_am_the_ruler", AdvancementType.GOAL);
+        for (CrownTiers tier : CrownTiers.values()) {
+            ruler.addCriterion("has_trimmed_" + tier.itemId(), trimmed(ItemRegistry.CROWNS.get(tier), jewel));
+        }
+        AdvancementHolder imTheRuler = ruler.requirements(AdvancementRequirements.Strategy.OR)
+                .save(consumer, NekomasFixed.id("mod/i_am_the_ruler").toString());
+
+        mod(imTheRuler, ItemRegistry.JEWEL_ARMOR_TRIM_SMITHING_TEMPLATE, "i_am_on_fire_now", AdvancementType.CHALLENGE)
+                .addCriterion("has_trimmed_helmet", trimmed(Items.NETHERITE_HELMET, jewel))
+                .addCriterion("has_trimmed_crown", trimmed(ItemRegistry.CROWNS.get(CrownTiers.NETHERITE), jewel))
+                .addCriterion("has_trimmed_chestplate", trimmed(Items.NETHERITE_CHESTPLATE, jewel))
+                .addCriterion("has_trimmed_leggings", trimmed(Items.NETHERITE_LEGGINGS, jewel))
+                .addCriterion("has_trimmed_boots", trimmed(Items.NETHERITE_BOOTS, jewel))
+                .requirements(new AdvancementRequirements(List.of(
+                        List.of("has_trimmed_helmet", "has_trimmed_crown"),
+                        List.of("has_trimmed_chestplate"),
+                        List.of("has_trimmed_leggings"),
+                        List.of("has_trimmed_boots"))))
+                .save(consumer, NekomasFixed.id("mod/i_am_on_fire_now").toString());
+
+        obtainAll(mod(root, ItemRegistry.IRON_SICKLE, "slice_&_dice", AdvancementType.GOAL), List.of(
+                ItemRegistry.WOODEN_SICKLE, ItemRegistry.STONE_SICKLE, ItemRegistry.COPPER_SICKLE, ItemRegistry.IRON_SICKLE,
+                ItemRegistry.GOLDEN_SICKLE, ItemRegistry.DIAMOND_SICKLE, ItemRegistry.NETHERITE_SICKLE))
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .save(consumer, NekomasFixed.id("mod/slice_and_dice").toString());
+
+        Item witherRoseCrown = ItemRegistry.FLOWER_CROWNS.get(FlowerCrownVariants.WITHER_ROSE);
+        mod(root, witherRoseCrown, "spooky", AdvancementType.GOAL)
+                .addCriterion("spooky", InventoryChangeTrigger.TriggerInstance.hasItems(witherRoseCrown))
+                .save(consumer, NekomasFixed.id("mod/spooky").toString());
+
+        mod(root, ItemRegistry.SLINGSHOT, "a_bow_but_worse", AdvancementType.GOAL)
+                .addCriterion("obtained_slingshot", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.SLINGSHOT))
+                .save(consumer, NekomasFixed.id("mod/a_bow_but_worse").toString());
+
+        obtainAll(mod(root, ItemRegistry.HOLLOW_BIRCH_LOG, "hollow_knight", AdvancementType.CHALLENGE),
+                Arrays.stream(HollowLogType.values()).map(type -> type.hollowLog).toList())
+                .save(consumer, NekomasFixed.id("mod/hollow_knight").toString());
+
+        obtainAll(mod(root, ItemRegistry.FLOWER_CROWNS.get(FlowerCrownVariants.ALLIUM), "flower_power", AdvancementType.CHALLENGE), ItemRegistry.FLOWER_CROWNS.values())
+                .save(consumer, NekomasFixed.id("mod/flower_power").toString());
     }
 }

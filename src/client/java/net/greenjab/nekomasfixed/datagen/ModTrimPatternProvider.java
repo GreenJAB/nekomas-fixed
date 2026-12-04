@@ -6,6 +6,8 @@ import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.registry.registries.TrimRegistry;
 import net.minecraft.Util;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.armortrim.TrimPattern;
 
@@ -16,6 +18,14 @@ public class ModTrimPatternProvider extends FabricDynamicRegistryProvider {
         super(output, registriesFuture);
     }
 
+    public static void bootstrap(BootstrapContext<TrimPattern> context) {
+        context.register(TrimRegistry.JEWEL, new TrimPattern(
+                TrimRegistry.JEWEL.location(),
+                ItemRegistry.JEWEL_ARMOR_TRIM_SMITHING_TEMPLATE.builtInRegistryHolder(),
+                Component.translatable(Util.makeDescriptionId("trim_pattern", TrimRegistry.JEWEL.location())),
+                false));
+    }
+
     @Override
     public String getName() {
         return "nekomasfixed-trim-patterns";
@@ -23,10 +33,6 @@ public class ModTrimPatternProvider extends FabricDynamicRegistryProvider {
 
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
-        entries.add(TrimRegistry.JEWEL, new TrimPattern(
-                TrimRegistry.JEWEL.location(),
-                ItemRegistry.JEWEL_ARMOR_TRIM_SMITHING_TEMPLATE.builtInRegistryHolder(),
-                Component.translatable(Util.makeDescriptionId("trim_pattern", TrimRegistry.JEWEL.location())),
-                false));
+        entries.add(registries.lookupOrThrow(Registries.TRIM_PATTERN), TrimRegistry.JEWEL);
     }
 }

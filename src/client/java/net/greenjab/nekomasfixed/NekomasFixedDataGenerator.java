@@ -3,6 +3,8 @@ package net.greenjab.nekomasfixed;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.greenjab.nekomasfixed.datagen.*;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 
 public class NekomasFixedDataGenerator implements DataGeneratorEntrypoint {
     @Override
@@ -22,5 +24,10 @@ public class NekomasFixedDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ModBiomeTagProvider::new);
         pack.addProvider(ModChestLootTableProvider::new);
         pack.addProvider(ModEntityLootTableProvider::new);
+    }
+
+    @Override
+    public void buildRegistry(RegistrySetBuilder registryBuilder) {
+        registryBuilder.add(Registries.TRIM_PATTERN, ModTrimPatternProvider::bootstrap);
     }
 }

@@ -66,7 +66,7 @@ public enum HollowLogType {
     }
 
     private final Block baseLog;
-    private final Block hollowLog;
+    public final Block hollowLog;
 
     HollowLogType(Block baseLog, Block hollowLog) {
         this.baseLog = baseLog;

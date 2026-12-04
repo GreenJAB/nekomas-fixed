@@ -1,0 +1,42 @@
+{
+  "parent": "nekomasfixed:mod/root",
+  "criteria": {
+    "turtle_master": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:turtle_helmet"
+          },
+          {
+            "items": "nekomasfixed:turtle_chestplate"
+          },
+          {
+            "items": "nekomasfixed:turtle_leggings"
+          },
+          {
+            "items": "nekomasfixed:turtle_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nekomasfixed.turtle_master.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nekomasfixed:turtle_chestplate"
+    },
+    "title": {
+      "translate": "advancements.nekomasfixed.turtle_master.title"
+    }
+  },
+  "requirements": [
+    [
+      "turtle_master"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
