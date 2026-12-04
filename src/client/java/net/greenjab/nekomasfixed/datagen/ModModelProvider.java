@@ -1,5 +1,7 @@
 package net.greenjab.nekomasfixed.datagen;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.greenjab.nekomasfixed.NekomasFixed;
@@ -196,12 +198,31 @@ public class ModModelProvider extends FabricModelProvider {
                         BlockRegistry.AMBER_WALL_BANNER, BlockRegistry.AQUA_WALL_BANNER, BlockRegistry.INDIGO_WALL_BANNER, BlockRegistry.MAROON_WALL_BANNER);
     }
 
+    private static void generateQuiver(ItemModelGenerators generator) {
+        ResourceLocation empty = ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ItemRegistry.QUIVER, "_empty"),
+                TextureMapping.layer0(TextureMapping.getItemTexture(ItemRegistry.QUIVER, "_empty")), generator.output);
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(ItemRegistry.QUIVER),
+                TextureMapping.layer0(ItemRegistry.QUIVER), generator.output, (location, textures) -> {
+                    JsonObject predicate = new JsonObject();
+                    predicate.addProperty(NekomasFixed.id("empty").toString(), 1);
+                    JsonObject override = new JsonObject();
+                    override.add("predicate", predicate);
+                    override.addProperty("model", empty.toString());
+                    JsonArray overrides = new JsonArray();
+                    overrides.add(override);
+                    JsonObject model = ModelTemplates.FLAT_ITEM.createBaseTemplate(location, textures);
+                    model.add("overrides", overrides);
+                    return model;
+                });
+    }
+
     @Override
     public void generateItemModels(ItemModelGenerators generator) {
         ItemRegistry.DYED_BRUSHES.values().forEach(brush -> generator.generateFlatItem(brush, ModelTemplates.FLAT_ITEM));
         ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(ItemRegistry.TIPPED_ARROW_CUSTOM),
                 TextureMapping.layered(NekomasFixed.id("item/custom_tipped_arrow_base"), NekomasFixed.id("item/custom_tipped_arrow_head")),
                 generator.output);
+        generateQuiver(generator);
         ItemRegistry.FLOWER_CROWNS.values().forEach(crown -> generator.generateFlatItem(crown, ModelTemplates.FLAT_ITEM));
         ItemRegistry.GOAT_HORN_HELMETS.values().forEach(helmet -> generator.generateArmorTrims((ArmorItem) helmet));
         generator.generateFlatItem(ItemRegistry.BOAT_UPGRADE_TEMPLATE, ModelTemplates.FLAT_ITEM);

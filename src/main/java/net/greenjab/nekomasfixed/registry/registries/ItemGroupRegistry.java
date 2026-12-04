@@ -84,6 +84,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.TURTLE_LEGGINGS);
                         entries.accept(ItemRegistry.TURTLE_BOOTS);
                         entries.accept(ItemRegistry.SLINGSHOT);
+                        entries.accept(ItemRegistry.QUIVER);
                         entries.accept(ItemRegistry.WOODEN_SICKLE);
                         entries.accept(ItemRegistry.STONE_SICKLE);
                         entries.accept(ItemRegistry.COPPER_SICKLE);

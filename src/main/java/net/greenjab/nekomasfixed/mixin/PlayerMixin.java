@@ -1,10 +1,12 @@
 package net.greenjab.nekomasfixed.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.greenjab.nekomasfixed.registry.item.FlowerCrownItem;
+import net.greenjab.nekomasfixed.registry.item.quiver.QuiverItem;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.util.ModData;
@@ -22,6 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ProjectileWeaponItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -110,6 +113,17 @@ public class PlayerMixin {
         if (player.getItemInHand(InteractionHand.MAIN_HAND).is(ModTags.SICKLES) && player.getItemInHand(InteractionHand.OFF_HAND).is(ModTags.SICKLES))
             return InteractionResult.PASS;
         return original.call(instance, player, hand);
+    }
+
+    @ModifyReturnValue(method = "getProjectile", at = @At("RETURN"))
+    private ItemStack useQuiverArrows(ItemStack original, ItemStack weapon) {
+        Player player = (Player) (Object) this;
+        if (weapon.getItem() instanceof ProjectileWeaponItem item
+                && ProjectileWeaponItem.getHeldProjectile(player, item.getSupportedHeldProjectiles()).isEmpty()) {
+            ItemStack arrow = QuiverItem.findArrow(player, item.getAllSupportedProjectiles());
+            if (!arrow.isEmpty()) return arrow;
+        }
+        return original;
     }
 
     @Inject(method = "attack", at = @At("HEAD"))

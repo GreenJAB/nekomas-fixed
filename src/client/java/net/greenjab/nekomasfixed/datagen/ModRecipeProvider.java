@@ -416,6 +416,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         generateFlowerCrowns(output);
         generateTurtleRecipes(output);
         generateSlingshotRecipe(output);
+        generateQuiverRecipe(output);
         generateTippedArrowRecipe(output);
         generateSickleRecipes(output);
         generateNautilusRecipes(output);
@@ -588,6 +589,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .define('$', Items.LEATHER)
                 .unlockedBy("has_leather", has(Items.LEATHER))
                 .save(output, NekomasFixed.id("slingshot"));
+    }
+
+    private void generateQuiverRecipe(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ItemRegistry.QUIVER)
+                .pattern("SFS")
+                .pattern("L L")
+                .pattern("LLL")
+                .define('S', Items.STRING)
+                .define('F', Items.FEATHER)
+                .define('L', Items.LEATHER)
+                .unlockedBy("has_leather", has(Items.LEATHER))
+                .save(output, NekomasFixed.id("quiver"));
     }
 
     private void generateTippedArrowRecipe(RecipeOutput output) {

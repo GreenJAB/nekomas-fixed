@@ -3,6 +3,8 @@ package net.greenjab.nekomasfixed.registry.registries;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.item.*;
+import net.greenjab.nekomasfixed.registry.item.quiver.QuiverContents;
+import net.greenjab.nekomasfixed.registry.item.quiver.QuiverItem;
 import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
 import net.greenjab.nekomasfixed.util.AllDyes;
 import net.greenjab.nekomasfixed.util.BoatWoods;
@@ -164,6 +166,8 @@ public class ItemRegistry {
     public static final Holder<Potion> SPICY = register("spicy", new Potion("spicy", new MobEffectInstance(EffectRegistry.SPICY, 200)));
     public static final Item SLINGSHOT = register("slingshot", SlingshotItem::new, new Item.Properties().stacksTo(1).durability(384));
     public static final Item TIPPED_ARROW_CUSTOM = register("tipped_arrow_custom", CustomArrowItem::new, new Item.Properties());
+    public static final Item QUIVER = register("quiver", QuiverItem::new,
+            new Item.Properties().stacksTo(1).component(ComponentRegistry.QUIVER_CONTENTS, QuiverContents.EMPTY));
     public static final Item ANCHOR = register("anchor",
             AnchorItem::new, ModItemSettings.anchor(12.0F, -3.5F));
     public static final Item WOODEN_SICKLE = register("wooden_sickle",

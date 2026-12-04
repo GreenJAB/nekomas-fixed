@@ -2,6 +2,7 @@ package net.greenjab.nekomasfixed.registry.registries;
 
 import com.mojang.serialization.Codec;
 import net.greenjab.nekomasfixed.NekomasFixed;
+import net.greenjab.nekomasfixed.registry.item.quiver.QuiverContents;
 import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
 import net.greenjab.nekomasfixed.registry.other.ComboComponent;
 import net.greenjab.nekomasfixed.registry.other.StoredTimeComponent;
@@ -62,6 +63,11 @@ public class ComponentRegistry {
             "combo_multiplier", builder -> builder
                     .persistent(ComboComponent.CODEC)
                     .networkSynchronized(ComboComponent.PACKET_CODEC)
+                    .cacheEncoding());
+    public static final DataComponentType<QuiverContents> QUIVER_CONTENTS = register(
+            "quiver_contents", builder -> builder
+                    .persistent(QuiverContents.CODEC)
+                    .networkSynchronized(QuiverContents.PACKET_CODEC)
                     .cacheEncoding());
     public static final DataComponentType<TermitesComponent> TERMITES = register(
             "termites", builder -> builder

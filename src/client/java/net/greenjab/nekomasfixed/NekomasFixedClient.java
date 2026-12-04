@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.greenjab.nekomasfixed.mixin.client.ItemPropertiesAccessor;
+import net.greenjab.nekomasfixed.registry.item.quiver.QuiverItem;
 import net.greenjab.nekomasfixed.registries.ModBlockEntityRendererRegistry;
 import net.greenjab.nekomasfixed.registries.ModEntityRendererRegistry;
 import net.greenjab.nekomasfixed.render.entity.WildfireShieldModelRenderer;
@@ -69,6 +70,8 @@ public class NekomasFixedClient implements ClientModInitializer {
         ItemPropertiesAccessor.invokeRegister(ItemRegistry.SLINGSHOT, ResourceLocation.withDefaultNamespace("pull"),
                 (stack, level, entity, seed) -> entity != null && entity.getUseItem() == stack
                         ? (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / 10.0F : 0.0F);
+        ItemPropertiesAccessor.invokeRegister(ItemRegistry.QUIVER, net.greenjab.nekomasfixed.NekomasFixed.id("empty"),
+                (stack, level, entity, seed) -> QuiverItem.getContents(stack).isEmpty() ? 1.0F : 0.0F);
         BuiltinItemRendererRegistry.INSTANCE.register(ItemRegistry.WILDFIRE_SHIELD, new WildfireShieldModelRenderer());
         BuiltinItemRendererRegistry.INSTANCE.register(ItemRegistry.WILDFIRE_TRIDENT, new WildfireTridentModelRenderer());
         ModelLoadingPlugin.register(context -> context.addModels(WILDFIRE_TRIDENT_IN_HAND, SLINGSHOT_PULLING));

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "nekomasfixed:item/quiver_empty",
+      "predicate": {
+        "nekomasfixed:empty": 1
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "nekomasfixed:item/quiver"
+  }
+}
