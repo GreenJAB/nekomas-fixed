@@ -110,9 +110,9 @@ public class ItemRegistry {
             new SmithingTemplateItem(
                     Component.translatable("item.nekomasfixed.helmets").withStyle(ChatFormatting.BLUE),
                     Component.translatable("item.nekomasfixed.nether_heart").withStyle(ChatFormatting.BLUE),
-                    Component.empty(),
-                    Component.empty(),
-                    Component.empty(),
+                    Component.translatable("upgrade.nekomasfixed.crown_upgrade").withStyle(ChatFormatting.GRAY),
+                    Component.translatable("item.nekomasfixed.crown_smithing_template.base_slot_description"),
+                    Component.translatable("item.nekomasfixed.crown_smithing_template.additions_slot_description"),
                     List.of(NekomasFixed.id("item/empty_slot_helmet")),
                     List.of(NekomasFixed.id("item/empty_slot_nether_heart"))));
     public static final FoodProperties BAOBAB_FRUIT_FOOD = new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build();
@@ -568,8 +568,10 @@ public class ItemRegistry {
 
     public static void registerItems() {
         NekomasFixed.LOGGER.info("Registering items");
-        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(List.of(NETHER_HEART, JEWEL_ARMOR_TRIM_SMITHING_TEMPLATE, CROWN_SMITHING_TEMPLATE), (builder, item) -> builder
-                .set(DataComponents.RARITY, Rarity.UNCOMMON)
-                .set(DataComponents.FIRE_RESISTANT, Unit.INSTANCE)));
+        DefaultItemComponentEvents.MODIFY.register(context -> {
+            context.modify(List.of(NETHER_HEART, JEWEL_ARMOR_TRIM_SMITHING_TEMPLATE, CROWN_SMITHING_TEMPLATE), (builder, item) -> builder
+                    .set(DataComponents.FIRE_RESISTANT, Unit.INSTANCE));
+            context.modify(NETHER_HEART, builder -> builder.set(DataComponents.RARITY, Rarity.UNCOMMON));
+        });
     }
 }
