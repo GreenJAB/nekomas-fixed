@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.registries.EffectRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
+import net.greenjab.nekomasfixed.util.ModTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -55,7 +56,7 @@ public abstract class LivingEntityMixin {
     @ModifyVariable(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isSleeping()Z"), ordinal = 0, argsOnly = true)
     private float turtleArmorBlock(float damage, @Local(argsOnly = true) DamageSource source) {
         LivingEntity self = (LivingEntity) (Object) this;
-        if (self.getItemBySlot(EquipmentSlot.HEAD).is(Items.TURTLE_HELMET)
+        if (self.getItemBySlot(EquipmentSlot.HEAD).is(ModTags.TURTLE_HELMETS)
                 && source.getDirectEntity() instanceof Player attacker
                 && attacker.getMainHandItem().is(Items.MACE)
                 && MaceItem.canSmashAttack(attacker)) {

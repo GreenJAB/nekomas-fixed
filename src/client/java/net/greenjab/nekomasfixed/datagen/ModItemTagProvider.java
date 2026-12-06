@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
+import net.greenjab.nekomasfixed.util.GoatHornHelmetTiers;
 import net.greenjab.nekomasfixed.util.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -166,6 +167,9 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
             getOrCreateTagBuilder(ModTags.GOAT_HORN_HELMETS).add(BuiltInRegistries.ITEM.getKey(helmet));
             getOrCreateTagBuilder(ItemTags.HEAD_ARMOR).add(BuiltInRegistries.ITEM.getKey(helmet));
         });
+        getOrCreateTagBuilder(ModTags.TURTLE_HELMETS)
+                .add(BuiltInRegistries.ITEM.getKey(Items.TURTLE_HELMET))
+                .add(BuiltInRegistries.ITEM.getKey(ItemRegistry.GOAT_HORN_HELMETS.get(GoatHornHelmetTiers.TURTLE)));
         // Moobloom food: every vanilla flower (open_eyeblossom is 26.x-only and skipped).
         getOrCreateTagBuilder(ModTags.MOOBLOOM_FLOWERS)
                 .add(BuiltInRegistries.ITEM.getKey(Items.DANDELION))

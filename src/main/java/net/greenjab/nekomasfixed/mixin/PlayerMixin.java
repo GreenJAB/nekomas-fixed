@@ -22,6 +22,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
@@ -61,6 +62,11 @@ public class PlayerMixin {
                 PE.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 200, 0, false, false, true));
             }
         }
+    }
+
+    @WrapOperation(method = "turtleHelmetTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"))
+    private boolean turtleHelmetTag(ItemStack stack, Item item, Operation<Boolean> original) {
+        return stack.is(ModTags.TURTLE_HELMETS);
     }
 
     // Turtle Knee Pads: mining speed is not reduced underwater (restores the
