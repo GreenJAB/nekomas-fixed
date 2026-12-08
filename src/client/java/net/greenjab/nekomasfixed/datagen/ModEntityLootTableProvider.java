@@ -4,7 +4,12 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableProvider;
 import net.greenjab.nekomasfixed.registry.registries.EntityTypeRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
+import net.greenjab.nekomasfixed.registry.registries.LootTableRegistry;
+import net.greenjab.nekomasfixed.util.AllDyes;
+import net.greenjab.nekomasfixed.util.BlockDyeMap;
+import net.greenjab.nekomasfixed.util.ModColors;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -39,6 +44,8 @@ public class ModEntityLootTableProvider extends SimpleFabricLootTableProvider {
         output.accept(EntityTypeRegistry.DERELICT.getDefaultLootTable(), commonDrop(Items.ROTTEN_FLESH));
         output.accept(EntityTypeRegistry.RIME.getDefaultLootTable(), commonDrop(Items.ROTTEN_FLESH));
         output.accept(EntityTypeRegistry.DRENCHED.getDefaultLootTable(), commonDrop(Items.BONE));
+        ModColors.VALUES.forEach(color -> output.accept(LootTableRegistry.sheep(color.getDye()),
+                EntityLootSubProvider.createSheepTable(BlockDyeMap.WOOL.get(AllDyes.valueOf(color.getDye().name())))));
     }
 
     private LootTable.Builder commonDrop(Item item) {

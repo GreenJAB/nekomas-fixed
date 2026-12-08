@@ -40,7 +40,7 @@ import java.util.concurrent.CompletableFuture;
  * Generates the colour-suite recipes + their unlock advancements.
  * Bricks use vanilla shaped/stonecutting builders (main's brick recipes are a
  * plain-to-coloured craft, not a recolour). Dyeing recipes (spotted wool/carpet,
- * froglight, ancient wool/carpet/bed/shulker) are vanilla crafting_shapeless; the
+ * froglight, ancient wool/carpet/bed) are vanilla crafting_shapeless; the
  * same-colour craft is excluded by filtering the input (like vanilla).
  */
 public class ModRecipeProvider extends FabricRecipeProvider {
@@ -61,12 +61,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             Items.YELLOW_BED, Items.LIME_BED, Items.PINK_BED, Items.GRAY_BED,
             Items.LIGHT_GRAY_BED, Items.CYAN_BED, Items.PURPLE_BED, Items.BLUE_BED,
             Items.BROWN_BED, Items.GREEN_BED, Items.RED_BED, Items.BLACK_BED,
-    };
-    private static final Item[] VANILLA_SHULKERS = {
-            Items.WHITE_SHULKER_BOX, Items.ORANGE_SHULKER_BOX, Items.MAGENTA_SHULKER_BOX, Items.LIGHT_BLUE_SHULKER_BOX,
-            Items.YELLOW_SHULKER_BOX, Items.LIME_SHULKER_BOX, Items.PINK_SHULKER_BOX, Items.GRAY_SHULKER_BOX,
-            Items.LIGHT_GRAY_SHULKER_BOX, Items.CYAN_SHULKER_BOX, Items.PURPLE_SHULKER_BOX, Items.BLUE_SHULKER_BOX,
-            Items.BROWN_SHULKER_BOX, Items.GREEN_SHULKER_BOX, Items.RED_SHULKER_BOX, Items.BLACK_SHULKER_BOX,
     };
 
     public ModRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
@@ -488,7 +482,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         banner(output, ItemRegistry.AQUA_BANNER, ItemRegistry.AQUA_WOOL);
         banner(output, ItemRegistry.INDIGO_BANNER, ItemRegistry.INDIGO_WOOL);
         banner(output, ItemRegistry.MAROON_BANNER, ItemRegistry.MAROON_WOOL);
-        generateAncientShulkerBox(output);
         generateAncientConcreteTerracotta(output);
         generateAncientGlazedTerracotta(output);
 
@@ -751,25 +744,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .save(output, NekomasFixed.id(name));
             recolour(output, "dye_" + name, "bed_dye", allBut(dyeableItems(VANILLA_BEDS, BlockDyeMap.BED.values()), s.bed()), s.dye(), s.bed(),
                     RecipeCategory.DECORATIONS, "has_dye", has(s.dye()));
-        }
-    }
-
-    // Ancient-colour shulker boxes: dye any other shulker box with the ancient dye
-    // (filtered out the target colour, like vanilla). Main used crafting_transmute.
-    private void generateAncientShulkerBox(RecipeOutput output) {
-        record ShulkerSet(Item box, Item dye) {
-        }
-        ShulkerSet[] sets = {
-                new ShulkerSet(ItemRegistry.AMBER_SHULKER_BOX, ItemRegistry.AMBER_DYE),
-                new ShulkerSet(ItemRegistry.AQUA_SHULKER_BOX, ItemRegistry.AQUA_DYE),
-                new ShulkerSet(ItemRegistry.INDIGO_SHULKER_BOX, ItemRegistry.INDIGO_DYE),
-                new ShulkerSet(ItemRegistry.MAROON_SHULKER_BOX, ItemRegistry.MAROON_DYE),
-        };
-        for (ShulkerSet s : sets) {
-            String name = BuiltInRegistries.ITEM.getKey(s.box()).getPath(); // e.g. amber_shulker_box
-            recolour(output, name, "shulker_box_dye", allBut(dyeableItems(VANILLA_SHULKERS, BlockDyeMap.SHULKER_BOX.values()), s.box()),
-                    s.dye(), s.box(),
-                    RecipeCategory.DECORATIONS, "has_item", has(s.dye()));
         }
     }
 

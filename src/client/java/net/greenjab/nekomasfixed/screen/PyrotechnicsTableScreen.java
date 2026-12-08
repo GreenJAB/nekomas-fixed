@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
@@ -161,7 +162,7 @@ public class PyrotechnicsTableScreen extends AbstractContainerScreen<Pyrotechnic
             }
         }
         this.cycleIcon(context, this.dyeOrStarSlot, deltaTicks);
-        if (this.menu.slots.getFirst().hasItem() && PyrotechnicsMenu.isDye(this.menu.slots.getFirst().getItem().getItem())) {
+        if (this.menu.slots.getFirst().hasItem() && this.menu.slots.getFirst().getItem().getItem() instanceof DyeItem) {
             this.cycleIcon(context, this.shapeSlot, deltaTicks);
             this.cycleIcon(context, this.twinkleSlot, deltaTicks);
             this.cycleIcon(context, this.trailSlot, deltaTicks);

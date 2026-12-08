@@ -10,10 +10,12 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.greenjab.nekomasfixed.registry.registries.*;
 import net.greenjab.nekomasfixed.registry.worldgen.BiomeAdditions;
 import net.greenjab.nekomasfixed.registry.worldgen.ModWorldGeneration;
+import net.greenjab.nekomasfixed.util.ModColors;
 import net.greenjab.nekomasfixed.util.ModTreeDecorators;
 import net.greenjab.nekomasfixed.util.ModTrunkPlacers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.animal.Ocelot;
@@ -22,6 +24,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -62,6 +65,7 @@ public class NekomasFixed implements ModInitializer {
         ItemRegistry.registerItems();
         VillagerRegistry.registerVillagers();
         ItemRegistry.DYED_BRUSHES.values().forEach(brush -> DispenserBlock.registerBehavior(brush, new DyedBrushBehaviour()));
+        ModColors.VALUES.forEach(color -> DispenserBlock.registerBehavior(ShulkerBoxBlock.getBlockByColor(color.getDye()), new ShulkerBoxDispenseBehavior()));
         DispenserBlock.registerProjectileBehavior(ItemRegistry.TIPPED_ARROW_CUSTOM);
         ScreenHandlerRegistry.registerScreenHandlers();
         EntityTypeRegistry.registerEntityType();

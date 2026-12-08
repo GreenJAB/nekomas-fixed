@@ -11,6 +11,7 @@ import net.greenjab.nekomasfixed.util.BoatWoods;
 import net.greenjab.nekomasfixed.util.CrownTiers;
 import net.greenjab.nekomasfixed.util.FlowerCrownVariants;
 import net.greenjab.nekomasfixed.util.GoatHornHelmetTiers;
+import net.greenjab.nekomasfixed.util.ModColors;
 import net.greenjab.nekomasfixed.util.ModItemSettings;
 import net.greenjab.nekomasfixed.util.SickleTiers;
 import net.minecraft.ChatFormatting;
@@ -415,10 +416,10 @@ public class ItemRegistry {
     public static final Item INDIGO_SHULKER_BOX = register(BlockRegistry.INDIGO_SHULKER_BOX, shulkerBoxProperties());
     public static final Item MAROON_SHULKER_BOX = register(BlockRegistry.MAROON_SHULKER_BOX, shulkerBoxProperties());
 
-    public static final Item AMBER_DYE = registerDye("amber_dye");
-    public static final Item AQUA_DYE = registerDye("aqua_dye");
-    public static final Item INDIGO_DYE = registerDye("indigo_dye");
-    public static final Item MAROON_DYE = registerDye("maroon_dye");
+    public static final Item AMBER_DYE = registerDye("amber_dye", ModColors.AMBER);
+    public static final Item AQUA_DYE = registerDye("aqua_dye", ModColors.AQUA);
+    public static final Item INDIGO_DYE = registerDye("indigo_dye", ModColors.INDIGO);
+    public static final Item MAROON_DYE = registerDye("maroon_dye", ModColors.MAROON);
 
     public static final EnumMap<AllDyes, Item> DYED_BRUSHES = new EnumMap<>(AllDyes.class);
 
@@ -543,8 +544,8 @@ public class ItemRegistry {
                 new Item.Properties().stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY));
     }
 
-    private static Item registerDye(String id) {
-        return Registry.register(BuiltInRegistries.ITEM, NekomasFixed.id(id), new ModDyeItems(new Item.Properties()));
+    private static Item registerDye(String id, ModColors color) {
+        return Registry.register(BuiltInRegistries.ITEM, NekomasFixed.id(id), new DyeItem(color.getDye(), new Item.Properties()));
     }
 
     // 1.21.1 spawn eggs are SpawnEggItem(type, base, highlight, props) — no 26.x

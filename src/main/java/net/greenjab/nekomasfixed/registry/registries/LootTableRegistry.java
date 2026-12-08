@@ -2,6 +2,7 @@ package net.greenjab.nekomasfixed.registry.registries;
 
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
@@ -30,6 +31,11 @@ public final class LootTableRegistry {
     public static final ResourceKey<LootTable> WILDFIRE_SPAWNER_OMINOUS =
             ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
                     NekomasFixed.id("spawners/wildfire_ominous"));
+
+    public static ResourceKey<LootTable> sheep(DyeColor color) {
+        return ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+                NekomasFixed.id("entities/sheep/" + color.getName()));
+    }
 
     private LootTableRegistry() {
     }

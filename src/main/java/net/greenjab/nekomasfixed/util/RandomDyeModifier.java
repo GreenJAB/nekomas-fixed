@@ -1,7 +1,6 @@
 package net.greenjab.nekomasfixed.util;
 
 import com.mojang.serialization.MapCodec;
-import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.registry.registries.LootFunctionRegistry;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
@@ -33,7 +32,6 @@ public class RandomDyeModifier implements LootItemFunction {
         for (DyeColor color : DyeColor.values()) {
             dyes.add(DyeItem.byColor(color));
         }
-        dyes.addAll(List.of(ItemRegistry.AMBER_DYE, ItemRegistry.AQUA_DYE, ItemRegistry.INDIGO_DYE, ItemRegistry.MAROON_DYE));
         return new ItemStack(dyes.get(random.nextInt(dyes.size())), stack.getCount());
     }
 

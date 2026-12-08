@@ -2,10 +2,7 @@ package net.greenjab.nekomasfixed.screen;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
-import net.greenjab.nekomasfixed.registry.item.ModDyeItems;
-import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ScreenHandlerRegistry;
-import net.greenjab.nekomasfixed.util.ModColors;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -35,12 +32,6 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
     private final Container output = new SimpleContainer(1);
     private final DataSlot selectedPattern = DataSlot.standalone();
 
-    // 1.21.1: ancient dyes are ModDyeItems (vanilla DyeItem requires one of the 16
-    // DyeColors), so every dye check must accept both classes.
-    public static boolean isDye(Item item) {
-        return item instanceof DyeItem || item instanceof ModDyeItems;
-    }
-
     public PyrotechnicsMenu(int syncId, Inventory playerInventory) {
         super(ScreenHandlerRegistry.PYROTECHNICS, syncId);
         this.addDataSlot(selectedPattern);
@@ -48,76 +39,76 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
         // dyes / stars
         this.addSlot(new Slot(this.input, 0, 8, 16)
         { @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return stack.is(Items.FIREWORK_STAR) || isDye(stack.getItem());}});
+                return stack.is(Items.FIREWORK_STAR) || stack.getItem() instanceof DyeItem;}});
         this.addSlot(new Slot(this.input, 1, 8+18, 16)
         {   @Override public boolean isActive() {
                 return slots.getFirst().hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) ? isDye(stack.getItem())
+                return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                     : slots.getFirst().getItem().is(Items.FIREWORK_STAR) &&stack.is(Items.FIREWORK_STAR);}});
         this.addSlot(new Slot(this.input, 2, 8+18*2, 16)
         {   @Override public boolean isActive() {
                 return slots.get(1).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) ? isDye(stack.getItem())
+                return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                         : slots.getFirst().getItem().is(Items.FIREWORK_STAR) &&stack.is(Items.FIREWORK_STAR);}});
         this.addSlot(new Slot(this.input, 3, 8+18*3, 16)
         {   @Override public boolean isActive() {
                 return slots.get(2).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) ? isDye(stack.getItem())
+                return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                         : slots.getFirst().getItem().is(Items.FIREWORK_STAR) &&stack.is(Items.FIREWORK_STAR);}});
         this.addSlot(new Slot(this.input, 4, 8+18*4, 16)
         {   @Override public boolean isActive() {
                 return slots.get(3).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) ? isDye(stack.getItem())
+                return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                         : slots.getFirst().getItem().is(Items.FIREWORK_STAR) &&stack.is(Items.FIREWORK_STAR);}});
         // fade / gunpowder
         this.addSlot(new Slot(this.input, 5, 8, 35)
         {   @Override public boolean isActive() {
                 return slots.getFirst().hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) ? isDye(stack.getItem())
+                return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                     : slots.getFirst().getItem().is(Items.FIREWORK_STAR) && stack.is(Items.GUNPOWDER);}});
         this.addSlot(new Slot(this.input, 6, 8+18, 35)
         {   @Override public boolean isActive() {
                 return slots.get(5).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) ? isDye(stack.getItem())
+                return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                     : slots.getFirst().getItem().is(Items.FIREWORK_STAR) && stack.is(Items.GUNPOWDER);}});
         this.addSlot(new Slot(this.input, 7, 8+18*2, 35)
         {   @Override public boolean isActive() {
                 return slots.get(6).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) ? isDye(stack.getItem())
+                return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                     : slots.getFirst().getItem().is(Items.FIREWORK_STAR) && stack.is(Items.GUNPOWDER);}});
         this.addSlot(new Slot(this.input, 8, 8+18*3, 35)
         {   @Override public boolean isActive() {
-                return (slots.get(7).hasItem() && isDye(slots.get(0).getItem().getItem())) || this.hasItem();}
+                return (slots.get(7).hasItem() && slots.get(0).getItem().getItem() instanceof DyeItem) || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) && isDye(stack.getItem());}});
+                return slots.getFirst().getItem().getItem() instanceof DyeItem && stack.getItem() instanceof DyeItem;}});
         this.addSlot(new Slot(this.input, 9, 8+18*4, 35)
         {   @Override public boolean isActive() {
                 return slots.get(8).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) && isDye(stack.getItem());}});
+                return slots.getFirst().getItem().getItem() instanceof DyeItem && stack.getItem() instanceof DyeItem;}});
         // shape
         this.addSlot(new Slot(this.input, 10, 33, 54)
         {   @Override public boolean isActive() {
-                return isDye(slots.getFirst().getItem().getItem()) || this.hasItem();}
+                return slots.getFirst().getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return isActive() && (stack.is(Items.FIRE_CHARGE)|| stack.is(Items.GOLD_NUGGET)|| stack.is(Items.CREEPER_BANNER_PATTERN)|| stack.is(Items.FEATHER));}});
         // glowstone
         this.addSlot(new Slot(this.input, 11, 62, 54)
         {   @Override public boolean isActive() {
-                return isDye(slots.getFirst().getItem().getItem()) || this.hasItem();}
+                return slots.getFirst().getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return isActive() && (stack.is(Items.GLOWSTONE_DUST));}});
         // diamond
         this.addSlot(new Slot(this.input, 12, 80, 54)
         {   @Override public boolean isActive() {
-                return isDye(slots.getFirst().getItem().getItem()) || this.hasItem();}
+                return slots.getFirst().getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return isActive() && (stack.is(Items.DIAMOND));}});
         // gunpowder / paper
@@ -125,7 +116,7 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
         {    @Override public boolean isActive() {
                 return slots.getFirst().hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
-                return isDye(slots.getFirst().getItem().getItem()) ? stack.is(Items.GUNPOWDER)
+                return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.is(Items.GUNPOWDER)
                     : slots.getFirst().getItem().is(Items.FIREWORK_STAR) && stack.is(Items.PAPER);}});
 
         this.addSlot(new Slot(this.output, 0, 152, 73) {
@@ -202,27 +193,19 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
     private void updateResult() {
         ItemStack newOutput = ItemStack.EMPTY;
         if (slots.getFirst().hasItem()) {
-            if (isDye(slots.getFirst().getItem().getItem()) && slots.get(13).getItem().is(Items.GUNPOWDER)) {
-                if (slots.stream().filter(slot -> slot.getContainerSlot()<10 && slot.hasItem() && slot.container==input).allMatch(slot -> isDye(slot.getItem().getItem()))) {
+            if (slots.getFirst().getItem().getItem() instanceof DyeItem && slots.get(13).getItem().is(Items.GUNPOWDER)) {
+                if (slots.stream().filter(slot -> slot.getContainerSlot()<10 && slot.hasItem() && slot.container==input).allMatch(slot -> slot.getItem().getItem() instanceof DyeItem)) {
                     FireworkExplosion.Shape type = TYPE_MODIFIER_MAP.getOrDefault(slots.get(10).getItem().getItem(), FireworkExplosion.Shape.SMALL_BALL);
                     boolean twinkle = slots.get(11).getItem().is(Items.GLOWSTONE_DUST);
                     boolean trail = slots.get(12).getItem().is(Items.DIAMOND);
                     IntList colorList = new IntArrayList();
                     slots.stream().filter(slot -> slot.getContainerSlot()<5 && slot.hasItem() && slot.container==input).forEach(slot -> {
                         Item item = slot.getItem().getItem();
-                        if (item.equals(ItemRegistry.AMBER_DYE)) colorList.add(ModColors.AMBER.getColor());
-                        else if (item.equals(ItemRegistry.AQUA_DYE)) colorList.add(ModColors.AQUA.getColor());
-                        else if (item.equals(ItemRegistry.MAROON_DYE)) colorList.add(ModColors.MAROON.getColor());
-                        else if (item.equals(ItemRegistry.INDIGO_DYE)) colorList.add(ModColors.INDIGO.getColor());
-                        else colorList.add(item instanceof DyeItem dyeItem ? dyeItem.getDyeColor().getFireworkColor() : DyeColor.WHITE.getFireworkColor());});
+                        colorList.add(item instanceof DyeItem dyeItem ? dyeItem.getDyeColor().getFireworkColor() : DyeColor.WHITE.getFireworkColor());});
                     IntList fadeList = new IntArrayList();
                     slots.stream().filter(slot -> slot.getContainerSlot()>=5 && slot.getContainerSlot()<10 && slot.hasItem() && slot.container==input).forEach(slot -> {
                         Item item = slot.getItem().getItem();
-                        if (item.equals(ItemRegistry.AMBER_DYE)) fadeList.add(ModColors.AMBER.getColor());
-                        else if (item.equals(ItemRegistry.AQUA_DYE)) fadeList.add(ModColors.AQUA.getColor());
-                        else if (item.equals(ItemRegistry.MAROON_DYE)) fadeList.add(ModColors.MAROON.getColor());
-                        else if (item.equals(ItemRegistry.INDIGO_DYE)) fadeList.add(ModColors.INDIGO.getColor());
-                        else fadeList.add(item instanceof DyeItem dyeItem ? dyeItem.getDyeColor().getFireworkColor() : DyeColor.WHITE.getFireworkColor());});
+                        fadeList.add(item instanceof DyeItem dyeItem ? dyeItem.getDyeColor().getFireworkColor() : DyeColor.WHITE.getFireworkColor());});
 
                     newOutput = new ItemStack(Items.FIREWORK_STAR);
                     newOutput.set(DataComponents.FIREWORK_EXPLOSION, new FireworkExplosion(type, colorList, fadeList, trail, twinkle));
