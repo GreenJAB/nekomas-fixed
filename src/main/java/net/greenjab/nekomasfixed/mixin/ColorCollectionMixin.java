@@ -1,59 +1,24 @@
 package net.greenjab.nekomasfixed.mixin;
 
 import net.greenjab.nekomasfixed.util.CustomDyePick;
+import net.minecraft.references.BlockItemId;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import org.apache.commons.lang3.function.TriFunction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
 @Mixin(ColorCollection.class)
 public abstract class ColorCollectionMixin<T> {
 
-    @Inject(method = "pick", at = @At("HEAD"), cancellable = true)
-    public void pick(DyeColor dyeColor, CallbackInfoReturnable<T> cir) {
-        ColorCollection<T> collection = (ColorCollection<T>) (Object) this;
-        T result;
 
-        if (dyeColor == DyeColor.WHITE) {
-            result = collection.white();
-        } else if (dyeColor == DyeColor.ORANGE) {
-            result = collection.orange();
-        } else if (dyeColor == DyeColor.MAGENTA) {
-            result = collection.magenta();
-        } else if (dyeColor == DyeColor.LIGHT_BLUE) {
-            result = collection.lightBlue();
-        } else if (dyeColor == DyeColor.YELLOW) {
-            result = collection.yellow();
-        } else if (dyeColor == DyeColor.LIME) {
-            result = collection.lime();
-        } else if (dyeColor == DyeColor.PINK) {
-            result = collection.pink();
-        } else if (dyeColor == DyeColor.GRAY) {
-            result = collection.gray();
-        } else if (dyeColor == DyeColor.LIGHT_GRAY) {
-            result = collection.lightGray();
-        } else if (dyeColor == DyeColor.CYAN) {
-            result = collection.cyan();
-        } else if (dyeColor == DyeColor.PURPLE) {
-            result = collection.purple();
-        } else if (dyeColor == DyeColor.BLUE) {
-            result = collection.blue();
-        } else if (dyeColor == DyeColor.BROWN) {
-            result = collection.brown();
-        } else if (dyeColor == DyeColor.GREEN) {
-            result = collection.green();
-        } else if (dyeColor == DyeColor.RED) {
-            result = collection.red();
-        } else if (dyeColor == DyeColor.BLACK) {
-            result = collection.black();
-        } else {
-            T custom = CustomDyePick.pick(collection, dyeColor);
-            result = custom != null ? custom : collection.black();
-        }
-
-        cir.setReturnValue(result);
-        cir.cancel();
-    }
 }

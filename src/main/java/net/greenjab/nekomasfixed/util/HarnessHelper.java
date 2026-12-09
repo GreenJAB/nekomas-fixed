@@ -6,11 +6,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.equipment.Equippable;
 
 public class HarnessHelper {
 
-    public static Equippable ofHarness(ModColors color) {
+    public static Equippable ofHarness(DyeColor color) {
         HolderGetter<EntityType<?>> registryEntryLookup =
                 BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.ENTITY_TYPE);
 

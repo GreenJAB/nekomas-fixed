@@ -1,6 +1,7 @@
 package net.greenjab.nekomasfixed.mixin;
 
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
+import net.greenjab.nekomasfixed.util.ExtraDyes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
@@ -17,26 +18,26 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static net.greenjab.nekomasfixed.util.ModColors.*;
+
 
 @Mixin(DyeItem.class)
 public class DyeItemMixin {
     @Inject(method = "tryApplyToSign", at = @At("RETURN"), cancellable = true)
     private void changeDye(Level level, SignBlockEntity sign, SignTextSlot slot, ItemStack item, Player player, CallbackInfoReturnable<Boolean> cir) {
         if (item.is(ItemRegistry.AMBER_DYE)) {
-            applyDye(sign, slot, AMBER.getColor());
+            applyDye(sign, slot, ExtraDyes.AMBER.getTextureDiffuseColor());
             cir.setReturnValue(true);
         }
         if (item.is(ItemRegistry.AQUA_DYE)) {
-            applyDye(sign, slot, AQUA.getColor());
+            applyDye(sign, slot, ExtraDyes.AQUA.getTextureDiffuseColor());
             cir.setReturnValue(true);
         }
         if (item.is(ItemRegistry.INDIGO_DYE)) {
-            applyDye(sign, slot, INDIGO.getColor());
+            applyDye(sign, slot, ExtraDyes.INDIGO.getTextureDiffuseColor());
             cir.setReturnValue(true);
         }
         if (item.is(ItemRegistry.MAROON_DYE)) {
-            applyDye(sign, slot, MAROON.getColor());
+            applyDye(sign, slot, ExtraDyes.MAROON.getTextureDiffuseColor());
             cir.setReturnValue(true);
         }
     }

@@ -7,38 +7,27 @@ import net.greenjab.nekomasfixed.registry.recipe.CustomTippedArrowRecipe;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.registry.registries.RecipeRegistry;
-import net.greenjab.nekomasfixed.util.AllDyes;
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
 import net.greenjab.nekomasfixed.util.ItemDyeMap;
 import net.greenjab.nekomasfixed.util.ModTags;
 import net.greenjab.nekomasfixed.util.*;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.data.loot.packs.VanillaLootTableProvider;
 import net.minecraft.data.recipes.*;
-import net.minecraft.data.recipes.packs.VanillaRecipeProvider;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.entity.animal.sheep.Sheep;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import org.jspecify.annotations.NonNull;
@@ -171,7 +160,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 createGoatHornRecipe(Items.TURTLE_HELMET, ItemRegistry.GOAT_HORN_TURTLE_HELMET).save(output);
                 createGoatHornRecipe(Items.COPPER_HELMET, ItemRegistry.GOAT_HORN_COPPER_HELMET).save(output);
 
-                for (AllDyes colour : AllDyes.values()) {
+                for (DyeColor colour : DyeColor.values()) {
                     createRingRecipe(RecipeCategory.MISC, ItemDyeMap.DYE.get(colour), Items.BRUSH, ItemDyeMap.BRUSH.get(colour), "dyed_brush", 1)
                             .save(output);
 
@@ -261,7 +250,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
                         .save(output);
 
-                for (AllDyes colour : AllDyes.values()) {
+                for (DyeColor colour : DyeColor.values()) {
                     Item wool = BlockDyeMap.SPOTTED_WOOL.get(colour).asItem();
                     Item slab = BlockDyeMap.SPOTTED_WOOL_SLABS.get(colour).asItem();
                     Item stairs = BlockDyeMap.SPOTTED_WOOL_STAIRS.get(colour).asItem();
@@ -282,8 +271,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 this.colorItemWithDye(ItemDyeMap.DYE.values().stream().toList(), spotted_wool_slabs, "spotted_wool_slab_dye", RecipeCategory.BUILDING_BLOCKS);
                 this.colorItemWithDye(ItemDyeMap.DYE.values().stream().toList(), spotted_wool_stairs, "spotted_wool_stairs_dye", RecipeCategory.BUILDING_BLOCKS);
 
-                AllDyes[] customDyes = new AllDyes[]{ AllDyes.AMBER, AllDyes.AQUA, AllDyes.INDIGO, AllDyes.MAROON };
-                for (AllDyes colour : customDyes) {
+                DyeColor[] customDyes = new DyeColor[]{ ExtraDyes.AMBER, ExtraDyes.AQUA, ExtraDyes.INDIGO, ExtraDyes.MAROON};
+                for (DyeColor colour : customDyes) {
                     Item wool = BlockDyeMap.WOOL.get(colour).asItem();
                     Item woolSlab = BlockDyeMap.WOOL_SLABS.get(colour).asItem();
                     Item woolStairs = BlockDyeMap.WOOL_STAIRS.get(colour).asItem();
@@ -316,10 +305,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, concreteStairs, concrete);
                 }
 
-                AllDyes[] customDyes2 = new AllDyes[]{ AllDyes.AMBER, AllDyes.AQUA, AllDyes.INDIGO, AllDyes.MAROON };
+                DyeColor[] customDyes2 = new DyeColor[]{ ExtraDyes.AMBER, ExtraDyes.AQUA, ExtraDyes.INDIGO, ExtraDyes.MAROON};
                 ArrayList<Item> customCushionItems = new ArrayList<>();
 
-                for (AllDyes colour : customDyes2) {
+                for (DyeColor colour : customDyes2) {
                     Item cushion = ItemDyeMap.CUSHIONS.get(colour);
                     Item woolSlab = BlockDyeMap.WOOL_SLABS.get(colour).asItem();
                     customCushionItems.add(cushion);
@@ -374,7 +363,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_string", has(Items.STRING))
                         .save(output);
 
-                for (AllDyes colour : AllDyes.values()) {
+                for (DyeColor colour : DyeColor.values()) {
                     Item dye = switch (colour) {
                         case WHITE -> Items.DYE.white();
                         case ORANGE -> Items.DYE.orange();
@@ -392,7 +381,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         case GREEN -> Items.DYE.green();
                         case RED -> Items.DYE.red();
                         case BLACK -> Items.DYE.black();
-                        case AMBER, AQUA, INDIGO, MAROON -> ItemDyeMap.DYE.get(colour);
+                        default -> ItemDyeMap.DYE.get(colour);
                     };
                     Item prism = switch (colour) {
                         case WHITE -> ItemRegistry.WHITE_PRISM;
@@ -411,10 +400,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         case GREEN -> ItemRegistry.GREEN_PRISM;
                         case RED -> ItemRegistry.RED_PRISM;
                         case BLACK -> ItemRegistry.BLACK_PRISM;
-                        case AMBER -> ItemRegistry.AMBER_PRISM;
-                        case AQUA -> ItemRegistry.AQUA_PRISM;
-                        case INDIGO -> ItemRegistry.INDIGO_PRISM;
-                        case MAROON -> ItemRegistry.MAROON_PRISM;
+                        default -> switch (colour.getName()){
+                            case "AMBER" -> ItemRegistry.AMBER_PRISM;
+                            case "AQUA" -> ItemRegistry.AQUA_PRISM;
+                            case "MAROON" -> ItemRegistry.MAROON_PRISM;
+                            case "INDIGO" -> ItemRegistry.INDIGO_PRISM;
+                            default -> throw new IllegalStateException("Unexpected value: " + colour.getName());
+                        };
                     };
 
                     shaped(RecipeCategory.BUILDING_BLOCKS, prism, 1)

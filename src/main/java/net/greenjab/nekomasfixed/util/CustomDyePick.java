@@ -10,9 +10,9 @@ import java.util.List;
 
 public class CustomDyePick {
 
-    private static List<EnumMap<AllDyes, Block>> maps;
+    private static List<EnumMap<DyeColor, Block>> maps;
 
-    private static List<EnumMap<AllDyes, Block>> maps() {
+    private static List<EnumMap<DyeColor, Block>> maps() {
         if (maps == null) {
             maps = List.of(
                     BlockDyeMap.BRICKS, BlockDyeMap.BRICK_SLAB, BlockDyeMap.BRICK_STAIRS, BlockDyeMap.BRICK_WALL,
@@ -29,15 +29,15 @@ public class CustomDyePick {
 
     @SuppressWarnings("unchecked")
     public static <T> T pick(ColorCollection<T> collection, DyeColor color) {
-        AllDyes dye = null;
-        for (AllDyes d : AllDyes.values()) {
+        DyeColor dye = null;
+        for (DyeColor d : DyeColor.values()) {
             if (d.getName().equals(color.getName())) { dye = d; break; }
         }
         if (dye == null) return null;
 
         T white = collection.white();
-        for (EnumMap<AllDyes, Block> map : maps()) {
-            Block mapWhite = map.get(AllDyes.WHITE);
+        for (EnumMap<DyeColor, Block> map : maps()) {
+            Block mapWhite = map.get(DyeColor.WHITE);
             Block target = map.get(dye);
             if (mapWhite == null || target == null) continue;
 

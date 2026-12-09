@@ -1,7 +1,6 @@
 package net.greenjab.nekomasfixed.registry.other;
 
 import net.greenjab.nekomasfixed.registry.item.DyedBrushItem;
-import net.greenjab.nekomasfixed.util.AllDyes;
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
 import net.greenjab.nekomasfixed.util.ModTags;
 import net.minecraft.core.BlockPos;
@@ -11,8 +10,6 @@ import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.decoration.Cushion;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -20,10 +17,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.NonNull;
-
-import java.util.List;
 
 public class DyedBrushBehaviour extends OptionalDispenseItemBehavior {
 
@@ -31,7 +25,7 @@ public class DyedBrushBehaviour extends OptionalDispenseItemBehavior {
 	protected @NonNull ItemStack execute(final @NonNull BlockSource source, final ItemStack dispensed) {
 		this.setSuccess(false);
 		if (dispensed.getItem() instanceof DyedBrushItem brushItem) {
-			AllDyes color = brushItem.getColor();
+			DyeColor color = brushItem.getColor();
 			Direction facing = source.state().getValue(DispenserBlock.FACING);
 			BlockPos pos = source.pos().relative(facing);
 			Level level = source.level();
@@ -184,28 +178,28 @@ public class DyedBrushBehaviour extends OptionalDispenseItemBehavior {
 		return part == BedPart.FOOT ? direction : direction.getOpposite();
 	}
 
-	private static Block getStainedGlass(AllDyes color) { return BlockDyeMap.STAINED_GLASS.get(color); }
-	private static Block getStainedGlassPane(AllDyes color) { return BlockDyeMap.STAINED_GLASS_PANE.get(color); }
-	private static Block getTerracotta(AllDyes color) { return BlockDyeMap.TERRACOTTA.get(color); }
-	private static Block getGlazedTerracotta(AllDyes color) { return BlockDyeMap.GLAZED_TERRACOTTA.get(color); }
-	private static Block getCandle(AllDyes color) { return BlockDyeMap.CANDLE.get(color); }
-	private static Block getBricks(AllDyes color) { return BlockDyeMap.BRICKS.get(color); }
-	private static Block getBrickSlabs(AllDyes color) { return BlockDyeMap.BRICK_SLAB.get(color); }
-	private static Block getBrickStairs(AllDyes color) { return BlockDyeMap.BRICK_STAIRS.get(color); }
-	private static Block getBrickWalls(AllDyes color) { return BlockDyeMap.BRICK_WALL.get(color); }
-	private static Block getConcretes(AllDyes color) { return BlockDyeMap.CONCRETE.get(color); }
-	private static Block getConcretePowders(AllDyes color) { return BlockDyeMap.CONCRETE_POWDER.get(color); }
-	private static Block getWool(AllDyes color) { return BlockDyeMap.WOOL.get(color); }
-	private static Block getCarpet(AllDyes color) {return BlockDyeMap.CARPET.get(color); }
-	private static Block getSpottedWool(AllDyes color) { return BlockDyeMap.SPOTTED_WOOL.get(color); }
-	private static Block getSpottedCarpet(AllDyes color) {return BlockDyeMap.SPOTTED_CARPET.get(color); }
-	private static Block getFroglight(AllDyes color) {return BlockDyeMap.FROGLIGHT.get(color); }
-	private static Block getShulkerBox(AllDyes color) {return BlockDyeMap.SHULKER_BOX.get(color); }
-	private static Block getBed(AllDyes color) {return BlockDyeMap.BED.get(color); }
-	private static Block getSpottedWoolStairs(AllDyes color) {return BlockDyeMap.SPOTTED_WOOL_STAIRS.get(color); }
-	private static Block getSpottedWoolSlabs(AllDyes color) {return BlockDyeMap.SPOTTED_WOOL_SLABS.get(color); }
-	private static Block getWoolStairs(AllDyes color) {return BlockDyeMap.WOOL_SLABS.get(color); }
-	private static Block getWoolSlabs(AllDyes color) {return BlockDyeMap.WOOL_STAIRS.get(color); }
-	private static Block getConcreteStairs(AllDyes color) {return BlockDyeMap.CONCRETE_SLABS.get(color); }
-	private static Block getConcreteSlabs(AllDyes color) {return BlockDyeMap.CONCRETE_STAIRS.get(color); }
+	private static Block getStainedGlass(DyeColor color) { return BlockDyeMap.STAINED_GLASS.get(color); }
+	private static Block getStainedGlassPane(DyeColor color) { return BlockDyeMap.STAINED_GLASS_PANE.get(color); }
+	private static Block getTerracotta(DyeColor color) { return BlockDyeMap.TERRACOTTA.get(color); }
+	private static Block getGlazedTerracotta(DyeColor color) { return BlockDyeMap.GLAZED_TERRACOTTA.get(color); }
+	private static Block getCandle(DyeColor color) { return BlockDyeMap.CANDLE.get(color); }
+	private static Block getBricks(DyeColor color) { return BlockDyeMap.BRICKS.get(color); }
+	private static Block getBrickSlabs(DyeColor color) { return BlockDyeMap.BRICK_SLAB.get(color); }
+	private static Block getBrickStairs(DyeColor color) { return BlockDyeMap.BRICK_STAIRS.get(color); }
+	private static Block getBrickWalls(DyeColor color) { return BlockDyeMap.BRICK_WALL.get(color); }
+	private static Block getConcretes(DyeColor color) { return BlockDyeMap.CONCRETE.get(color); }
+	private static Block getConcretePowders(DyeColor color) { return BlockDyeMap.CONCRETE_POWDER.get(color); }
+	private static Block getWool(DyeColor color) { return BlockDyeMap.WOOL.get(color); }
+	private static Block getCarpet(DyeColor color) {return BlockDyeMap.CARPET.get(color); }
+	private static Block getSpottedWool(DyeColor color) { return BlockDyeMap.SPOTTED_WOOL.get(color); }
+	private static Block getSpottedCarpet(DyeColor color) {return BlockDyeMap.SPOTTED_CARPET.get(color); }
+	private static Block getFroglight(DyeColor color) {return BlockDyeMap.FROGLIGHT.get(color); }
+	private static Block getShulkerBox(DyeColor color) {return BlockDyeMap.SHULKER_BOX.get(color); }
+	private static Block getBed(DyeColor color) {return BlockDyeMap.BED.get(color); }
+	private static Block getSpottedWoolStairs(DyeColor color) {return BlockDyeMap.SPOTTED_WOOL_STAIRS.get(color); }
+	private static Block getSpottedWoolSlabs(DyeColor color) {return BlockDyeMap.SPOTTED_WOOL_SLABS.get(color); }
+	private static Block getWoolStairs(DyeColor color) {return BlockDyeMap.WOOL_SLABS.get(color); }
+	private static Block getWoolSlabs(DyeColor color) {return BlockDyeMap.WOOL_STAIRS.get(color); }
+	private static Block getConcreteStairs(DyeColor color) {return BlockDyeMap.CONCRETE_SLABS.get(color); }
+	private static Block getConcreteSlabs(DyeColor color) {return BlockDyeMap.CONCRETE_STAIRS.get(color); }
 }

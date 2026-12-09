@@ -4,7 +4,7 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ScreenHandlerRegistry;
-import net.greenjab.nekomasfixed.util.ModColors;
+import net.greenjab.nekomasfixed.util.ExtraDyes;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -204,18 +204,18 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
                     IntList colorList = new IntArrayList();
                     slots.stream().filter(slot -> slot.getContainerSlot()<5 && slot.hasItem() && slot.container==input).forEach(slot -> {
                         Item item = slot.getItem().getItem();
-                        if (item.equals(ItemRegistry.AMBER_DYE)) colorList.add(ModColors.AMBER.getColor());
-                        else if (item.equals(ItemRegistry.AQUA_DYE)) colorList.add(ModColors.AQUA.getColor());
-                        else if (item.equals(ItemRegistry.MAROON_DYE)) colorList.add(ModColors.MAROON.getColor());
-                        else if (item.equals(ItemRegistry.INDIGO_DYE)) colorList.add(ModColors.INDIGO.getColor());
+                        if (item.equals(ItemRegistry.AMBER_DYE)) colorList.add(ExtraDyes.AMBER.getTextureDiffuseColor());
+                        else if (item.equals(ItemRegistry.AQUA_DYE)) colorList.add(ExtraDyes.AQUA.getTextureDiffuseColor());
+                        else if (item.equals(ItemRegistry.MAROON_DYE)) colorList.add(ExtraDyes.MAROON.getTextureDiffuseColor());
+                        else if (item.equals(ItemRegistry.INDIGO_DYE)) colorList.add(ExtraDyes.INDIGO.getTextureDiffuseColor());
                         else colorList.add(item.components().getOrDefault(DataComponents.DYE, DyeColor.WHITE).getFireworkColor());});
                     IntList fadeList = new IntArrayList();
                     slots.stream().filter(slot -> slot.getContainerSlot()>=5 && slot.getContainerSlot()<10 && slot.hasItem() && slot.container==input).forEach(slot -> {
                         Item item = slot.getItem().getItem();
-                        if (item.equals(ItemRegistry.AMBER_DYE)) fadeList.add(ModColors.AMBER.getColor());
-                        else if (item.equals(ItemRegistry.AQUA_DYE)) fadeList.add(ModColors.AQUA.getColor());
-                        else if (item.equals(ItemRegistry.MAROON_DYE)) fadeList.add(ModColors.MAROON.getColor());
-                        else if (item.equals(ItemRegistry.INDIGO_DYE)) fadeList.add(ModColors.INDIGO.getColor());
+                        if (item.equals(ItemRegistry.AMBER_DYE)) fadeList.add(ExtraDyes.AMBER.getTextureDiffuseColor());
+                        else if (item.equals(ItemRegistry.AQUA_DYE)) fadeList.add(ExtraDyes.AQUA.getTextureDiffuseColor());
+                        else if (item.equals(ItemRegistry.MAROON_DYE)) fadeList.add(ExtraDyes.MAROON.getTextureDiffuseColor());
+                        else if (item.equals(ItemRegistry.INDIGO_DYE)) fadeList.add(ExtraDyes.INDIGO.getTextureDiffuseColor());
                         else fadeList.add(item.components().getOrDefault(DataComponents.DYE, DyeColor.WHITE).getFireworkColor());});
 
                     newOutput = new ItemStack(Items.FIREWORK_STAR);

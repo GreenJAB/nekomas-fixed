@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
-import net.greenjab.nekomasfixed.util.ModColors;
+import net.greenjab.nekomasfixed.util.ExtraDyes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.FireworkStarRecipe;
@@ -19,10 +19,10 @@ public class FireworkStarRecipeMixin {
             at = @At(value = "INVOKE", target = "Lit/unimi/dsi/fastutil/ints/IntList;add(I)Z"))
     private boolean craftCustom(IntList instance, int i, Operation<Boolean> original, @Local ItemStack itemStack) {
         Item item = itemStack.getItem();
-        if (item.equals(ItemRegistry.AMBER_DYE)) i= ModColors.AMBER.getColor();
-        if (item.equals(ItemRegistry.AQUA_DYE)) i= ModColors.AQUA.getColor();
-        if (item.equals(ItemRegistry.MAROON_DYE)) i= ModColors.MAROON.getColor();
-        if (item.equals(ItemRegistry.INDIGO_DYE)) i= ModColors.INDIGO.getColor();
+        if (item.equals(ItemRegistry.AMBER_DYE)) i= ExtraDyes.AMBER.getTextureDiffuseColor();
+        if (item.equals(ItemRegistry.AQUA_DYE)) i= ExtraDyes.AQUA.getTextureDiffuseColor();
+        if (item.equals(ItemRegistry.MAROON_DYE)) i= ExtraDyes.MAROON.getTextureDiffuseColor();
+        if (item.equals(ItemRegistry.INDIGO_DYE)) i= ExtraDyes.INDIGO.getTextureDiffuseColor();
         return original.call(instance, i);
     }
 }

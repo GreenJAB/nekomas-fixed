@@ -2,6 +2,7 @@ package net.greenjab.nekomasfixed.util;
 
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import java.util.Map;
@@ -24,10 +25,10 @@ public class ModEquipmentAssets {
             ResourceKey.create(EquipmentAssets.ROOT_ID,
                     NekomasFixed.id("maroon_harness"));
 
-    public static final Map<ModColors, ResourceKey<EquipmentAsset>> HARNESS_FROM_MOD_COLOR = Map.of(
-            ModColors.AMBER, AMBER_HARNESS,
-            ModColors.AQUA, AQUA_HARNESS,
-            ModColors.INDIGO, INDIGO_HARNESS,
-            ModColors.MAROON, MAROON_HARNESS
+    public static final Map<DyeColor, ResourceKey<EquipmentAsset>> HARNESS_FROM_MOD_COLOR = Map.of(
+            ExtraDyes.AMBER, AMBER_HARNESS,
+            ExtraDyes.AQUA, AQUA_HARNESS,
+            ExtraDyes.INDIGO, INDIGO_HARNESS,
+            ExtraDyes.MAROON, MAROON_HARNESS
     );
 }

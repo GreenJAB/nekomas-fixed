@@ -323,37 +323,37 @@ public class ItemRegistry {
     public static final Item INDIGO_BUNDLE = register("indigo_bundle", BundleItem::new, (new Item.Properties()).stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
     public static final Item MAROON_BUNDLE = register("maroon_bundle", BundleItem::new, (new Item.Properties()).stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
 
-    public static final Item AMBER_HARNESS = register("amber_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE, HarnessHelper.ofHarness(ModColors.AMBER)));
-    public static final Item AQUA_HARNESS = register("aqua_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE, HarnessHelper.ofHarness(ModColors.AQUA)));
-    public static final Item INDIGO_HARNESS = register("indigo_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE,HarnessHelper.ofHarness(ModColors.INDIGO)));
-    public static final Item MAROON_HARNESS = register("maroon_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE,HarnessHelper.ofHarness(ModColors.MAROON)));
+    public static final Item AMBER_HARNESS = register("amber_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE, HarnessHelper.ofHarness(ExtraDyes.AMBER)));
+    public static final Item AQUA_HARNESS = register("aqua_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE, HarnessHelper.ofHarness(ExtraDyes.AQUA)));
+    public static final Item INDIGO_HARNESS = register("indigo_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE,HarnessHelper.ofHarness(ExtraDyes.INDIGO)));
+    public static final Item MAROON_HARNESS = register("maroon_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE,HarnessHelper.ofHarness(ExtraDyes.MAROON)));
 
-    public static final Item AMBER_DYE = registerDye("amber_dye", BlockRegistry.customDye("amber"));
-    public static final Item AQUA_DYE = registerDye("aqua_dye", BlockRegistry.customDye("aqua"));
-    public static final Item INDIGO_DYE = registerDye("indigo_dye", BlockRegistry.customDye("indigo"));
-    public static final Item MAROON_DYE = registerDye("maroon_dye", BlockRegistry.customDye("maroon"));
+    public static final Item AMBER_DYE = registerDye("amber_dye", ExtraDyes.AMBER);
+    public static final Item AQUA_DYE = registerDye("aqua_dye", ExtraDyes.AQUA);
+    public static final Item INDIGO_DYE = registerDye("indigo_dye", ExtraDyes.INDIGO);
+    public static final Item MAROON_DYE = registerDye("maroon_dye", ExtraDyes.MAROON);
 
 
-    public static final Item WHITE_DYED_BRUSH = register("white_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.WHITE, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item LIGHT_GRAY_DYED_BRUSH = register("light_gray_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.LIGHT_GRAY, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item GRAY_DYED_BRUSH = register("gray_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.GRAY, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item BLACK_DYED_BRUSH = register("black_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.BLACK, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item BROWN_DYED_BRUSH = register("brown_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.BROWN, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item RED_DYED_BRUSH = register("red_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.RED, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item ORANGE_DYED_BRUSH = register("orange_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.ORANGE, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item YELLOW_DYED_BRUSH = register("yellow_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.YELLOW, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item LIME_DYED_BRUSH = register("lime_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.LIME, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item GREEN_DYED_BRUSH = register("green_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.GREEN, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item CYAN_DYED_BRUSH = register("cyan_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.CYAN, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item LIGHT_BLUE_DYED_BRUSH = register("light_blue_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.LIGHT_BLUE, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item BLUE_DYED_BRUSH = register("blue_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.BLUE, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item PURPLE_DYED_BRUSH = register("purple_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.PURPLE, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item MAGENTA_DYED_BRUSH = register("magenta_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.MAGENTA, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item PINK_DYED_BRUSH = register("pink_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.PINK, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item AMBER_DYED_BRUSH = register("amber_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.AMBER, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item AQUA_DYED_BRUSH = register("aqua_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.AQUA, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item INDIGO_DYED_BRUSH = register("indigo_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.INDIGO, settings), new Item.Properties().stacksTo(1).durability(64));
-    public static final Item MAROON_DYED_BRUSH = register("maroon_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.MAROON, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item WHITE_DYED_BRUSH = register("white_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.WHITE, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item LIGHT_GRAY_DYED_BRUSH = register("light_gray_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.LIGHT_GRAY, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item GRAY_DYED_BRUSH = register("gray_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.GRAY, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item BLACK_DYED_BRUSH = register("black_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.BLACK, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item BROWN_DYED_BRUSH = register("brown_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.BROWN, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item RED_DYED_BRUSH = register("red_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.RED, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item ORANGE_DYED_BRUSH = register("orange_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.ORANGE, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item YELLOW_DYED_BRUSH = register("yellow_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.YELLOW, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item LIME_DYED_BRUSH = register("lime_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.LIME, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item GREEN_DYED_BRUSH = register("green_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.GREEN, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item CYAN_DYED_BRUSH = register("cyan_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.CYAN, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item LIGHT_BLUE_DYED_BRUSH = register("light_blue_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.LIGHT_BLUE, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item BLUE_DYED_BRUSH = register("blue_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.BLUE, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item PURPLE_DYED_BRUSH = register("purple_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.PURPLE, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item MAGENTA_DYED_BRUSH = register("magenta_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.MAGENTA, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item PINK_DYED_BRUSH = register("pink_dyed_brush", (settings) -> new DyedBrushItem(DyeColor.PINK, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item AMBER_DYED_BRUSH = register("amber_dyed_brush", (settings) -> new DyedBrushItem(ExtraDyes.AMBER, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item AQUA_DYED_BRUSH = register("aqua_dyed_brush", (settings) -> new DyedBrushItem(ExtraDyes.AQUA, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item INDIGO_DYED_BRUSH = register("indigo_dyed_brush", (settings) -> new DyedBrushItem(ExtraDyes.INDIGO, settings), new Item.Properties().stacksTo(1).durability(64));
+    public static final Item MAROON_DYED_BRUSH = register("maroon_dyed_brush", (settings) -> new DyedBrushItem(ExtraDyes.MAROON, settings), new Item.Properties().stacksTo(1).durability(64));
 
     public static final Item WHITE_BRICKS = register(BlockRegistry.WHITE_BRICKS);
     public static final Item LIGHT_GRAY_BRICKS = register(BlockRegistry.LIGHT_GRAY_BRICKS);
@@ -614,26 +614,26 @@ public class ItemRegistry {
      public static final Item GOAT_HORN_NETHERITE_HELMET = registerGoatHornHelm("goat_horn_netherite_helmet", GoatHornHelmetTiers.NETHERITE);
      public static final Item GOAT_HORN_TURTLE_HELMET = registerGoatHornHelm("goat_horn_turtle_helmet", GoatHornHelmetTiers.TURTLE);
 
-    public static final Item WHITE_PRISM = registerPrism(AllDyes.WHITE);
-    public static final Item LIGHT_GRAY_PRISM = registerPrism(AllDyes.LIGHT_GRAY);
-    public static final Item GRAY_PRISM = registerPrism(AllDyes.GRAY);
-    public static final Item BLACK_PRISM = registerPrism(AllDyes.BLACK);
-    public static final Item BROWN_PRISM = registerPrism(AllDyes.BROWN);
-    public static final Item RED_PRISM = registerPrism(AllDyes.RED);
-    public static final Item ORANGE_PRISM = registerPrism(AllDyes.ORANGE);
-    public static final Item YELLOW_PRISM = registerPrism(AllDyes.YELLOW);
-    public static final Item LIME_PRISM = registerPrism(AllDyes.LIME);
-    public static final Item GREEN_PRISM = registerPrism(AllDyes.GREEN);
-    public static final Item CYAN_PRISM = registerPrism(AllDyes.CYAN);
-    public static final Item LIGHT_BLUE_PRISM = registerPrism(AllDyes.LIGHT_BLUE);
-    public static final Item BLUE_PRISM = registerPrism(AllDyes.BLUE);
-    public static final Item PURPLE_PRISM = registerPrism(AllDyes.PURPLE);
-    public static final Item MAGENTA_PRISM = registerPrism(AllDyes.MAGENTA);
-    public static final Item PINK_PRISM = registerPrism(AllDyes.PINK);
-    public static final Item AMBER_PRISM = registerPrism(AllDyes.AMBER);
-    public static final Item AQUA_PRISM = registerPrism(AllDyes.AQUA);
-    public static final Item INDIGO_PRISM = registerPrism(AllDyes.INDIGO);
-    public static final Item MAROON_PRISM = registerPrism(AllDyes.MAROON);
+    public static final Item WHITE_PRISM = registerPrism(DyeColor.WHITE);
+    public static final Item LIGHT_GRAY_PRISM = registerPrism(DyeColor.LIGHT_GRAY);
+    public static final Item GRAY_PRISM = registerPrism(DyeColor.GRAY);
+    public static final Item BLACK_PRISM = registerPrism(DyeColor.BLACK);
+    public static final Item BROWN_PRISM = registerPrism(DyeColor.BROWN);
+    public static final Item RED_PRISM = registerPrism(DyeColor.RED);
+    public static final Item ORANGE_PRISM = registerPrism(DyeColor.ORANGE);
+    public static final Item YELLOW_PRISM = registerPrism(DyeColor.YELLOW);
+    public static final Item LIME_PRISM = registerPrism(DyeColor.LIME);
+    public static final Item GREEN_PRISM = registerPrism(DyeColor.GREEN);
+    public static final Item CYAN_PRISM = registerPrism(DyeColor.CYAN);
+    public static final Item LIGHT_BLUE_PRISM = registerPrism(DyeColor.LIGHT_BLUE);
+    public static final Item BLUE_PRISM = registerPrism(DyeColor.BLUE);
+    public static final Item PURPLE_PRISM = registerPrism(DyeColor.PURPLE);
+    public static final Item MAGENTA_PRISM = registerPrism(DyeColor.MAGENTA);
+    public static final Item PINK_PRISM = registerPrism(DyeColor.PINK);
+    public static final Item AMBER_PRISM = registerPrism(ExtraDyes.AMBER);
+    public static final Item AQUA_PRISM = registerPrism(ExtraDyes.AQUA);
+    public static final Item INDIGO_PRISM = registerPrism(ExtraDyes.INDIGO);
+    public static final Item MAROON_PRISM = registerPrism(ExtraDyes.MAROON);
 
     public static final Item WATER_PRISM = registerTreasurePrism(TreasureGlints.WATER);
     public static final Item FIRE_PRISM = registerTreasurePrism(TreasureGlints.FIRE);
@@ -664,7 +664,7 @@ public class ItemRegistry {
         return Registry.register(BuiltInRegistries.ITEM, key, item);
     }
 
-    private static Item registerPrism(AllDyes dye) {
+    private static Item registerPrism(DyeColor dye) {
         return register(dye.getSerializedName() + "_prism", props -> new Item(props.delayedComponent(ComponentRegistry.PROVIDES_GLINT, context -> context.getOrThrow(GlintColorRegistry.GLINT_COLORS.get(dye)))), new Item.Properties());
     }
 
@@ -716,7 +716,8 @@ public class ItemRegistry {
 
     public static void registerItems() {
         NekomasFixed.LOGGER.info("Registering items...");
-
+        System.out.println(Blocks.WOOL.asList());
+        System.out.println();
         try {
             Class.forName(ItemRegistry.class.getName());
             NekomasFixed.LOGGER.info("Items registered successfully");

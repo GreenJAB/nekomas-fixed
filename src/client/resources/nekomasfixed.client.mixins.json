@@ -5,6 +5,7 @@
   "client": [
     "AbstractMinecartEntityRendererMixin",
     "ArmorStandRendererMixin",
+    "AtlasManagerMixin",
     "AvatarRendererMixin",
     "ClientRecipeBookMixin",
     "ClientTooltipComponentMixin",
@@ -15,6 +16,7 @@
     "HumanoidMobRendererMixin",
     "HumanoidModelMixin",
     "ItemInHandRendererMixin",
+    "ItemTintSourcesMixin",
     "MinecartModelMixin",
     "MinecraftMixin",
     "MultiPlayerGameModeMixin",
@@ -27,22 +29,18 @@
     "ShulkerBoxRendererMixin",
     "ShulkerBoxRenderStateMixin",
     "SpecialModelRenderersMixin",
-    "TextFeatureRendererMixin",
-    "ItemInHandRendererMixin",
-    "ItemTintSourcesMixin",
-    "MinecartModelMixin",
-    "AtlasManagerMixin"
+    "TextFeatureRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "mixins": [
+    "BannerRendererMixin",
     "CreateWorldScreenMixin",
     "IllagerModelMixin",
     "LivingEntityRendererMixin",
     "LootItemConditionTypesMixin",
     "PauseScreenMixin",
-    "LivingEntityRendererMixin",
     "SmithingScreenMixin"
   ]
 }

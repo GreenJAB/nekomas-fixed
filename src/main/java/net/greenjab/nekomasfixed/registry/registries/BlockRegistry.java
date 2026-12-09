@@ -7,6 +7,7 @@ import net.greenjab.nekomasfixed.registry.block.cauldron.*;
 import net.greenjab.nekomasfixed.registry.block.enums.ClamType;
 import net.greenjab.nekomasfixed.registry.block.enums.NautilusBlockType;
 import net.greenjab.nekomasfixed.registry.worldgen.ModFeatures;
+import net.greenjab.nekomasfixed.util.ExtraDyes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -458,15 +459,15 @@ public class BlockRegistry {
     public static final Block GOLD_CHAIN = register("gold_chain", ChainBlock::new, BlockBehaviour.Properties.of().forceSolidOn().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.CHAIN).noOcclusion());
     public static final Block TERRACOTTA_DECORATED_POT = register("terracotta_decorated_pot", TerracottaDecoratedPotBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.0F, 0.0F).pushReaction(PushReaction.POPPED).noOcclusion());
 
-    public static final Block AMBER_BANNER = registerBannerBlock("amber_banner", customDye("amber"));
-    public static final Block AQUA_BANNER = registerBannerBlock("aqua_banner",customDye("aqua"));
-    public static final Block MAROON_BANNER = registerBannerBlock("maroon_banner",customDye("maroon"));
-    public static final Block INDIGO_BANNER = registerBannerBlock("indigo_banner",customDye("indigo"));
+    public static final Block AMBER_BANNER = registerBannerBlock("amber_banner", ExtraDyes.AMBER);
+    public static final Block AQUA_BANNER = registerBannerBlock("aqua_banner",ExtraDyes.AQUA);
+    public static final Block MAROON_BANNER = registerBannerBlock("maroon_banner",ExtraDyes.MAROON);
+    public static final Block INDIGO_BANNER = registerBannerBlock("indigo_banner",ExtraDyes.INDIGO);
 
-    public static final Block AMBER_WALL_BANNER = registerWallBannerBlock("amber_wall_banner",customDye("amber"));
-    public static final Block AQUA_WALL_BANNER = registerWallBannerBlock("aqua_wall_banner",customDye("aqua"));
-    public static final Block MAROON_WALL_BANNER = registerWallBannerBlock("maroon_wall_banner",customDye("maroon"));
-    public static final Block INDIGO_WALL_BANNER = registerWallBannerBlock("indigo_wall_banner",customDye("indigo"));
+    public static final Block AMBER_WALL_BANNER = registerWallBannerBlock("amber_wall_banner",ExtraDyes.AMBER);
+    public static final Block AQUA_WALL_BANNER = registerWallBannerBlock("aqua_wall_banner",ExtraDyes.AQUA);
+    public static final Block MAROON_WALL_BANNER = registerWallBannerBlock("maroon_wall_banner",ExtraDyes.MAROON);
+    public static final Block INDIGO_WALL_BANNER = registerWallBannerBlock("indigo_wall_banner",ExtraDyes.INDIGO);
 
     public static final Block GHOST_PEPPER_SHRUB = register("ghost_pepper_shrub", GhostPepperShrubBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).randomTicks().noCollision().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.POPPED));
 
@@ -559,16 +560,7 @@ public class BlockRegistry {
         return Registry.register(BuiltInRegistries.BLOCK, key, block);
     }
 
-    public static DyeColor customDye(String name) {
-        DyeColor[] dyes = DyeColor.values();
 
-        for(DyeColor color : dyes){
-            if(color.getName().contains(name.toLowerCase()))
-                return color;
-        }
-        return DyeColor.BLACK;
-
-    }
 
     private static Block registerBannerBlock(String str, DyeColor color){
         return register(str,

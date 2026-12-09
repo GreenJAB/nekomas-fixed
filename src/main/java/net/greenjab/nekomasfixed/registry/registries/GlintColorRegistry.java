@@ -3,9 +3,7 @@ package net.greenjab.nekomasfixed.registry.registries;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.other.GlintColor;
-import net.greenjab.nekomasfixed.util.AllDyes;
 import net.greenjab.nekomasfixed.util.GlintColors;
-import net.greenjab.nekomasfixed.util.ModColors;
 import net.greenjab.nekomasfixed.util.TreasureGlints;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
@@ -17,11 +15,11 @@ import net.minecraft.world.item.DyeColor;
 import java.util.*;
 
 public class GlintColorRegistry {
-    public static final Map<AllDyes, ResourceKey<GlintColor>> GLINT_COLORS;
+    public static final Map<DyeColor, ResourceKey<GlintColor>> GLINT_COLORS;
     public static final Map<TreasureGlints, ResourceKey<GlintColor>> TREASURE_GLINTS;
     static {
-        Map<AllDyes, ResourceKey<GlintColor>> map = new EnumMap<>(AllDyes.class);
-        for (AllDyes dye : AllDyes.values()) {
+        Map<DyeColor, ResourceKey<GlintColor>> map = new EnumMap<>(DyeColor.class);
+        for (DyeColor dye : DyeColor.values()) {
             map.put(dye, ResourceKey.create(GlintColor.REGISTRY_KEY, NekomasFixed.id(dye.getSerializedName())));
         }
         GLINT_COLORS = Collections.unmodifiableMap(map);
@@ -32,22 +30,16 @@ public class GlintColorRegistry {
         TREASURE_GLINTS = Collections.unmodifiableMap(treasureMap);
     }
 
-    private static int colorFor(AllDyes dye) {
+    private static int colorFor(DyeColor dye) {
         DyeColor vanilla = DyeColor.byName(dye.getSerializedName(), null);
         if (vanilla != null) {
             return ARGB.opaque(vanilla.getFireworkColor());
         }
-        return switch (dye) {
-            case AMBER -> ARGB.opaque(ModColors.AMBER.getColor());
-            case AQUA -> ARGB.opaque(ModColors.AQUA.getColor());
-            case INDIGO -> ARGB.opaque(ModColors.INDIGO.getColor());
-            case MAROON -> ARGB.opaque(ModColors.MAROON.getColor());
-            default -> throw new IllegalStateException();
-        };
+        return dye.getTextureDiffuseColor();
     }
 
     public static void bootstrap(BootstrapContext<GlintColor> context) {
-        for (AllDyes dye : AllDyes.values()) {
+        for (DyeColor dye : DyeColor.values()) {
             ResourceKey<GlintColor> key = GLINT_COLORS.get(dye);
             int rawColor = colorFor(dye);
             MutableComponent description = Component.translatable("glint.nekomasfixed." + dye.getSerializedName()).withColor(tooltipColor(rawColor));
@@ -56,7 +48,7 @@ public class GlintColorRegistry {
         }
         for (TreasureGlints glint : TreasureGlints.values()) {
             ResourceKey<GlintColor> key = TREASURE_GLINTS.get(glint);
-            AllDyes[] dyes = glint.getDyes();
+            DyeColor[] dyes = glint.getDyes();
             List<Integer> colors = new ArrayList<>(Arrays.stream(dyes).map(GlintColorRegistry::colorFor).toList());
             for (int extra : glint.getExtraColors()) {
                 colors.add(ARGB.opaque(extra));

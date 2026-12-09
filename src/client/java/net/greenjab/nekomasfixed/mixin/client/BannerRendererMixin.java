@@ -1,8 +1,7 @@
 package net.greenjab.nekomasfixed.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
-import net.greenjab.nekomasfixed.util.ModColors;
+import net.greenjab.nekomasfixed.util.ExtraDyes;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.object.banner.BannerFlagModel;
 import net.minecraft.client.model.object.banner.BannerModel;
@@ -18,7 +17,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -36,16 +34,16 @@ public class BannerRendererMixin {
 
         Identifier id = sprite.texture();
         if(id.getPath().contains("amber")){
-            diffuseColor = ModColors.AMBER.getColor();
+            diffuseColor = ExtraDyes.AMBER.getTextureDiffuseColor();
         }
         else if(id.getPath().contains("aqua")){
-            diffuseColor = ModColors.AQUA.getColor();
+            diffuseColor = ExtraDyes.AQUA.getTextureDiffuseColor();
         }
         else if(id.getPath().contains("maroon")){
-            diffuseColor = ModColors.MAROON.getColor();
+            diffuseColor = ExtraDyes.MAROON.getTextureDiffuseColor();
         }
         else if(id.getPath().contains("indigo")){
-            diffuseColor = ModColors.INDIGO.getColor();
+            diffuseColor = ExtraDyes.INDIGO.getTextureDiffuseColor();
         }
         submitNodeCollector.submitModel(
                 model, state, poseStack, sprite.renderType(RenderTypes::bannerPattern), lightCoords, overlayCoords, diffuseColor, sprites.get(sprite), 0
