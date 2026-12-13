@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.greenjab.nekomasfixed.registries.*;
 import net.greenjab.nekomasfixed.registry.block.cauldron.SoupCauldronBlock;
+import net.greenjab.nekomasfixed.registry.block.entity.PotMaps;
 import net.greenjab.nekomasfixed.registry.block.entity.SoupCauldronBlockEntity;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.greenjab.nekomasfixed.render.block.item.TerracottaDecoratedPotSpecialRenderer;
@@ -37,6 +38,7 @@ public class NekomasFixedClient implements ClientModInitializer {
 		BlockEntityRendererRegistry.registerBlockEntityRenderer();
 		ModEntityRendererRegistry.registerEntityRenderer();
 		ModModelLayerRegistry.registerEntityModelLayer();
+		PotMaps.register();
 		TextureRegistry.registerTextureRegistry();
 		SheetRegistry.registerSheets();
 

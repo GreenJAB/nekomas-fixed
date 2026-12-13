@@ -15,68 +15,33 @@ import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 import net.minecraft.world.level.block.entity.DecoratedPotPatterns;
 import org.spongepowered.asm.mixin.Unique;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 public class ModAtlasProvider extends AtlasProvider {
-    public static List<ResourceKey<DecoratedPotPattern>> POT_FACE_PATTERNS = List.of(
-//            DecoratedPotPatterns.BLANK,
-            DecoratedPotPatterns.ANGLER,
-            DecoratedPotPatterns.ARCHER,
-            DecoratedPotPatterns.ARMS_UP,
-            DecoratedPotPatterns.BLADE,
-            DecoratedPotPatterns.BURN,
-            DecoratedPotPatterns.BREWER,
-            DecoratedPotPatterns.DANGER,
-            DecoratedPotPatterns.EXPLORER,
-            DecoratedPotPatterns.FLOW,
-            DecoratedPotPatterns.FRIEND,
-            DecoratedPotPatterns.GUSTER,
-            DecoratedPotPatterns.HEART,
-            DecoratedPotPatterns.HEARTBREAK,
-            DecoratedPotPatterns.HOWL,
-            DecoratedPotPatterns.MINER,
-            DecoratedPotPatterns.MOURNER,
-            DecoratedPotPatterns.PLENTY,
-            DecoratedPotPatterns.PRIZE,
-            DecoratedPotPatterns.SCRAPE,
-            DecoratedPotPatterns.SHEAF,
-            DecoratedPotPatterns.SKULL,
-            DecoratedPotPatterns.SHELTER,
-            DecoratedPotPatterns.SNORT
-    );
 
 
+    private static final List<String> ENGRAVED_PATTERNS = List.of(
+            "blank", "blade", "miner", "mourner", "plenty", "prize",
+            "scrape", "sheaf", "shelter", "skull", "snort");
 
-
-    @Unique
-    private static List<Identifier> patternTextures() {
-        List<Identifier> result = new ArrayList<>(POT_FACE_PATTERNS.size());
-
-        for (ResourceKey<DecoratedPotPattern> vanillaPattern : POT_FACE_PATTERNS) {
-            Identifier assetId = vanillaPattern.identifier();
-            result.add(assetId.withPath("trim/entity/pot/"+assetId.getPath()));
-        }
-
-        return result;
-    }
-
-    @Unique
-    private static List<SpriteSource> sherdFaces() {
-        Map<String, Identifier> trimPaletteValues = Arrays.stream(TrimMaterials.Palette.values())
-                .collect(Collectors.toMap(TrimMaterials.Palette::suffix, TrimMaterials.Palette::id));
-
-        return List.of(new PalettedPermutations(patternTextures(), AtlasProvider.TRIM_PALETTE_KEY, trimPaletteValues));
-    }
 
     public ModAtlasProvider(PackOutput output) {
         super(output);
-        System.out.println("Generating Atlas Files");
+    }
 
+
+    @Unique
+    private static List<SpriteSource> sherdFaces() {
+        List<Identifier> textures = ENGRAVED_PATTERNS.stream()
+                .map(pattern -> Identifier.fromNamespaceAndPath("nekomasfixed", "trims/entity/pot/" + pattern))
+                .toList();
+
+        Map<String, Identifier> trimPaletteValues = Arrays.stream(TrimMaterials.Palette.values())
+                .collect(Collectors.toMap(TrimMaterials.Palette::suffix, TrimMaterials.Palette::id));
+
+        return List.of(new PalettedPermutations(textures, AtlasProvider.TRIM_PALETTE_KEY, trimPaletteValues));
     }
 
     @Override

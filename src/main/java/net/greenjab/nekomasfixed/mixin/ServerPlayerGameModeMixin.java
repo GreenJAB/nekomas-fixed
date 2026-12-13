@@ -84,7 +84,8 @@ public class ServerPlayerGameModeMixin {
                 decoratedPot.faceDecoration = newFaceDecoration;
                 decoratedPot.setChanged();
                 level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-                stack.shrink(1);
+
+                if(!player.isCreative()) stack.shrink(1);
 
                 if (level.isClientSide()) {
                     player.swing(player.getUsedItemHand(), SwingAnimation.DEFAULT, true);
@@ -113,7 +114,8 @@ public class ServerPlayerGameModeMixin {
                 decoratedPot.engravingDecorations = newDeco;
                 decoratedPot.setChanged();
                 level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-                stack.shrink(1);
+
+                if(!player.isCreative()) stack.shrink(1);
 
                 if (level.isClientSide()) {
                     player.swing(player.getUsedItemHand(), SwingAnimation.DEFAULT,true);

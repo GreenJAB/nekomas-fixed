@@ -187,10 +187,6 @@ public class TerracottaDecoratedPotBlock extends DecoratedPotBlock implements Si
     protected void affectNeighborsAfterRemoval(final BlockState state, final ServerLevel level, final BlockPos pos, final boolean movedByPiston) {
         Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-
-
-
-
     public static boolean isEmptySide(Direction ofHit, TerracottaDecoratedPotBlockEntity blockEntity, BlockState state) {
         Direction potFacing = state.getValue(TerracottaDecoratedPotBlock.HORIZONTAL_FACING);
         String sideName = getSideNameFromHit(ofHit, potFacing);

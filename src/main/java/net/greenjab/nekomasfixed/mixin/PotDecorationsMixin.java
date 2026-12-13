@@ -1,8 +1,9 @@
 package net.greenjab.nekomasfixed.mixin;
 
-import net.greenjab.nekomasfixed.registry.block.entity.PotMaps;
 import net.greenjab.nekomasfixed.registry.block.enums.SpriteFacing;
 import net.greenjab.nekomasfixed.registry.other.PotEngravingDecoration;
+import net.greenjab.nekomasfixed.registry.pot.EngravingMaterial;
+import net.greenjab.nekomasfixed.registry.pot.PotRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentGetter;
@@ -29,24 +30,24 @@ public class PotDecorationsMixin {
 
     @Inject(method = "addToTooltip", at = @At("HEAD"), cancellable = true)
     private void addToCustomTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components, CallbackInfo ci) {
-        PotDecorations decorations = (PotDecorations)(Object)this;
+        PotDecorations decorations = (PotDecorations) (Object) this;
         PotEngravingDecoration engravingDecorations = components.get(ComponentRegistry.POT_ENGRAVED_DECORATIONS) == null ? PotEngravingDecoration.EMPTY :
                 components.get(ComponentRegistry.POT_ENGRAVED_DECORATIONS);
 
-        if (!decorations.equals(PotDecorations.EMPTY) ) {
-                consumer.accept(CommonComponents.EMPTY);
-                addCustomSideDetailsToTooltip(consumer, decorations.front(), engravingDecorations.getFront(), SpriteFacing.BACK);
-                addCustomSideDetailsToTooltip(consumer, decorations.left(), engravingDecorations.getLeft(), SpriteFacing.LEFT);
-                addCustomSideDetailsToTooltip(consumer, decorations.right(), engravingDecorations.getRight(), SpriteFacing.RIGHT);
-                addCustomSideDetailsToTooltip(consumer, decorations.back(), engravingDecorations.getBack(), SpriteFacing.FRONT);
-
+        if (!decorations.equals(PotDecorations.EMPTY)) {
+            consumer.accept(CommonComponents.EMPTY);
+            addCustomSideDetailsToTooltip(consumer, decorations.front(), engravingDecorations.getFront(), SpriteFacing.BACK);
+            addCustomSideDetailsToTooltip(consumer, decorations.left(), engravingDecorations.getLeft(), SpriteFacing.LEFT);
+            addCustomSideDetailsToTooltip(consumer, decorations.right(), engravingDecorations.getRight(), SpriteFacing.RIGHT);
+            addCustomSideDetailsToTooltip(consumer, decorations.back(), engravingDecorations.getBack(), SpriteFacing.FRONT);
         }
         ci.cancel();
     }
 
     @Unique
     private static void addCustomSideDetailsToTooltip(final Consumer<Component> consumer, final Optional<ItemStackTemplate> side, Item item, SpriteFacing facing) {
-        Integer formatting = PotMaps.ITEM_TO_CHAT_FORMATTING_MAPPING.get(item);
+        EngravingMaterial engraving = PotRegistry.engraving(item);
+        Integer formatting = engraving != null ? engraving.chatColor() : null;
         Component hoverName = side.map(template -> template.create().getHoverName())
                 .orElseGet(() -> new ItemStack(Items.BRICK).getHoverName());
 
@@ -56,5 +57,3 @@ public class PotDecorationsMixin {
                         .withStyle(formatting != null ? ChatFormatting.BOLD : ChatFormatting.GRAY)));
     }
 }
-
-

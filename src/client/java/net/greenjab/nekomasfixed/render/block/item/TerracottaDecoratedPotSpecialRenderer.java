@@ -7,6 +7,7 @@ import net.greenjab.nekomasfixed.registry.other.PotFaceDecoration;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.greenjab.nekomasfixed.render.block.entity.TerracottaDecoratedPotBlockEntityRenderer;
 import net.greenjab.nekomasfixed.render.block.entity.state.TerracottaDecoratePotRenderState;
+import net.greenjab.nekomasfixed.render.block.pot.PotAppearance;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.core.component.DataComponents;
@@ -15,10 +16,9 @@ import net.minecraft.world.level.block.entity.PotDecorations;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
 import java.util.function.Consumer;
 
-public class TerracottaDecoratedPotSpecialRenderer implements SpecialModelRenderer<CombinedPotData> {
+public class TerracottaDecoratedPotSpecialRenderer implements SpecialModelRenderer<PotAppearance> {
 
     private final TerracottaDecoratedPotBlockEntityRenderer decoratedPotRenderer;
 
@@ -27,16 +27,9 @@ public class TerracottaDecoratedPotSpecialRenderer implements SpecialModelRender
     }
 
     @Override
-    public void submit(@Nullable CombinedPotData data, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
-        if (data == null) {
-            return;
-        }
-
+    public void submit(@Nullable PotAppearance appearance, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
         TerracottaDecoratePotRenderState state = new TerracottaDecoratePotRenderState();
-        state.engravedDecorations = data.engraving().orElse(PotEngravingDecoration.EMPTY);
-        state.potFace = data.face().orElse(PotFaceDecoration.FALLBACK_BRICKS);
-        state.decorations = data.vanillaDecorations().orElse(PotDecorations.EMPTY);
-
+        state.appearance = appearance != null ? appearance : PotAppearance.fallback();
         this.decoratedPotRenderer.submit(state, poseStack, submitNodeCollector, lightCoords, overlayCoords, outlineColor);
     }
 
@@ -46,27 +39,23 @@ public class TerracottaDecoratedPotSpecialRenderer implements SpecialModelRender
     }
 
     @Override
-    public @Nullable CombinedPotData extractArgument(ItemStack stack) {
+    public @Nullable PotAppearance extractArgument(ItemStack stack) {
         PotDecorations vanilla = stack.get(DataComponents.POT_DECORATIONS);
         PotFaceDecoration face = stack.get(ComponentRegistry.POT_FACE_BLOCK);
         PotEngravingDecoration engraving = stack.get(ComponentRegistry.POT_ENGRAVED_DECORATIONS);
 
-        if (vanilla == null && face == null && engraving == null) {
-            return null;
-        }
-
-        return new CombinedPotData(
-                Optional.ofNullable(vanilla),
-                Optional.ofNullable(engraving),
-                Optional.ofNullable(face)
+        return PotAppearance.of(
+                vanilla != null ? vanilla : PotDecorations.EMPTY,
+                engraving != null ? engraving : PotEngravingDecoration.EMPTY,
+                face != null ? face : PotFaceDecoration.FALLBACK_BRICKS
         );
     }
 
-    public record Unbaked() implements SpecialModelRenderer.Unbaked<CombinedPotData> {
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<PotAppearance> {
         public static final MapCodec<TerracottaDecoratedPotSpecialRenderer.Unbaked> MAP_CODEC = MapCodec.unit(new TerracottaDecoratedPotSpecialRenderer.Unbaked());
 
         @Override
-        public MapCodec<? extends SpecialModelRenderer.Unbaked<CombinedPotData>> type() {
+        public MapCodec<? extends SpecialModelRenderer.Unbaked<PotAppearance>> type() {
             return MAP_CODEC;
         }
 

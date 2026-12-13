@@ -59,27 +59,6 @@ public class TerracottaDecoratedPotBlockEntity extends BlockEntity implements Co
     protected @Nullable ResourceKey<LootTable> lootTable;
     protected long lootTableSeed;
 
-    public boolean canInteract(ItemStack stack, Direction hitDir) {
-        if (stack.isEmpty()) return false;
-
-        if (stack.is(ModTags.CAN_BE_ENGRAVED)) {
-            String sideName = TerracottaDecoratedPotBlock.getSideNameFromHit(hitDir, getDirection());
-            if (sideName == null) return false;
-            return !TerracottaDecoratedPotBlock.isSideEmpty(getDecorations(), sideName);
-        }
-
-        if (stack.getItem() instanceof BlockItem blockItem) {
-            Block block = blockItem.getBlock();
-            BlockState state = block.defaultBlockState();
-            if (state.is(ModTags.GLAZED_TERRACOTTAS) || state.is(Blocks.BRICKS)) {
-                Block currentFace = this.faceDecoration != null ? this.faceDecoration.getSafeBlock() : Blocks.BRICKS;
-                return block != currentFace;
-            }
-        }
-
-        return false;
-    }
-
     @Override
     protected void saveAdditional(final ValueOutput output) {
         super.saveAdditional(output);

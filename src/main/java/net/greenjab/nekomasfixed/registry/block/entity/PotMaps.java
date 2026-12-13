@@ -1,11 +1,9 @@
 package net.greenjab.nekomasfixed.registry.block.entity;
 
-import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
-import net.minecraft.ChatFormatting;
+import net.greenjab.nekomasfixed.util.BlockDyeMap;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.PotDecorations;
@@ -46,7 +44,7 @@ public class PotMaps {
         SHERD_TO_STRING_MAPPING.put(Items.SKULL_POTTERY_SHERD, "skull");
         SHERD_TO_STRING_MAPPING.put(Items.BRICK, "blank"); //fallback
 
-        POT_FACE_TO_STRING_MAPPING.put(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.LIGHT_BLUE), "light_blue");
+        POT_FACE_TO_STRING_MAPPING.put(BlockDyeMap.GLAZED_TERRACOTTA.get(DyeColor.LIGHT_BLUE), "light_blue");
         POT_FACE_TO_STRING_MAPPING.put(Blocks.BRICKS, "bricks");
 
 
@@ -64,10 +62,11 @@ public class PotMaps {
 
         POT_FACE_TO_COLOR_MAPPING.put(Blocks.BRICKS, 8735009);
 
-        for(DyeColor color : DyeColor.values()){
-            POT_FACE_TO_COLOR_MAPPING.put(Blocks.GLAZED_TERRACOTTA.pick(color), color.getTextColor());
-            System.out.println(color);
-            POT_FACE_TO_COLOR_MAPPING.put(Blocks.DYED_TERRACOTTA.pick(color), color.getTextColor());
+        for (DyeColor color : DyeColor.values()) {
+            Block glazed = BlockDyeMap.GLAZED_TERRACOTTA.get(color);
+            Block dyed   = BlockDyeMap.TERRACOTTA.get(color);
+            if (glazed != null) POT_FACE_TO_COLOR_MAPPING.put(glazed, color.getTextColor());
+            if (dyed   != null) POT_FACE_TO_COLOR_MAPPING.put(dyed,   color.getTextColor());
         }
     }
 

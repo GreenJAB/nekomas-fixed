@@ -400,11 +400,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         case GREEN -> ItemRegistry.GREEN_PRISM;
                         case RED -> ItemRegistry.RED_PRISM;
                         case BLACK -> ItemRegistry.BLACK_PRISM;
-                        default -> switch (colour.getName()){
-                            case "AMBER" -> ItemRegistry.AMBER_PRISM;
-                            case "AQUA" -> ItemRegistry.AQUA_PRISM;
-                            case "MAROON" -> ItemRegistry.MAROON_PRISM;
-                            case "INDIGO" -> ItemRegistry.INDIGO_PRISM;
+                        default -> switch (colour.getName()) {
+                            case "amber" -> ItemRegistry.AMBER_PRISM;
+                            case "aqua" -> ItemRegistry.AQUA_PRISM;
+                            case "maroon" -> ItemRegistry.MAROON_PRISM;
+                            case "indigo" -> ItemRegistry.INDIGO_PRISM;
                             default -> throw new IllegalStateException("Unexpected value: " + colour.getName());
                         };
                     };
