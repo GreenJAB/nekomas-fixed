@@ -1,4 +1,4 @@
-package net.greenjab.nekomasfixed.mixin.target_dummy;
+package net.greenjab.nekomasfixed.mixin.entity.target_dummy;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;

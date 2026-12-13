@@ -79,15 +79,15 @@
     "boat.PatrolSpawnerMixin",
     "boat.PillagerMixin",
     "boat.RaiderMixin",
-    "target_dummy.CarvedPumpkinBlockMixin",
-    "target_dummy.EnchantmentMixin",
-    "target_dummy.ServerExplosionMixin",
-    "target_dummy.WeightedPressurePlateBlockMixin",
-    "wildfire.LivingEntityMixin",
-    "wildfire.LongJumpUtilMixin",
-    "wildfire.NetherFortressPiecesCastleEntranceMixin",
-    "wildfire.SmallFireballMixin",
-    "wildfire.SnowballMixin"
+    "entity.target_dummy.CarvedPumpkinBlockMixin",
+    "entity.target_dummy.EnchantmentMixin",
+    "entity.target_dummy.ServerExplosionMixin",
+    "entity.target_dummy.WeightedPressurePlateBlockMixin",
+    "entity.mobs.wildfire.LivingEntityMixin",
+    "entity.mobs.wildfire.LongJumpUtilMixin",
+    "entity.mobs.wildfire.NetherFortressPiecesCastleEntranceMixin",
+    "entity.mobs.wildfire.SmallFireballMixin",
+    "entity.mobs.wildfire.SnowballMixin"
   ],
   "injectors": {
     "defaultRequire": 1

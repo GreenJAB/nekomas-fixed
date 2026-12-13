@@ -1,4 +1,4 @@
-package net.greenjab.nekomasfixed.mixin.wildfire;
+package net.greenjab.nekomasfixed.mixin.entity.mobs.wildfire;
 
 import net.greenjab.nekomasfixed.registry.entity.WildFire.WildfireEntity;
 import net.minecraft.server.level.ServerLevel;

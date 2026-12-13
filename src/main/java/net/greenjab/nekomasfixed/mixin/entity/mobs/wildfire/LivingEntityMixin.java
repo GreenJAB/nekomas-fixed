@@ -1,4 +1,4 @@
-package net.greenjab.nekomasfixed.mixin.wildfire;
+package net.greenjab.nekomasfixed.mixin.entity.mobs.wildfire;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;

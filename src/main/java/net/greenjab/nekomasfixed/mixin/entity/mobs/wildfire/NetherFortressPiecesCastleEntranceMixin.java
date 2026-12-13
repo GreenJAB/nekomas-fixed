@@ -1,4 +1,4 @@
-package net.greenjab.nekomasfixed.mixin.wildfire;
+package net.greenjab.nekomasfixed.mixin.entity.mobs.wildfire;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;

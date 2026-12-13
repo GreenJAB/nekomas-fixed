@@ -1,4 +1,4 @@
-package net.greenjab.nekomasfixed.mixin.target_dummy;
+package net.greenjab.nekomasfixed.mixin.entity.target_dummy;
 
 import net.greenjab.nekomasfixed.registry.entity.TargetDummy;
 import net.greenjab.nekomasfixed.registry.registries.EntityTypeRegistry;
