@@ -18,6 +18,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 
 import java.util.List;
@@ -28,6 +29,10 @@ public class LoadedCrossbowModifier implements LootItemFunction {
     @Override
     public MapCodec<? extends LootItemFunction> codec() {
         return CODEC;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     @Override

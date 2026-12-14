@@ -10,6 +10,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 
 import java.util.List;
@@ -20,6 +21,10 @@ public class RandomFireworkModifier implements LootItemFunction {
     @Override
     public MapCodec<? extends LootItemFunction> codec() {
         return CODEC;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     @Override

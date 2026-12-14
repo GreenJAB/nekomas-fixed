@@ -67,7 +67,7 @@ public abstract class SpearLungeMixin {
         }
 
         if (shatteredGlass) {
-            float recoilDamage = (float) Mth.clamp(this.preCollisionSpeed * 3.0, 1.0, 4.0);
+            float recoilDamage = (float) Math.clamp(this.preCollisionSpeed * 3.0, 1.0, 4.0);
             player.hurtServer(serverLevel, player.damageSources().flyIntoWall(), recoilDamage);
             player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             player.setDeltaMovement(player.getDeltaMovement().scale(0.5));

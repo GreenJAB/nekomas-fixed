@@ -11,7 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 public class ModWorldGenOptionTab extends GridLayoutTab {
 
     public ModWorldGenOptionTab(Screen parent) {
-        super(TabLiterals.WORLD_MENU_TITLE);
+        super();
         GridLayout.RowHelper helper = this.layout.rowSpacing(8).createRowHelper(1);
         helper.addChild(Button.builder(TabLiterals.GO_TO_WORLDGEN,
                         b -> Minecraft.getInstance().gui.setScreen(WorldGenConfigScreen.create(parent)))

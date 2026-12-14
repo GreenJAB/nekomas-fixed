@@ -188,10 +188,10 @@ public class ItemRegistry {
             new StandingAndWallBlockItem(block, BlockRegistry.BAOBAB_WALL_SIGN, Direction.DOWN, settings), new Item.Properties().stacksTo(16));
     public static final Item BAOBAB_HANGING_SIGN = register(BlockRegistry.BAOBAB_HANGING_SIGN,(block, settings) ->
             new HangingSignItem(block, BlockRegistry.BAOBAB_WALL_HANGING_SIGN, settings), new Item.Properties().stacksTo(16));
-    public static final Item BAOBAB_BOAT = register("baobab_boat", settings ->
-            new BoatItem(EntityTypeRegistry.BAOBAB_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BAOBAB_CHEST_BOAT = register("baobab_chest_boat", settings ->
-            new BoatItem(EntityTypeRegistry.BAOBAB_CHEST_BOAT, settings), new Item.Properties().stacksTo(1));
+    public static final Item BAOBAB_BOAT = register("baobab_boat",
+            BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BAOBAB_BOAT));
+    public static final Item BAOBAB_CHEST_BOAT = register("baobab_chest_boat",
+            BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BAOBAB_CHEST_BOAT));
 
     public static final Item TERMITE_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.TERMITE);
     public static final Item TERMITE_BLOCK = register(BlockRegistry.TERMITE_BLOCK);
@@ -232,31 +232,31 @@ public class ItemRegistry {
                     .withStyle(ChatFormatting.BLUE), Component.nullToEmpty(""), Component.nullToEmpty(""), List.of(NekomasFixed.id("container/slot/boat")),
                     List.of(NekomasFixed.id("container/slot/planks")), settings),new Item.Properties().rarity(Rarity.UNCOMMON));
 
-    public static final Item BIG_OAK_BOAT = register("big_oak_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_OAK_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_SPRUCE_BOAT = register("big_spruce_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_SPRUCE_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_BIRCH_BOAT = register("big_birch_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_BIRCH_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_JUNGLE_BOAT = register("big_jungle_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_JUNGLE_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_ACACIA_BOAT = register("big_acacia_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_ACACIA_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_DARK_OAK_BOAT = register("big_dark_oak_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_DARK_OAK_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_MANGROVE_BOAT = register("big_mangrove_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_MANGROVE_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_CHERRY_BOAT = register("big_cherry_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_CHERRY_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_POPLAR_BOAT = register("big_poplar_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_POPLAR_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_PALE_OAK_BOAT = register("big_pale_oak_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_PALE_OAK_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_BAMBOO_BOAT = register("big_bamboo_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_BAMBOO_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item BIG_BAOBAB_BOAT = register("big_baobab_boat", settings -> new BoatItem(EntityTypeRegistry.BIG_BAOBAB_BOAT, settings), new Item.Properties().stacksTo(1));
+    public static final Item BIG_OAK_BOAT = register("big_oak_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_OAK_BOAT));
+    public static final Item BIG_SPRUCE_BOAT = register("big_spruce_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_SPRUCE_BOAT));
+    public static final Item BIG_BIRCH_BOAT = register("big_birch_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_BIRCH_BOAT));
+    public static final Item BIG_JUNGLE_BOAT = register("big_jungle_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_JUNGLE_BOAT));
+    public static final Item BIG_ACACIA_BOAT = register("big_acacia_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_ACACIA_BOAT));
+    public static final Item BIG_DARK_OAK_BOAT = register("big_dark_oak_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_DARK_OAK_BOAT));
+    public static final Item BIG_MANGROVE_BOAT = register("big_mangrove_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_MANGROVE_BOAT));
+    public static final Item BIG_CHERRY_BOAT = register("big_cherry_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_CHERRY_BOAT));
+    public static final Item BIG_POPLAR_BOAT = register("big_poplar_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_POPLAR_BOAT));
+    public static final Item BIG_PALE_OAK_BOAT = register("big_pale_oak_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_PALE_OAK_BOAT));
+    public static final Item BIG_BAMBOO_BOAT = register("big_bamboo_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_BAMBOO_BOAT));
+    public static final Item BIG_BAOBAB_BOAT = register("big_baobab_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.BIG_BAOBAB_BOAT));
 
-    public static final Item HUGE_OAK_BOAT = register("huge_oak_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_OAK_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_SPRUCE_BOAT = register("huge_spruce_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_SPRUCE_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_BIRCH_BOAT = register("huge_birch_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_BIRCH_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_JUNGLE_BOAT = register("huge_jungle_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_JUNGLE_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_ACACIA_BOAT = register("huge_acacia_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_ACACIA_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_DARK_OAK_BOAT = register("huge_dark_oak_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_DARK_OAK_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_MANGROVE_BOAT = register("huge_mangrove_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_MANGROVE_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_CHERRY_BOAT = register("huge_cherry_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_CHERRY_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_PALE_OAK_BOAT = register("huge_pale_oak_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_PALE_OAK_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_POPLAR_BOAT = register("huge_poplar_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_POPLAR_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_BAMBOO_BOAT = register("huge_bamboo_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_BAMBOO_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item HUGE_BAOBAB_BOAT = register("huge_baobab_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_BAOBAB_BOAT, settings), new Item.Properties().stacksTo(1));
+    public static final Item HUGE_OAK_BOAT = register("huge_oak_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_OAK_BOAT));
+    public static final Item HUGE_SPRUCE_BOAT = register("huge_spruce_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_SPRUCE_BOAT));
+    public static final Item HUGE_BIRCH_BOAT = register("huge_birch_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_BIRCH_BOAT));
+    public static final Item HUGE_JUNGLE_BOAT = register("huge_jungle_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_JUNGLE_BOAT));
+    public static final Item HUGE_ACACIA_BOAT = register("huge_acacia_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_ACACIA_BOAT));
+    public static final Item HUGE_DARK_OAK_BOAT = register("huge_dark_oak_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_DARK_OAK_BOAT));
+    public static final Item HUGE_MANGROVE_BOAT = register("huge_mangrove_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_MANGROVE_BOAT));
+    public static final Item HUGE_CHERRY_BOAT = register("huge_cherry_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_CHERRY_BOAT));
+    public static final Item HUGE_PALE_OAK_BOAT = register("huge_pale_oak_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_PALE_OAK_BOAT));
+    public static final Item HUGE_POPLAR_BOAT = register("huge_poplar_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_POPLAR_BOAT));
+    public static final Item HUGE_BAMBOO_BOAT = register("huge_bamboo_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_BAMBOO_BOAT));
+    public static final Item HUGE_BAOBAB_BOAT = register("huge_baobab_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(EntityTypeRegistry.HUGE_BAOBAB_BOAT));
 
     public static final Item SPECIAL_STEW = register("special_stew",SpecialSoupItem::new, new Item.Properties().stacksTo(1).food((new FoodProperties.Builder()).nutrition(0).saturationModifier(0.0F).build()).usingConvertsTo(Items.BOWL));
     public static final Holder<Potion> LIGHTNING = register("lightning", new Potion("lightning", new MobEffectInstance(EffectRegistry.LIGHTNING, 1)));
@@ -323,10 +323,10 @@ public class ItemRegistry {
     public static final Item INDIGO_BUNDLE = register("indigo_bundle", BundleItem::new, (new Item.Properties()).stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
     public static final Item MAROON_BUNDLE = register("maroon_bundle", BundleItem::new, (new Item.Properties()).stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
 
-    public static final Item AMBER_HARNESS = register("amber_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE, HarnessHelper.ofHarness(ModColors.AMBER)));
-    public static final Item AQUA_HARNESS = register("aqua_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE, HarnessHelper.ofHarness(ModColors.AQUA)));
-    public static final Item INDIGO_HARNESS = register("indigo_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE,HarnessHelper.ofHarness(ModColors.INDIGO)));
-    public static final Item MAROON_HARNESS = register("maroon_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE,HarnessHelper.ofHarness(ModColors.MAROON)));
+    public static final Item AMBER_HARNESS = register("amber_harness",(new Item.Properties()).stacksTo(1).delayedComponent(DataComponents.EQUIPPABLE, registries -> HarnessHelper.ofHarness(registries, ModColors.AMBER)));
+    public static final Item AQUA_HARNESS = register("aqua_harness",(new Item.Properties()).stacksTo(1).delayedComponent(DataComponents.EQUIPPABLE, registries -> HarnessHelper.ofHarness(registries, ModColors.AQUA)));
+    public static final Item INDIGO_HARNESS = register("indigo_harness",(new Item.Properties()).stacksTo(1).delayedComponent(DataComponents.EQUIPPABLE, registries -> HarnessHelper.ofHarness(registries, ModColors.INDIGO)));
+    public static final Item MAROON_HARNESS = register("maroon_harness",(new Item.Properties()).stacksTo(1).delayedComponent(DataComponents.EQUIPPABLE, registries -> HarnessHelper.ofHarness(registries, ModColors.MAROON)));
 
     public static final Item AMBER_DYE = registerDye("amber_dye", BlockRegistry.customDye("amber"));
     public static final Item AQUA_DYE = registerDye("aqua_dye", BlockRegistry.customDye("aqua"));
@@ -736,7 +736,7 @@ public class ItemRegistry {
     }
     private static Item registerSpawnEgg(EntityType<?> type) {
         return register(
-                ResourceKey.create(Registries.ITEM, EntityType.getKey(type).withSuffix("_spawn_egg")), SpawnEggItem::new, new Item.Properties().spawnEgg(type)
+                ResourceKey.create(Registries.ITEM, EntityType.getKey(type).withSuffix("_spawn_egg")), SpawnEggItem::new, new Item.Properties().spawns(type)
         );
     }
 }

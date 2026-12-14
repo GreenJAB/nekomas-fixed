@@ -4,7 +4,7 @@ import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -31,8 +31,8 @@ public class ImageEntry extends AbstractConfigListEntry<Object> {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x,
-                                   int entryWidth, int entryHeight, int mouseX, int mouseY, boolean isHovered, float delta) {
+                                   int entryWidth, int entryHeight, boolean isHovered) {
         int drawX = x + (entryWidth - imgW) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, drawX, y + 4, 0.0F, 0.0F, imgW, imgH, texW, texH);
+        graphics.blit(GuiPipeline.TEXTURED, texture, drawX, y + 4, 0.0F, 0.0F, imgW, imgH, texW, texH);
     }
 }

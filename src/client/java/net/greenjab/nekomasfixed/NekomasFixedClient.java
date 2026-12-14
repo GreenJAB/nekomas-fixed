@@ -14,7 +14,9 @@ import net.greenjab.nekomasfixed.screen.PyrotechnicsTableScreen;
 import net.greenjab.nekomasfixed.util.QuiverComponentChangeProperty;
 import net.greenjab.nekomasfixed.util.QuiverListState;
 import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -42,9 +44,10 @@ public class NekomasFixedClient implements ClientModInitializer {
 
 		ClientSyncHandler.init();
 
-		MenuScreens.register(ScreenHandlerRegistry.KILN, KilnScreen::new);
-		MenuScreens.register(ScreenHandlerRegistry.FLETCHING, FletchingScreen::new);
-		MenuScreens.register(ScreenHandlerRegistry.PYROTECHNICS, PyrotechnicsTableScreen::new);
+		WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> menuScreens = (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
+		MenuScreens.register(menuScreens, ScreenHandlerRegistry.KILN, KilnScreen::new);
+		MenuScreens.register(menuScreens, ScreenHandlerRegistry.FLETCHING, FletchingScreen::new);
+		MenuScreens.register(menuScreens, ScreenHandlerRegistry.PYROTECHNICS, PyrotechnicsTableScreen::new);
 
 		BlockColorRegistry.register(List.of(soup()), BlockRegistry.SOUP_CAULDRON);
 

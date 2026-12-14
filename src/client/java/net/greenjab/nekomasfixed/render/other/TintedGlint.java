@@ -25,11 +25,14 @@ package net.greenjab.nekomasfixed.render.other;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.greenjab.nekomasfixed.util.GlintColors;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
+import net.minecraft.client.renderer.pipeline.variant.ItemRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -75,17 +78,16 @@ public final class TintedGlint {
 
         RenderSetup.RenderSetupBuilder builder;
         if (translucent) {
-            builder = RenderSetup.builder(special
-                    ? RenderPipelines.ITEM_TRANSLUCENT_GLINT_SPECIAL
-                    : RenderPipelines.ITEM_TRANSLUCENT_GLINT);
-            builder.setOitPipelines(special
-                    ? RenderPipelines.OIT_ITEM_GLINT_SPECIAL
-                    : RenderPipelines.OIT_ITEM_GLINT);
+            ItemRenderPipelineVariant variant = special
+                    ? ItemRenderPipelineVariant.TRANSLUCENT_GLINT_SPECIAL
+                    : ItemRenderPipelineVariant.TRANSLUCENT_GLINT;
+            builder = RenderSetup.builder(oitStage -> RenderPipelines.item(new RenderPipelines.ItemParameters(variant, oitStage)));
             builder.sortOnUpload();
         } else {
-            builder = RenderSetup.builder(special
-                    ? RenderPipelines.ITEM_CUTOUT_GLINT_SPECIAL
-                    : RenderPipelines.ITEM_CUTOUT_GLINT);
+            ItemRenderPipelineVariant variant = special
+                    ? ItemRenderPipelineVariant.CUTOUT_GLINT_SPECIAL
+                    : ItemRenderPipelineVariant.CUTOUT_GLINT;
+            builder = RenderSetup.nonOitBuilder(RenderPipelines.item(new RenderPipelines.ItemParameters(variant, null)));
         }
 
         RenderSetup setup = builder
@@ -128,7 +130,8 @@ public final class TintedGlint {
         Identifier glintTexture = texture(true, color, base);
         if (glintTexture == null) return null;
 
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.ARMOR_CUTOUT_NO_CULL_GLINT)
+        RenderSetup setup = RenderSetup.nonOitBuilder(
+                        RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariant.ARMOR_CUTOUT_NO_CULL_GLINT, null)))
                 .withTexture("Sampler0", layerTexture)
                 .withTexture("GlintSampler", glintTexture)
                 .setTextureTransform(TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING)
@@ -155,7 +158,7 @@ public final class TintedGlint {
         Identifier glintTexture = texture(true, color, base);
         if (glintTexture == null) return null;
 
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.GLINT)
+        RenderSetup setup = RenderSetup.nonOitBuilder(RenderPipelines.GLINT)
                 .withTexture("Sampler0", glintTexture)
                 .setTextureTransform(TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING)
                 .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
@@ -200,8 +203,8 @@ public final class TintedGlint {
 
             Identifier id = Identifier.fromNamespaceAndPath("nekomasfixed",
                     "tinted_glint/" + (armor ? "armor_" : "item_") + Integer.toHexString(color) + baseTag(base));
-            mc.getTextureManager().register(id,
-                    new DynamicTexture(() -> "nekomasfixed tinted glint", image));
+            mc.getTextureManager().registerProvider(id,
+                    new ExternalTextureProvider(TextureResources.from2dImage(() -> "nekomasfixed tinted glint", image)));
             return id;
         } catch (Exception e) {
             LOGGER.warn("Could not build tinted glint texture for color {} (base {})", Integer.toHexString(color), base, e);

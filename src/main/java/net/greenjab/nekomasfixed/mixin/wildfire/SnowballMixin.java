@@ -1,18 +1,19 @@
 package net.greenjab.nekomasfixed.mixin.wildfire;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import net.greenjab.nekomasfixed.registry.entity.WildFire.WildfireEntity;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
+import net.minecraft.world.phys.EntityHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Snowball.class)
 public class SnowballMixin {
-    @ModifyArg(method = "onHitEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)V"), index = 1)
-    private float snowballWildfireAttack(float amount, @Local Entity entity) {
-        if (entity instanceof WildfireEntity) return 3;
-        return amount;
+    @Inject(method = "getDamage", at = @At("HEAD"), cancellable = true)
+    private void snowballWildfireAttack(EntityHitResult hitResult, CallbackInfoReturnable<Integer> cir) {
+        if (hitResult.getEntity() instanceof WildfireEntity) {
+            cir.setReturnValue(3);
+        }
     }
 }

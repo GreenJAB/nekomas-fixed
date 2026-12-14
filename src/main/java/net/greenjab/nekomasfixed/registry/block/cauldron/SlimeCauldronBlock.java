@@ -80,7 +80,7 @@ public class SlimeCauldronBlock extends AbstractCauldronBlock {
         if (!level.isClientSide()) {
             if (state.getValue(SLIME_LEVEL) < MAX_LEVEL) {
                 level.setBlockAndUpdate(pos, state.setValue(SLIME_LEVEL, state.getValue(SLIME_LEVEL) + 1));
-                level.playSound(null, pos, SoundEvents.SLIME_BLOCK_BREAK,
+                level.playSound(null, pos, SoundEvents.SLIME_BLOCK.breakSound().orElseThrow().value(),
                         SoundSource.BLOCKS, 1.0F, 1.0F);
             }
         }

@@ -71,8 +71,6 @@ public class NekomasFixed implements ModInitializer {
 		BiomeAdditions.addSpawns();
 		LootTableAdditions.registerLootTableAdds();
 
-		ItemDyeMap.BRUSH.values().forEach(brush->DispenserBlock.registerBehavior(brush, new DyedBrushBehaviour()));
-
 		ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
 			if (entity instanceof Monster monster && !(entity instanceof Creeper)) {
 				monster.goalSelector.addGoal(1, new AvoidEntityGoal<>(

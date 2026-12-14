@@ -26,6 +26,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -181,8 +182,12 @@ public class TerracottaDecoratedPotBlockEntityRenderer implements BlockEntityRen
     public void submit(TerracottaDecoratePotRenderState state, final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector,
                        final int lightCoords, final int overlayCoords, final int outlineColor) {
 
-        TextureAtlasSprite baseSprite = this.customPotSprites.get(SheetRegistry.TERRACOTTA_DECORATED_POT_BASE);
-        RenderType renderTypeBase = SheetRegistry.TERRACOTTA_DECORATED_POT_BASE.renderType(RenderTypes::entitySolid);
+        String faceName = PotMaps.POT_FACE_TO_STRING_MAPPING.get(state.potFace.getSafeBlock());
+        SpriteId baseSpriteId = faceName != null
+                ? new SpriteId(TERRACOTTA_POT, Identifier.fromNamespaceAndPath("nekomasfixed", "entity/terracotta_decorated_pot/terracotta_decorated_pot_" + faceName + PotMaps.SpritePart.BASE))
+                : Sheets.DECORATED_POT_BASE;
+        TextureAtlasSprite baseSprite = this.customPotSprites.get(baseSpriteId);
+        RenderType renderTypeBase = baseSpriteId.renderType(RenderTypes::entitySolid);
 
         submitNodeCollector.submitModelPart(this.neck, poseStack, renderTypeBase, lightCoords, overlayCoords, baseSprite, -1, outlineColor);
         submitNodeCollector.submitModelPart(this.top, poseStack, renderTypeBase, lightCoords, overlayCoords, baseSprite, -1, outlineColor);

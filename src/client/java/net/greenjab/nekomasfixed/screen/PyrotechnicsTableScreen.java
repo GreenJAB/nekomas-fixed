@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CyclingSlotBackground;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.SimpleContainer;
@@ -88,39 +88,40 @@ public class PyrotechnicsTableScreen extends AbstractContainerScreen<Pyrotechnic
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
-        this.extractContents(context, mouseX, mouseY, deltaTicks);
-        this.extractCarriedItem(context, mouseX, mouseY);
-        this.extractTooltip(context, mouseX, mouseY);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
+        this.extractContents(context);
+        this.extractCarriedItem(context);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, NekomasFixed.id("container/pyrotechnics/"+ANIMATIONS.get(this.menu.getSelectedPattern()).getFirst()), leftPos+98, topPos+15, 71, 71);
+        context.blitSprite(GuiPipeline.TEXTURED, NekomasFixed.id("container/pyrotechnics/"+ANIMATIONS.get(this.menu.getSelectedPattern()).getFirst()), leftPos+98, topPos+15, 71, 71);
         for (Slot slot : this.menu.slots){
             if (slot.isActive() && slot.getContainerSlot()>0 && slot.container instanceof SimpleContainer) {
-                context.blitSprite(RenderPipelines.GUI_TEXTURED, CHEST_SLOTS_TEXTURE, 90, 54, 0, 0, leftPos+slot.x-1, topPos+slot.y-1, 18, 18);
+                context.blitSprite(GuiPipeline.TEXTURED, CHEST_SLOTS_TEXTURE, 90, 54, 0, 0, leftPos+slot.x-1, topPos+slot.y-1, 18, 18);
                 if (!slot.hasItem()){
                     if (slot.mayPlace(Items.DYE.white().getDefaultInstance()))
-                        context.blitSprite(RenderPipelines.GUI_TEXTURED, DYE_ICON, leftPos + slot.x, topPos + slot.y, 16, 16);
+                        context.blitSprite(GuiPipeline.TEXTURED, DYE_ICON, leftPos + slot.x, topPos + slot.y, 16, 16);
                     else if (slot.mayPlace(Items.FIREWORK_STAR.getDefaultInstance()))
-                        context.blitSprite(RenderPipelines.GUI_TEXTURED, FIREWORK_STAR_ICON, 16, 16, 0, 0, leftPos + slot.x, topPos + slot.y, 16, 16);
+                        context.blitSprite(GuiPipeline.TEXTURED, FIREWORK_STAR_ICON, 16, 16, 0, 0, leftPos + slot.x, topPos + slot.y, 16, 16);
                     else if (slot.mayPlace(Items.GUNPOWDER.getDefaultInstance()))
-                        context.blitSprite(RenderPipelines.GUI_TEXTURED, GUNPOWDER_ICON, 16, 16, 0, 0, leftPos + slot.x, topPos + slot.y, 16, 16);
+                        context.blitSprite(GuiPipeline.TEXTURED, GUNPOWDER_ICON, 16, 16, 0, 0, leftPos + slot.x, topPos + slot.y, 16, 16);
                     else if (slot.mayPlace(Items.PAPER.getDefaultInstance()))
-                        context.blitSprite(RenderPipelines.GUI_TEXTURED, PAPER_ICON, 16, 16, 0, 0, leftPos + slot.x, topPos + slot.y, 16, 16);
+                        context.blitSprite(GuiPipeline.TEXTURED, PAPER_ICON, 16, 16, 0, 0, leftPos + slot.x, topPos + slot.y, 16, 16);
                 }
             }
         }
-        this.dyeOrStarSlotIcon.extractRenderState(this.menu, context, deltaTicks, this.leftPos, this.topPos);
+        this.dyeOrStarSlotIcon.extractRenderState(this.menu, context, this.leftPos, this.topPos);
         if (this.menu.slots.getFirst().hasItem() && this.menu.slots.getFirst().getItem().getItem() instanceof DyeItem){
-            this.shapeSlotIcon.extractRenderState(this.menu, context, deltaTicks, this.leftPos, this.topPos);
-            this.twinkleSlotIcon.extractRenderState(this.menu, context, deltaTicks, this.leftPos, this.topPos);
-            this.trailSlotIcon.extractRenderState(this.menu, context, deltaTicks, this.leftPos, this.topPos);
+            this.shapeSlotIcon.extractRenderState(this.menu, context, this.leftPos, this.topPos);
+            this.twinkleSlotIcon.extractRenderState(this.menu, context, this.leftPos, this.topPos);
+            this.trailSlotIcon.extractRenderState(this.menu, context, this.leftPos, this.topPos);
         }
-        if (this.menu.slots.get(14).isActive()) context.blitSprite(RenderPipelines.GUI_TEXTURED, CHEST_SLOTS_TEXTURE, 90, 54, 0, 0, leftPos+151, topPos+72, 18, 18);
+        if (this.menu.slots.get(14).isActive()) context.blitSprite(GuiPipeline.TEXTURED, CHEST_SLOTS_TEXTURE, 90, 54, 0, 0, leftPos+151, topPos+72, 18, 18);
 
         int sx = leftPos + 7-14;
         int sy = topPos + 53+19;
@@ -139,7 +140,7 @@ public class PyrotechnicsTableScreen extends AbstractContainerScreen<Pyrotechnic
                 context.requestCursor(CursorTypes.POINTING_HAND);
             } else identifier2 = BUTTON_TEXTURE;
 
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, identifier2, bx, by, 14, 18);
+            context.blitSprite(GuiPipeline.TEXTURED, identifier2, bx, by, 14, 18);
             context.item(ANIMATIONS.get(index).getSecond().getDefaultInstance(), bx-1, by +1);
         }
     }

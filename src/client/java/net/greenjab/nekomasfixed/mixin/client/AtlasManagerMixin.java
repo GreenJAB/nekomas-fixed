@@ -38,8 +38,7 @@ public class AtlasManagerMixin {
 
         AtlasManager manager = (AtlasManager)(Object)this;
         for (AtlasManager.AtlasConfig config : customSheets) {
-            TextureAtlas atlasTexture = new TextureAtlas(config.textureId());
-            textureManager.register(config.textureId(), atlasTexture);
+            TextureAtlas atlasTexture = new TextureAtlas(textureManager, config.textureId());
             AtlasManager.AtlasEntry atlasEntry = new AtlasManager.AtlasEntry(atlasTexture, config);
             manager.atlasByTexture.put(config.textureId(), atlasEntry);
             manager.atlasById.put(config.definitionLocation(), atlasEntry);

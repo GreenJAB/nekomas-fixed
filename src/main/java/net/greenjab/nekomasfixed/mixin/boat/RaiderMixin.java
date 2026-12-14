@@ -74,7 +74,7 @@ public class RaiderMixin {
                     if (validOcean(pos, level, RE)) {
                         RE.setPatrolTarget(pos);
                         List<PatrollingMonster> list = level.getEntitiesOfClass(
-                                PatrollingMonster.class, RE.getBoundingBox().inflate(32.0), patrolEntity -> patrolEntity.canJoinPatrol() && !patrolEntity.is(RE));
+                                PatrollingMonster.class, RE.getBoundingBox().inflate(32.0), patrolEntity -> patrolEntity.canJoinPatrol() && patrolEntity != RE);
 
                         for (PatrollingMonster patrolEntity : list) {
                             patrolEntity.setPatrolTarget(pos);

@@ -192,7 +192,7 @@ public class WildfireTrident extends AbstractArrow {
 
 	private byte getLoyalty(ItemStack stack) {
 		return this.level() instanceof ServerLevel level ? (byte)
-				Mth.clamp(EnchantmentHelper.getTridentReturnToOwnerAcceleration(level, stack, this), 0, 127) : 0;
+				Math.clamp(EnchantmentHelper.getTridentReturnToOwnerAcceleration(level, stack, this), 0, 127) : 0;
 	}
 
 	@Override

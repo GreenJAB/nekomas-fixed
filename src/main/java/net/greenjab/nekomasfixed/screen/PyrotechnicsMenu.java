@@ -39,89 +39,89 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
         this.addDataSlot(selectedPattern);
 
         // dyes / stars
-        this.addSlot(new Slot(this.input, 0, 8, 16)
+        this.addSlot(new Slot(this.input, 0, 8, 16, Slot.Section.INPUT)
         { @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return stack.is(Items.FIREWORK_STAR)||stack.getItem() instanceof DyeItem;}});
-        this.addSlot(new Slot(this.input, 1, 8+18, 16)
+        this.addSlot(new Slot(this.input, 1, 8+18, 16, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.getFirst().hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                     : slots.getFirst().getItem().is(Items.FIREWORK_STAR) &&stack.is(Items.FIREWORK_STAR);}});
-        this.addSlot(new Slot(this.input, 2, 8+18*2, 16)
+        this.addSlot(new Slot(this.input, 2, 8+18*2, 16, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.get(1).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                         : slots.getFirst().getItem().is(Items.FIREWORK_STAR) &&stack.is(Items.FIREWORK_STAR);}});
-        this.addSlot(new Slot(this.input, 3, 8+18*3, 16)
+        this.addSlot(new Slot(this.input, 3, 8+18*3, 16, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.get(2).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                         : slots.getFirst().getItem().is(Items.FIREWORK_STAR) &&stack.is(Items.FIREWORK_STAR);}});
-        this.addSlot(new Slot(this.input, 4, 8+18*4, 16)
+        this.addSlot(new Slot(this.input, 4, 8+18*4, 16, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.get(3).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                         : slots.getFirst().getItem().is(Items.FIREWORK_STAR) &&stack.is(Items.FIREWORK_STAR);}});
         // fade / gunpowder
-        this.addSlot(new Slot(this.input, 5, 8, 35)
+        this.addSlot(new Slot(this.input, 5, 8, 35, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.getFirst().hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                         : slots.getFirst().getItem().is(Items.FIREWORK_STAR) && stack.is(Items.GUNPOWDER);}});
-        this.addSlot(new Slot(this.input, 6, 8+18, 35)
+        this.addSlot(new Slot(this.input, 6, 8+18, 35, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.get(5).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                         : slots.getFirst().getItem().is(Items.FIREWORK_STAR) && stack.is(Items.GUNPOWDER);}});
-        this.addSlot(new Slot(this.input, 7, 8+18*2, 35)
+        this.addSlot(new Slot(this.input, 7, 8+18*2, 35, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.get(6).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.getItem() instanceof DyeItem
                     : slots.getFirst().getItem().is(Items.FIREWORK_STAR) && stack.is(Items.GUNPOWDER);}});
-        this.addSlot(new Slot(this.input, 8, 8+18*3, 35)
+        this.addSlot(new Slot(this.input, 8, 8+18*3, 35, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return (slots.get(7).hasItem() && slots.get(0).getItem().getItem() instanceof DyeItem) || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem && stack.getItem() instanceof DyeItem;}});
-        this.addSlot(new Slot(this.input, 9, 8+18*4, 35)
+        this.addSlot(new Slot(this.input, 9, 8+18*4, 35, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.get(8).hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem && stack.getItem() instanceof DyeItem;}});
         // shape
-        this.addSlot(new Slot(this.input, 10, 33, 54)
+        this.addSlot(new Slot(this.input, 10, 33, 54, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return isActive() && (stack.is(Items.FIRE_CHARGE)|| stack.is(Items.GOLD_NUGGET)|| stack.is(Items.CREEPER_BANNER_PATTERN)|| stack.is(Items.FEATHER));}});
         // glowstone
-        this.addSlot(new Slot(this.input, 11, 62, 54)
+        this.addSlot(new Slot(this.input, 11, 62, 54, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return isActive() && (stack.is(Items.GLOWSTONE_DUST));}});
         // diamond
-        this.addSlot(new Slot(this.input, 12, 80, 54)
+        this.addSlot(new Slot(this.input, 12, 80, 54, Slot.Section.INPUT)
         {   @Override public boolean isActive() {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return isActive() && (stack.is(Items.DIAMOND));}});
         // gunpowder / paper
-        this.addSlot(new Slot(this.input, 13, 99, 73)
+        this.addSlot(new Slot(this.input, 13, 99, 73, Slot.Section.INPUT)
         {    @Override public boolean isActive() {
                 return slots.getFirst().hasItem() || this.hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
                 return slots.getFirst().getItem().getItem() instanceof DyeItem ? stack.is(Items.GUNPOWDER)
                     : slots.getFirst().getItem().is(Items.FIREWORK_STAR) && stack.is(Items.PAPER);}});
 
-        this.addSlot(new Slot(this.output, 0, 152, 73) {
+        this.addSlot(new Slot(this.output, 0, 152, 73, Slot.Section.RESULT) {
             @Override public boolean isActive() {
                 return slots.getFirst().hasItem();}
             @Override public boolean mayPlace(@NonNull ItemStack stack) {
@@ -131,8 +131,8 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
         });
 
         for (int m = 0; m < 3; ++m)
-            for (int l = 0; l < 9; ++l) this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 104 + m * 18));
-        for (int m = 0; m < 9; ++m) this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 162));
+            for (int l = 0; l < 9; ++l) this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 104 + m * 18, Slot.Section.INVENTORY));
+        for (int m = 0; m < 9; ++m) this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 162, Slot.Section.HOTBAR));
     }
 
     @Override
@@ -208,7 +208,7 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
                         else if (item.equals(ItemRegistry.AQUA_DYE)) colorList.add(ModColors.AQUA.getColor());
                         else if (item.equals(ItemRegistry.MAROON_DYE)) colorList.add(ModColors.MAROON.getColor());
                         else if (item.equals(ItemRegistry.INDIGO_DYE)) colorList.add(ModColors.INDIGO.getColor());
-                        else colorList.add(item.components().getOrDefault(DataComponents.DYE, DyeColor.WHITE).getFireworkColor());});
+                        else colorList.add(FireworkExplosion.defaultFireworkTint(item.components().getOrDefault(DataComponents.DYE, DyeColor.WHITE)));});
                     IntList fadeList = new IntArrayList();
                     slots.stream().filter(slot -> slot.getContainerSlot()>=5 && slot.getContainerSlot()<10 && slot.hasItem() && slot.container==input).forEach(slot -> {
                         Item item = slot.getItem().getItem();
@@ -216,7 +216,7 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
                         else if (item.equals(ItemRegistry.AQUA_DYE)) fadeList.add(ModColors.AQUA.getColor());
                         else if (item.equals(ItemRegistry.MAROON_DYE)) fadeList.add(ModColors.MAROON.getColor());
                         else if (item.equals(ItemRegistry.INDIGO_DYE)) fadeList.add(ModColors.INDIGO.getColor());
-                        else fadeList.add(item.components().getOrDefault(DataComponents.DYE, DyeColor.WHITE).getFireworkColor());});
+                        else fadeList.add(FireworkExplosion.defaultFireworkTint(item.components().getOrDefault(DataComponents.DYE, DyeColor.WHITE)));});
 
                     newOutput = new ItemStack(Items.FIREWORK_STAR);
                     newOutput.set(DataComponents.FIREWORK_EXPLOSION, new FireworkExplosion(type, colorList, fadeList, trail, twinkle));

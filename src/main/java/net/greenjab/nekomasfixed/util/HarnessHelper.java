@@ -10,17 +10,14 @@ import net.minecraft.world.item.equipment.Equippable;
 
 public class HarnessHelper {
 
-    public static Equippable ofHarness(ModColors color) {
-        HolderGetter<EntityType<?>> registryEntryLookup =
-                BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.ENTITY_TYPE);
-
+    public static Equippable ofHarness(HolderGetter.Provider registries, ModColors color) {
         return Equippable.builder(EquipmentSlot.BODY)
                 .setEquipSound(SoundEvents.HARNESS_EQUIP)
                 .setAsset(ModEquipmentAssets.HARNESS_FROM_MOD_COLOR.get(color))
-                .setAllowedEntities(registryEntryLookup.getOrThrow(EntityTypeTags.CAN_EQUIP_HARNESS))
+                .setAllowedEntities(registries.getOrThrow(EntityTypeTags.CAN_EQUIP_HARNESS))
                 .setEquipOnInteract(true)
                 .setCanBeSheared(true)
-                .setShearingSound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.HARNESS_UNEQUIP))
+                .setShearingSound(SoundEvents.HARNESS_UNEQUIP)
                 .build();
     }
 }
