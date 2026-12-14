@@ -125,7 +125,7 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
 
     @Override
     protected @NonNull FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -137,7 +137,7 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
     }
 
     @Override
-    public boolean canPlaceLiquid(@Nullable LivingEntity filler, BlockGetter level, @NonNull BlockPos pos, @NonNull BlockState state, @NonNull Fluid fluid) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity filler, BlockGetter level, @NonNull BlockPos pos, @NonNull BlockState state, @NonNull FluidState fluid) {
         if (level.getBlockEntity(pos) instanceof HollowLogBlockEntity logBE) {
             if (!(logBE.getStoredBlock()==Blocks.AIR.defaultBlockState()||logBE.getStoredStack().getItemName().getString().toLowerCase().contains("glass"))) return false;
         }

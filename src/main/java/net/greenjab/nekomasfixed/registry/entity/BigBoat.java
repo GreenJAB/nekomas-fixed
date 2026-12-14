@@ -192,7 +192,7 @@ public class BigBoat extends AbstractChestBoat {
 			if (hasChest()) Containers.dropItemStack(level, this.getX(), this.getY(), this.getZ(), Items.CHEST.getDefaultInstance());
 			Containers.dropItemStack(level, this.getX(), this.getY(), this.getZ(), getBanner());
 		}
-		this.chestVehicleDestroyed(damageSource, level, this);
+		this.chestVehicleDestroyed(damageSource, level);
 	}
 
 	@Override
@@ -208,14 +208,14 @@ public class BigBoat extends AbstractChestBoat {
 	}
 
 	@Override
-	public void chestVehicleDestroyed(@NonNull DamageSource source, @NonNull ServerLevel level, @NonNull Entity vehicle) {
+	public void chestVehicleDestroyed(@NonNull DamageSource source, @NonNull ServerLevel level) {
 		if (front!=null) this.front.remove(RemovalReason.DISCARDED);
 		if (back!=null) this.back.remove(RemovalReason.DISCARDED);
 		if (level.getGameRules().get(GameRules.ENTITY_DROPS)) {
-			if (hasChest()) Containers.dropItemStack(level, vehicle.getX(), vehicle.getY(), vehicle.getZ(), Items.CHEST.getDefaultInstance());
-			Containers.dropItemStack(level, vehicle.getX(), vehicle.getY(), vehicle.getZ(), getBanner());
+			if (hasChest()) Containers.dropItemStack(level, this.getX(), this.getY(), this.getZ(), Items.CHEST.getDefaultInstance());
+			Containers.dropItemStack(level, this.getX(), this.getY(), this.getZ(), getBanner());
 		}
-		super.chestVehicleDestroyed(source, level, vehicle);
+		super.chestVehicleDestroyed(source, level);
 	}
 
 

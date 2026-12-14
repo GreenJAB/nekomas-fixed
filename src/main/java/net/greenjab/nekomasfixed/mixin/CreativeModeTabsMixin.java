@@ -3,6 +3,7 @@ package net.greenjab.nekomasfixed.mixin;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.InstrumentTags;
@@ -17,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.TestBlockMode;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 import java.util.Set;
@@ -25,7 +26,7 @@ import java.util.Set;
 @Mixin(CreativeModeTabs.class)
 public class CreativeModeTabsMixin {
     @Inject(method = "bootstrap", at = @At("HEAD"), cancellable = true)
-    private static void bootstrap(Registry<CreativeModeTab> registry, CallbackInfoReturnable<CreativeModeTab> cir) {
+    private static void bootstrap(WritableRegistry<CreativeModeTab> registry, CallbackInfo ci) {
         Registry.register(
                 registry,
                 CreativeModeTabs.BUILDING_BLOCKS,
@@ -788,7 +789,6 @@ public class CreativeModeTabsMixin {
                                             .ifPresent(
                                                     /* lambda$bootstrap$10 */ paintings -> CreativeModeTabs.generatePresetPaintings(
                                                             functionalBlocks,
-                                                            parameters.holders(),
                                                             (HolderLookup.RegistryLookup<PaintingVariant>)paintings,
                                                             /* lambda$bootstrap$11 */ variant -> variant.is(PaintingVariantTags.PLACEABLE),
                                                             CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
@@ -1562,7 +1562,6 @@ public class CreativeModeTabsMixin {
                                                 .ifPresent(
                                                         /* lambda$bootstrap$34 */ paintings -> CreativeModeTabs.generatePresetPaintings(
                                                                 opBlocks,
-                                                                parameters.holders(),
                                                                 (HolderLookup.RegistryLookup<PaintingVariant>)paintings,
                                                                 /* lambda$bootstrap$35 */ variant -> !variant.is(PaintingVariantTags.PLACEABLE),
                                                                 CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
@@ -1573,7 +1572,7 @@ public class CreativeModeTabsMixin {
                         )
                         .build()
         );
-        cir.setReturnValue(Registry.register(
+        Registry.register(
                 registry,
                 CreativeModeTabs.INVENTORY,
                 CreativeModeTab.builder(CreativeModeTab.Row.BOTTOM, 6)
@@ -1585,8 +1584,8 @@ public class CreativeModeTabsMixin {
                         .type(CreativeModeTab.Type.INVENTORY)
                         .noScrollBar()
                         .build()
-        ));
-        cir.cancel();
+        );
+        ci.cancel();
     }
 
 }

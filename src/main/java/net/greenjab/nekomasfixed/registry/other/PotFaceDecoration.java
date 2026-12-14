@@ -32,7 +32,7 @@ public record PotFaceDecoration(Optional<BlockState> potFaceBlock) implements To
     public static PotFaceDecoration FALLBACK_BRICKS = new PotFaceDecoration(Blocks.BRICKS.defaultBlockState());
     public static PotFaceDecoration EMPTY = new PotFaceDecoration(Optional.empty());
     private static final StreamCodec<ByteBuf, BlockState> BLOCK_STATE_CODEC =
-            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY);
+            ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byId, Block.BLOCK_STATE_REGISTRY::getId);
 
     private static final StreamCodec<ByteBuf, Optional<BlockState>> OPTIONAL_BLOCK_STATE_CODEC =
             ByteBufCodecs.optional(BLOCK_STATE_CODEC);

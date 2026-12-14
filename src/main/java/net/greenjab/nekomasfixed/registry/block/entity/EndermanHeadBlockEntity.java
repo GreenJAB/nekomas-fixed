@@ -100,7 +100,7 @@ public class EndermanHeadBlockEntity extends BlockEntity {
 				if (dist < 50) {
 					BlockHitResult hitResult = raycast(level, SPE);
 					if (pos.equals(hitResult.getBlockPos())) {
-						int v = (int) Mth.clamp((48 - dist) / 3, 1, 15);
+						int v = (int) Math.clamp((48 - dist) / 3, 1, 15);
 						if (v>max) max = v;
 						if (max == 15) return 15;
 					}

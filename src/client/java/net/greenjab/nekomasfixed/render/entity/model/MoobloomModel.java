@@ -13,7 +13,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import java.util.Set;
 
 public class MoobloomModel extends QuadrupedModel<MoobloomRenderState> {
-    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(false, 8.0F, 6.0F, Set.of("head"));
+    public static final MeshTransformer BABY_TRANSFORMER = MeshTransformer.scaling(0.5F);
 
     public MoobloomModel(ModelPart root) {
         super(root);

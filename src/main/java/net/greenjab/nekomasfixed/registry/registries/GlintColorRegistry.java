@@ -13,6 +13,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.FireworkExplosion;
 
 import java.util.*;
 
@@ -33,16 +34,18 @@ public class GlintColorRegistry {
     }
 
     private static int colorFor(AllDyes dye) {
-        DyeColor vanilla = DyeColor.byName(dye.getSerializedName(), null);
-        if (vanilla != null) {
-            return ARGB.opaque(vanilla.getFireworkColor());
-        }
         return switch (dye) {
             case AMBER -> ARGB.opaque(ModColors.AMBER.getColor());
             case AQUA -> ARGB.opaque(ModColors.AQUA.getColor());
             case INDIGO -> ARGB.opaque(ModColors.INDIGO.getColor());
             case MAROON -> ARGB.opaque(ModColors.MAROON.getColor());
-            default -> throw new IllegalStateException();
+            default -> {
+                DyeColor vanilla = DyeColor.byName(dye.getSerializedName(), null);
+                if (vanilla != null) {
+                    yield ARGB.opaque(FireworkExplosion.defaultFireworkTint(vanilla));
+                }
+                throw new IllegalStateException();
+            }
         };
     }
 

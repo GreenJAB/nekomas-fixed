@@ -4,7 +4,8 @@ import net.greenjab.nekomasfixed.registry.entity.SpearEntity;
 import net.greenjab.nekomasfixed.registry.registries.EntityTypeRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
@@ -18,11 +19,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(DefaultDispenseItemBehavior.class)
+@Mixin(DropItemDispenseBehavior.class)
 public abstract class DefaultDispenseItemBehaviorMixin {
 
     @Inject(at = @At("HEAD"), method = "execute", cancellable = true)
-    public void SpearAttack(BlockSource source, ItemStack dispensed, CallbackInfoReturnable<ItemStack> cir) {
+    public void SpearAttack(BlockSource source, ItemStack dispensed, CallbackInfoReturnable<DispenseBehavior.DispenseResult> cir) {
 
         Level level = source.level();
         if (level.isClientSide())  return;
@@ -33,7 +34,7 @@ public abstract class DefaultDispenseItemBehaviorMixin {
 
         if (!blockState.getCollisionShape(level, pos).isEmpty()) return;
         if (!level.getEntitiesOfClass(SpearEntity.class, new AABB(pos).inflate(-0.2, -0.2, -0.2)).isEmpty()){
-            cir.setReturnValue(dispensed);
+            cir.setReturnValue(DispenseBehavior.DispenseResult.success(dispensed));
             return;
         }
 
@@ -44,7 +45,7 @@ public abstract class DefaultDispenseItemBehaviorMixin {
                 entity.setStack(dispensed);
                 entity.setDirection( source.state().getValue(DispenserBlock.FACING));
                 level.addFreshEntity(entity);
-                cir.setReturnValue(dispensed);
+                cir.setReturnValue(DispenseBehavior.DispenseResult.success(dispensed));
             }
         }
     }

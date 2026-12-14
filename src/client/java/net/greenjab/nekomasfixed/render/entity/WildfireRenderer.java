@@ -41,7 +41,7 @@ public class WildfireRenderer extends MobRenderer<WildfireEntity, WildfireRender
 		super.extractRenderState(wildFireEntity, wildFireRenderState, f);
 		wildFireRenderState.soul = wildFireEntity.isSoulActive();
 		wildFireRenderState.shields = wildFireEntity.getShieldsActive();
-		wildFireRenderState.shieldAngle = 1-(Mth.cos(Math.PI*Mth.clamp(wildFireEntity.clientFireTime +0.5f*(f/20f)*(wildFireEntity.isOnFire()?1:-1), 0, 1))+1)/2f;
+		wildFireRenderState.shieldAngle = 1-(Mth.cos(Math.PI*Math.clamp(wildFireEntity.clientFireTime +0.5f*(f/20f)*(wildFireEntity.isOnFire()?1:-1), 0, 1))+1)/2f;
 		wildFireRenderState.shieldExtraSpin = wildFireEntity.clientExtraSpin+ wildFireRenderState.shieldAngle*4*f;
 	}
 }

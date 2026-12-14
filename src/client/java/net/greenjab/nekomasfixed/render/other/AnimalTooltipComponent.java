@@ -6,7 +6,7 @@ import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
@@ -69,7 +69,7 @@ public class AnimalTooltipComponent implements ClientTooltipComponent {
                 time *= (float) (2 * Math.PI) / (20 * 1000.0f);
                 float dx = 10 * (float) (Math.cos(7 * time) + Math.sin(3 * time));
                 float dy = 10 * (float) (Math.cos(5 * time) + Math.sin(2 * time));
-                InventoryScreen.extractEntityInInventoryFollowsMouse(context, x, y - 20, x + getWidth(), y + getHeight(), 40, 0.25F, x - 15 + dx, y + 30 + dy, (LivingEntity) entity);
+                EntityPortraitWidget.extractEntityInInventoryFollowsMouse(context, x, y - 20, x + getWidth(), y + getHeight(), 40.0F, 0.25F, entity);
             }
         }
     }

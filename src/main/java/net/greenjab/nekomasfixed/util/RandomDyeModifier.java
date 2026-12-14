@@ -6,6 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 
 import java.util.List;
@@ -16,6 +17,10 @@ public class RandomDyeModifier implements LootItemFunction {
     @Override
     public MapCodec<? extends LootItemFunction> codec() {
         return CODEC;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     @Override

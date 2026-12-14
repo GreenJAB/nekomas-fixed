@@ -3,6 +3,7 @@ package net.greenjab.nekomasfixed.registry.block.entity;
 import net.greenjab.nekomasfixed.registry.registries.BlockEntityTypeRegistry;
 import net.greenjab.nekomasfixed.util.SoupCauldronAnimator;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -87,7 +88,7 @@ public class SoupCauldronBlockEntity extends BlockEntity implements LidBlockEnti
     }
 
     @Override
-    public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries) {
+    public @NonNull CompoundTag getUpdateTag(HolderGetter.@NonNull Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

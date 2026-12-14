@@ -64,7 +64,7 @@ public abstract class AbstractBoatMixin {
         if (!(passenger instanceof Player)) {
             passenger.setYBodyRot(ABE.getYRot());
             float f = Mth.wrapDegrees(passenger.getYHeadRot() - ABE.getYRot());
-            float g = Mth.clamp(f, -105.0F, 105.0F) + ABE.getYRot();
+            float g = Math.clamp(f, -105.0F, 105.0F) + ABE.getYRot();
             passenger.yRotO += g;
             passenger.setYRot(g);
             passenger.setYHeadRot(g);
@@ -72,13 +72,14 @@ public abstract class AbstractBoatMixin {
         }
     }
 
-    @WrapOperation(method = "controlBoat", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"))
-    private void adjustAccelerationForBigBoat(AbstractBoat instance, Vec3 vec3, Operation<Void> original, @Local(ordinal = 0) float acceleration) {
-        AbstractBoat ABE = (AbstractBoat)(Object)this;
-        if (ABE instanceof BigBoat bigBoat) acceleration *= bigBoat.getSpeed();
-        original.call(instance,
-                ABE.getDeltaMovement().add(Mth.sin(-ABE.getYRot() * (float)(Math.PI / 180.0)) * acceleration, 0.0, Mth.cos(ABE.getYRot() * (float)(Math.PI / 180.0)) * acceleration)
-        );
+    @WrapOperation(method = "controlBoat", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat;addDeltaMovement(DDD)V"))
+    private void adjustAccelerationForBigBoat(AbstractBoat instance, double x, double y, double z, Operation<Void> original) {
+        if (instance instanceof BigBoat bigBoat) {
+            float speed = bigBoat.getSpeed();
+            x *= speed;
+            z *= speed;
+        }
+        original.call(instance, x, y, z);
     }
 
     @WrapOperation(method = "floatBoat", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat;setDeltaMovement(DDD)V"))

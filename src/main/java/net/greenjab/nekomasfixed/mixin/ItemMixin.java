@@ -29,7 +29,7 @@ public class ItemMixin {
 
 		if (livingEntity.tickCount % 3 == 0 && !level.isClientSide() ) {
             ServerLevel serverLevel = (ServerLevel) level;
-			if(serverLevel.structureManager().getStructureWithPieceAt(livingEntity.blockPosition(), StructureTags.VILLAGE).isValid()) {
+			if(serverLevel.structureManager().getStructureWithPieceAt(livingEntity.blockPosition(), StructureTags.VILLAGE) != null) {
 				serverLevel.sendParticles(ParticleTypes.POOF, livingEntity.getX(), livingEntity.getY() + 0.5, livingEntity.getZ(),
 						20, 0.4, 0.2, 0.4, 0.05);
 			}

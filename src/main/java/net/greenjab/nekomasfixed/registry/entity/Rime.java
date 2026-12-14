@@ -17,7 +17,7 @@ public class Rime extends Zombie implements RangedAttackMob {
     @Override
     protected void addBehaviourGoals() {
         super.addBehaviourGoals();
-        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0D, 40, 40, 15.0F));
+        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0D, 40, 15.0F));
     }
 
     @Override

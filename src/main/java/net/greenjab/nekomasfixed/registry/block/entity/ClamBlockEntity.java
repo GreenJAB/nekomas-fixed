@@ -6,6 +6,7 @@ import net.greenjab.nekomasfixed.registry.registries.BlockEntityTypeRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentMap;
@@ -83,7 +84,7 @@ public class ClamBlockEntity extends RandomizableContainerBlockEntity implements
 	}
 
 	@Override
-	public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries) {
+	public @NonNull CompoundTag getUpdateTag(HolderGetter.@NonNull Provider registries) {
 		CompoundTag var4;
 		try (ProblemReporter.ScopedCollector logging = new ProblemReporter.ScopedCollector(this.problemPath(), LOGGER)) {
 			TagValueOutput nbtWriteView = TagValueOutput.createWithContext(logging, registries);

@@ -52,7 +52,7 @@ public class SlingshotProjectile extends ThrowableItemProjectile {
 
     private ParticleOptions getParticleParameters() {
         ItemStack itemStack = this.getItem();
-        return itemStack.isEmpty() ? ParticleTypes.ITEM_SNOWBALL : new ItemParticleOption(ParticleTypes.ITEM, itemStack.getItem());
+        return new ItemParticleOption(ParticleTypes.ITEM, itemStack.isEmpty() ? Items.SNOWBALL : itemStack.getItem());
     }
 
     @Override
@@ -142,7 +142,7 @@ public class SlingshotProjectile extends ThrowableItemProjectile {
                 Vec3 vec2 = new Vec3(vec.x==0?1:-1,vec.y==0?1:-1,vec.z==0?1:-1).scale(0.9);
                 this.setDeltaMovement(this.getDeltaMovement().multiply(vec2));
                 this.needsSync = true;
-                this.playSound(SoundEvents.AMETHYST_BLOCK_FALL, 1, 1);
+                this.playSound(SoundEvents.AMETHYST_BLOCK.fallSound().orElseThrow().value(), 1, 1);
             } else {
                 super.onHit(hitResult);
                 if (!this.level().isClientSide()) {

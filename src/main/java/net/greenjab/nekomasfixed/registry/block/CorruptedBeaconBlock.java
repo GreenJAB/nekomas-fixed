@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -39,8 +40,8 @@ public class CorruptedBeaconBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience, @Nullable Entity entity) {
+        super.spawnAfterBreak(state, level, pos, tool, dropExperience, entity);
         if (dropExperience) {
             // Drops 50-100 experience points
             int xp = 50 + level.getRandom().nextInt(51);

@@ -187,7 +187,7 @@ public class WildfireEntity extends Monster {
 				this.level().addParticle(isSoulActive()?ParticleTypes.SOUL:ParticleTypes.LAVA, this.getRandomX(1), this.getRandomY(), this.getRandomZ(1), 0.0, 0.0, 0.0);
 			}
 
-			this.clientFireTime= Mth.clamp(this.clientFireTime +0.5f/20f*(this.isOnFire()?1:-1), 0, 1);
+			this.clientFireTime= Math.clamp(this.clientFireTime +0.5f/20f*(this.isOnFire()?1:-1), 0, 1);
 			this.clientExtraSpin+=this.clientFireTime*4;
 		}
 
@@ -236,7 +236,7 @@ public class WildfireEntity extends Monster {
 		if (level.getGameTime()%20==0) {
 			if (level.getBlockState(this.blockPosition()).is(BlockTags.FIRE))this.heal(1);
 			int lastShields = getShieldsActive();
-			int newShields = (int)Mth.clamp(5*this.getHealth()/this.getMaxHealth(), 0, 4);
+			int newShields = (int)Math.clamp(5*this.getHealth()/this.getMaxHealth(), 0, 4);
 			setShieldsActive(newShields);
 			if (newShields < lastShields) {
 				level.playSound(null, this, SoundEvents.WOLF_ARMOR_BREAK.value(), SoundSource.PLAYERS, 1.0F, 1.0F);

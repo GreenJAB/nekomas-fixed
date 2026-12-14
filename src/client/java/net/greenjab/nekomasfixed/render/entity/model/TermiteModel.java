@@ -101,8 +101,8 @@ public class TermiteModel extends EntityModel<TermiteRenderState> {
         this.middle_left_leg.xRot = Mth.cos(swing * speed) * degree * amount;
         this.back_left_leg.xRot = Mth.cos(swing * speed + (float)Math.PI) * degree * amount;
 
-        float headYaw = Mth.clamp(state.yRot, -30.0F, 30.0F);
-        float headPitch = Mth.clamp(state.xRot, -25.0F, 45.0F);
+        float headYaw = Math.clamp(state.yRot, -30.0F, 30.0F);
+        float headPitch = Math.clamp(state.xRot, -25.0F, 45.0F);
         this.head.yRot = headYaw * 0.017453292F;
         this.head.xRot = headPitch * 0.017453292F;
 

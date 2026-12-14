@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -32,7 +33,7 @@ public class BannerRendererMixin {
     private static <S> void submitPatternLayer(
             SpriteGetter sprites, PoseStack poseStack, OrderedSubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, Model<S> model, S state, SpriteId sprite, DyeColor color, CallbackInfo ci
     ) {
-        int diffuseColor = color.getTextureDiffuseColor();
+        int diffuseColor = CommonColors.TEXTURE_TINT_COLORS.pick(color);
 
         Identifier id = sprite.texture();
         if(id.getPath().contains("amber")){

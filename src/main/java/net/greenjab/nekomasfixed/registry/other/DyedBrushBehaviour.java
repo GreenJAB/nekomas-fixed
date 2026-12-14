@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.other;
 
+import com.mojang.serialization.MapCodec;
 import net.greenjab.nekomasfixed.registry.item.DyedBrushItem;
 import net.greenjab.nekomasfixed.util.AllDyes;
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
@@ -7,7 +8,7 @@ import net.greenjab.nekomasfixed.util.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -25,11 +26,17 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public class DyedBrushBehaviour extends OptionalDispenseItemBehavior {
+public class DyedBrushBehaviour implements DispenseBehavior {
+	public static final DyedBrushBehaviour INSTANCE = new DyedBrushBehaviour();
+	public static final MapCodec<DyedBrushBehaviour> MAP_CODEC = MapCodec.unit(INSTANCE);
 
 	@Override
-	protected @NonNull ItemStack execute(final @NonNull BlockSource source, final ItemStack dispensed) {
-		this.setSuccess(false);
+	public @NonNull MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
+	}
+
+	@Override
+	public DispenseBehavior.@NonNull DispenseResult execute(final @NonNull BlockSource source, final ItemStack dispensed) {
 		if (dispensed.getItem() instanceof DyedBrushItem brushItem) {
 			AllDyes color = brushItem.getColor();
 			Direction facing = source.state().getValue(DispenserBlock.FACING);
@@ -171,13 +178,13 @@ public class DyedBrushBehaviour extends OptionalDispenseItemBehavior {
 				used = true;
 			}
 			if (used){
-				this.setSuccess(true);
 				level.playSound(null, pos, SoundEvents.SLIME_SQUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
-				if (dispensed.nextDamageWillBreak()) return ItemStack.EMPTY;
+				if (dispensed.nextDamageWillBreak()) return DispenseBehavior.DispenseResult.success(ItemStack.EMPTY);
 				else dispensed.setDamageValue(dispensed.getDamageValue()+1);
+				return DispenseBehavior.DispenseResult.success(dispensed);
 			}
 		}
-		return dispensed;
+		return DispenseBehavior.DispenseResult.failure();
 	}
 
 	private static Direction getDirectionTowardsOtherPart(BedPart part, Direction direction) {

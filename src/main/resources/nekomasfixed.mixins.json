@@ -26,6 +26,7 @@
     "CreativeModeTabsMixin",
     "DecoratedPotRecipeMixin",
     "DefaultDispenseItemBehaviorMixin",
+    "DispenserBlockMixin",
     "DolphinMixin",
     "DyeColorMixin",
     "DyeItemMixin",

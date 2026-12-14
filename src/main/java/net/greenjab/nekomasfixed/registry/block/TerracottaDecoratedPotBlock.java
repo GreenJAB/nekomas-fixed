@@ -10,6 +10,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.worldgen.TrialChambersStructurePools;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -275,12 +278,12 @@ public class TerracottaDecoratedPotBlock extends DecoratedPotBlock implements Si
 
     @Override
     protected FluidState getFluidState(final BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
-    protected SoundType getSoundType(final BlockState state) {
-        return state.getValue(CRACKED) ? SoundType.DECORATED_POT_CRACKED : SoundType.DECORATED_POT;
+    protected java.util.Optional<ResourceKey<BlockSoundSet>> getSounds(final BlockState state) {
+        return java.util.Optional.of(state.getValue(CRACKED) ? BlockSoundSets.DECORATED_POT_CRACKED : BlockSoundSets.DECORATED_POT);
     }
 
     @Override

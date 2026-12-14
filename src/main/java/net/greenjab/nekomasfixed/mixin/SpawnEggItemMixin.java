@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.context.UseOnContext;
 import org.apache.logging.log4j.core.jmx.Server;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,7 +24,7 @@ public class SpawnEggItemMixin {
     public void useOn(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
         if(context.getLevel() instanceof ServerLevel){
             SpawnEggItem spawnEgg = (SpawnEggItem) (Object) this;
-            EntityType<?> entity = SpawnEggItem.getType(spawnEgg.getDefaultInstance());
+            EntityType<?> entity = TypedEntityData.getType(spawnEgg.getDefaultInstance());
 
             assert entity != null;
 

@@ -2,6 +2,7 @@ package net.greenjab.nekomasfixed.registry.block.entity;
 
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -65,9 +66,10 @@ public class PotMaps {
         POT_FACE_TO_COLOR_MAPPING.put(Blocks.BRICKS, 8735009);
 
         for(DyeColor color : DyeColor.values()){
-            POT_FACE_TO_COLOR_MAPPING.put(Blocks.GLAZED_TERRACOTTA.pick(color), color.getTextColor());
+            int tint = CommonColors.TEXTURE_TINT_COLORS.pick(color) & 0xFFFFFF;
+            POT_FACE_TO_COLOR_MAPPING.put(Blocks.GLAZED_TERRACOTTA.pick(color), tint);
             System.out.println(color);
-            POT_FACE_TO_COLOR_MAPPING.put(Blocks.DYED_TERRACOTTA.pick(color), color.getTextColor());
+            POT_FACE_TO_COLOR_MAPPING.put(Blocks.DYED_TERRACOTTA.pick(color), tint);
         }
     }
 

@@ -7,7 +7,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -74,8 +74,7 @@ public class ImageTextEntry extends AbstractConfigListEntry<Object> {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x,
-                                   int entryWidth, int entryHeight, int mouseX, int mouseY,
-                                   boolean isHovered, float delta) {
+                                   int entryWidth, int entryHeight, boolean isHovered) {
         Font font = Minecraft.getInstance().font;
 
         int textWidth = Math.max(20, entryWidth - imgW - GAP);
@@ -85,7 +84,7 @@ public class ImageTextEntry extends AbstractConfigListEntry<Object> {
         }
 
         int imgY = y + PADDING + Math.max(0, (rowContentHeight() - imgH) / 2);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, imgY, 0.0F, 0.0F, imgW, imgH, texW, texH);
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, imgY, 0.0F, 0.0F, imgW, imgH, texW, texH);
 
         int textH = lines.size() * font.lineHeight;
         int textX = x + imgW + GAP;

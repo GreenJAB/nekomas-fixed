@@ -39,11 +39,11 @@ public class HumanoidModelMixin<T extends HumanoidRenderState> {
         ModelPart modelPart = rightArm ? holdingArm : pullingArm;
         ModelPart modelPart2 = rightArm ? pullingArm : holdingArm;
 
-        modelPart.xRot = Mth.clamp(head.xRot, -1.2F, 1.2F) - 1.4835298F;
+        modelPart.xRot = Math.clamp(head.xRot, -1.2F, 1.2F) - 1.4835298F;
         modelPart.yRot = 0.7f*head.yRot - (float) (Math.PI / 12) * (rightArm ? 1 : -1);
 
         modelPart2.xRot = modelPart.xRot+(slingshot?-0.7f:0);
-        float g = Mth.clamp(f, 0.0F, crossbowPullTime);
+        float g = Math.clamp(f, 0.0F, crossbowPullTime);
         float h = g / crossbowPullTime;
         modelPart2.yRot = (float) (-Math.sin(modelPart2.xRot)*Mth.lerp(h, 0.4F, 0.85F) * (rightArm ? 1 : -1));
         modelPart2.zRot = (float) (Math.cos(modelPart2.xRot)*Mth.lerp(h, 0.4F, 0.85F) * (rightArm ? 1 : -1));
