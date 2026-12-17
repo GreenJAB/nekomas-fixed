@@ -40,6 +40,8 @@ public class TabLiterals {
     public static final Component VILLAGERS = Literal.compSeps("villagers", 0xBA2720);
     public static final Component SPAWN = Literal.compSeps("spawn", TextColor.YELLOW.getValue());
     public static final Component RECIPE = Literal.compSeps("recipe", TextColor.AQUA.getValue());
+    public static final Component RECIPE_INDIVIDUAL = Literal.compSeps("recipe_individual", TextColor.AQUA.getValue());
+    public static final Component TOOLTIPS = Literal.compSeps("tooltips", TextColor.GOLD.getValue());
     public static final Component INTERACTION = Literal.compSeps("interaction", TextColor.GREEN.getValue());
     public static final Component MISC_BLUE = Literal.compSeps("misc_other", MapColor.COLOR_LIGHT_BLUE.col);
     public static final Component DEVELOPERS = Literal.compSeps("developers", MapColor.COLOR_RED.col);
@@ -66,6 +68,9 @@ public class TabLiterals {
     public static final Component GENERATE_TERMITE_MOUND = Literal.compWorldText("gen_mound");
     public static final Component GENERATE_TERMITE_MOUND_DESC = Literal.compWorldDesc("gen_mound");
 
+    public static final Component GENERATE_BAOBAB_TREE = Literal.compWorldText("gen_b_tree");
+    public static final Component GENERATE_BAOBAB_TREE_DESC = Literal.compWorldDesc("gen_b_tree");
+
     // NETHER OPTIONS
     public static final Component DO_FOOD_ROTTING = Literal.compNetherText("do_food_rotting");
     public static final Component DO_FOOD_ROTTING_DESC = Literal.compNetherDesc("do_food_rotting");
@@ -77,8 +82,9 @@ public class TabLiterals {
     public static final Component COPPER_ARMOR_CHANGES = Literal.compOtherText("copper_armor_changes");
     public static final Component COPPER_ARMOR_CHANGES_DESC = Literal.compOtherDesc("copper_armor_changes");
 
-    public static final Component ENABLE_DYED_BRUSHES = Literal.compOtherText("enable_dyed_brushes");
-    public static final Component ENABLE_DYED_BRUSHES_DESC = Literal.compOtherDesc("enable_dyed_brushes");
+    //ITEM OPTIONS
+    public static final Component SHOW_SHULKER_TOOLTIPS = Literal.compItemText("show_shulker_tooltips");
+    public static final Component SHOW_SHULKER_TOOLTIPS_DESC = Literal.compItemDesc("show_shulker_tooltips");
 
     //BLOCK OPTIONS
     public static final Component ENABLE_STACKED_CAKES = Literal.compBlockText("enable_stacked_cakes");

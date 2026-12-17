@@ -2,8 +2,8 @@ package net.greenjab.nekomasfixed.mixin;
 
 import net.greenjab.nekomasfixed.registry.block.enums.SpriteFacing;
 import net.greenjab.nekomasfixed.registry.other.PotEngravingDecoration;
-import net.greenjab.nekomasfixed.registry.pot.EngravingMaterial;
-import net.greenjab.nekomasfixed.registry.pot.PotRegistry;
+import net.greenjab.nekomasfixed.registry.other.pot.EngravingMaterial;
+import net.greenjab.nekomasfixed.registry.other.pot.PotRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentGetter;

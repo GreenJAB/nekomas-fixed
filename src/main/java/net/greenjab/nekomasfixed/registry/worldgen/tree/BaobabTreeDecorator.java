@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.greenjab.nekomasfixed.registry.block.RopeBlock;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import net.greenjab.nekomasfixed.util.ModTreeDecorators;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
@@ -33,6 +34,8 @@ public class BaobabTreeDecorator extends TreeDecorator {
 
     @Override
     public void place(TreeDecorator.Context generator) {
+        if(!ModConfigValues.generateBaobabTree.get()) return;
+
         RandomSource random = generator.random();
 
         List<BlockPos> list = generator.leaves();

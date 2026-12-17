@@ -854,14 +854,18 @@
   "config.separator.misc_other": "=== Miscellaneous ===",
   "config.separator.villagers": "=== Villagers ===",
   "config.separator.spawn": "=== Spawns ===",
+  "config.separator.recipe_individual": "=== Individual Recipes ===",
   "config.separator.recipe": "=== Recipes ===",
   "config.separator.developers": "=== Developers(Modders) ===",
   "config.separator.asset_providers": "=== Asset Providers ===",
   "config.separator.interaction": "=== Block Interactions ===",
   "config.separator.advancments": "=== Advancement Suggestions By ===",
   "config.separator.testers": "=== Mod Testers ===",
+  "config.separator.tooltips": "=== Tooltips ===",
   "config.separator.translators": "=== Mod Translators ===",
   "config.separator.cannot_be_changed": " After World Creation, CANNOT BE CHANGED!",
+
+  "config.recipe.desc.generic": "Turns the recipe on or off",
 
   "config.sub_category.cake": "Cakes",
 
@@ -877,11 +881,17 @@
   "config.worldgen.button.gen_mound": "Generate Mounds",
   "config.worldgen.desc.gen_mound": "Generate Termite Mounds in the Savannas",
 
+  "config.worldgen.button.gen_b_tree": "Generate Baobab Trees",
+  "config.worldgen.desc.gen_b_tree": "Generate Baobab Trees in the Savannas",
+
   "config.other.button.copper_armor_changes": "Enable Copper Buffs",
   "config.other.desc.copper_armor_changes": "Lightning striking a player with full copper gear would give the player speed",
 
   "config.other.button.enable_dyed_brushes": "Keep Dyed Brushes",
   "config.other.desc.enable_dyed_brushes": "Keeps the dyed brush recipe",
+
+  "config.item.button.show_shulker_tooltips": "Show Shulker Tooltips",
+  "config.item.desc.show_shulker_tooltips": "Shows all the Contents in a Shulker Box",
 
   "config.entity.button.spawn_sus_spider": "Spawn Suspicious Spiders",
   "config.entity.desc.spawn_sus_spider": "Spawn Spiders with Suspicious Stew effects",
@@ -955,4 +965,5 @@
 
   "advancements.nekomasfixed.prismaniac.title": "Prismaniac",
   "advancements.nekomasfixed.prismaniac.description": "Collect every Prism Color"
+
 }

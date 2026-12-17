@@ -32,6 +32,12 @@ public class WorldGenConfigScreen {
                 .setSaveConsumer(ModConfigValues.generateMound::set)
                 .build());
 
+        cat.addEntry(eb.startBooleanToggle(TabLiterals.GENERATE_BAOBAB_TREE, ModConfigValues.generateBaobabTree.get())
+                .setDefaultValue(false)
+                .setTooltip(TabLiterals.GENERATE_BAOBAB_TREE_DESC)
+                .setSaveConsumer(ModConfigValues.generateBaobabTree::set)
+                .build());
+
 
         return builder.build();
     }

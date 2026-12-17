@@ -45,6 +45,14 @@ public class Literal {
         return compText(text, "other");
     }
 
+    public static Component compItemDesc(String text){
+        return compDesc(text, "item");
+    }
+
+    public static Component compItemText(String text){
+        return compText(text, "item");
+    }
+
     public static Component compSubCat(String text){
         return Component.translatable("config.sub_category."+text);
     }
@@ -82,4 +90,26 @@ public class Literal {
    public static Component compGoToText(String text){
         return Component.translatable("config.go_to."+text);
    }
+
+    public static Component compRecipeText(String path) {
+        return Component.literal(prettify(path));
+    }
+
+    public static Component compRecipeDesc(String path) {
+        return Component.translatable("config.recipe.desc.generic", "nekomasfixed:" + path);
+    }
+
+    public static Component compRecipeGroup(char letter, int count) {
+        return Component.literal(letter + "  (" + count + ")");
+    }
+
+    private static String prettify(String path) {
+        StringBuilder sb = new StringBuilder();
+        for (String word : path.split("_")) {
+            if (word.isEmpty()) continue;
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+        }
+        return sb.toString();
+    }
 }

@@ -7,21 +7,15 @@
     "ClientRecipeBookMixin",
     "ClientTooltipComponentMixin",
     "EquipmentAssetProviderMixin",
-    "model.HumanoidModelMixin",
     "ItemTintSourcesMixin",
-    "model.MinecartModelMixin",
     "MinecraftMixin",
     "MultiPlayerGameModeMixin",
     "NameTagFeatureRendererStorageMixin",
     "ParticleEngineMixin",
     "ParticleResourcesMixin",
-    "render.HumanoidMobRendererMixin.SheepRendererMixin",
-    "render.SheepRenderStateMixin",
     "SheepWoolLayerMixin",
-    "render.ShulkerBoxRendererMixin",
-    "render.ShulkerBoxRenderStateMixin",
-    "render.EquipmentLayerRendererMixin.SpecialModelRenderersMixin",
-    "render.ItemFeatureRendererMixin.TextFeatureRendererMixin",
+    "model.HumanoidModelMixin",
+    "model.MinecartModelMixin",
     "render.AbstractMinecartEntityRendererMixin",
     "render.ArmorStandRendererMixin",
     "render.AvatarRendererMixin",
@@ -29,19 +23,27 @@
     "render.EquipmentLayerRendererMixin",
     "render.FlameFeatureRendererMixin",
     "render.HumanoidMobRendererMixin",
-    "render.ItemInHandRendererMixin"
+    "render.ItemInHandRendererMixin",
+    "render.SheepRendererMixin",
+    "render.SheepRenderStateMixin",
+    "render.ShulkerBoxRendererMixin",
+    "render.ShulkerBoxRenderStateMixin",
+    "render.SpecialModelRendererMixin",
+    "render.ItemFeatureRendererMixin",
+    "render.TextFeatureRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "mixins": [
     "CreateWorldScreenMixin",
-    "model.IllagerModelMixin",
-    "render.LivingEntityRendererMixin",
     "LootItemConditionTypesMixin",
     "PauseScreenMixin",
     "SmithingScreenMixin",
+    "model.IllagerModelMixin",
     "render.BannerRendererMixin",
-    "render.ItemFeatureRendererSumbitMixin"
+    "render.ItemFeatureRendererSumbitMixin",
+    "render.LivingEntityRendererMixin",
+    "render.TextFeatureRendererMixin"
   ]
 }

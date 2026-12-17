@@ -2,8 +2,8 @@ package net.greenjab.nekomasfixed.render.block.pot;
 
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registries.SheetRegistry;
-import net.greenjab.nekomasfixed.registry.pot.EngravingMaterial;
-import net.greenjab.nekomasfixed.registry.pot.PotFaceMaterial;
+import net.greenjab.nekomasfixed.registry.other.pot.EngravingMaterial;
+import net.greenjab.nekomasfixed.registry.other.pot.PotFaceMaterial;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;

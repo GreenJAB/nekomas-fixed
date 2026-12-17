@@ -6,6 +6,7 @@ import net.greenjab.nekomasfixed.registry.other.ContainerTooltipData;
 import net.greenjab.nekomasfixed.registry.other.StoredTimeComponent;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import net.greenjab.nekomasfixed.util.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -37,7 +38,7 @@ public class ItemStackMixin {
 	@Inject(method = "getTooltipImage", at = @At("HEAD"), cancellable = true)
 	private void UseNewContainerComponentTooltip(CallbackInfoReturnable<Optional<TooltipComponent>> cir){
         ItemStack itemStack = (ItemStack)(Object) this;
-		if (itemStack.getComponents().has(DataComponents.CONTAINER)) {
+		if (itemStack.getComponents().has(DataComponents.CONTAINER) && ModConfigValues.showShulkerTooltip.get()) {
 			TooltipDisplay tooltipDisplayComponent = itemStack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
 			cir.setReturnValue(!tooltipDisplayComponent.shows(DataComponents.CONTAINER)
 					? Optional.empty()

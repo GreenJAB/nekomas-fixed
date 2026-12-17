@@ -22,6 +22,7 @@ public class ModConfigValues {
 
     public static final WorldGenOption<Boolean> generateGeysers = new WorldGenOption<>("generateGeysers", true);
     public static final WorldGenOption<Boolean> generateMound = new WorldGenOption<>("generateMound", true);
+    public static final WorldGenOption<Boolean> generateBaobabTree = new WorldGenOption<>("generateBaobabTree", true);
 
     public static final EntitySpawnOption spawnSusSpider =
             new EntitySpawnOption("spawnSusSpider", () -> EntityTypeRegistry.SUSPICIOUS_SPIDER, true);
@@ -55,15 +56,19 @@ public class ModConfigValues {
 
     public static final Option<Boolean> endermanHeadActivates = new Option<>("endermanHeadActivates", true);
 
-    public static final RecipeOption dyedBrush =
-            new RecipeOption("dyed_brush", path -> path.endsWith("_dyed_brush"), true);
+    public static final Option<Boolean> showShulkerTooltip = new Option<>("showShulkerTooltip", true);
+
+
+    static {
+        RecipeToggles.registerAll();
+    }
 
     public static boolean isRecipeEnabled(Identifier recipeId) {
-        for (RecipeOption o : RecipeOption.ALL_RECIPES) {
-            if (o.controls(recipeId)) return o.get();
-        }
-        return true;
+        if (!recipeId.getNamespace().equals("nekomasfixed")) return true;
+        RecipeOption option = RecipeOption.BY_PATH.get(recipeId.getPath());
+        return option == null || option.get();
     }
+
     public static boolean applyToNextWorld = false;
     private static Path currentWorldDir = null;
 

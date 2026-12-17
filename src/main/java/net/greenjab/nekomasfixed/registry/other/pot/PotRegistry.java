@@ -1,4 +1,4 @@
-package net.greenjab.nekomasfixed.registry.pot;
+package net.greenjab.nekomasfixed.registry.other.pot;
 
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
 import net.minecraft.world.item.DyeColor;

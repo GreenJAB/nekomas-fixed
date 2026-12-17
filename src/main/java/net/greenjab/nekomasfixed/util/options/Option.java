@@ -19,7 +19,7 @@ public class Option<T> {
         this(name, defaultValue, false);
     }
 
-    public Option(String name, T defaultValue, boolean lockedInWorld) {
+    protected Option(String name, T defaultValue, boolean lockedInWorld) {
         this.name = name;
         this.defaultValue = defaultValue;
         this.value = defaultValue;
