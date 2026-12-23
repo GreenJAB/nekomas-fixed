@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "glowing_bed",
+  "key": {
+    "p": "#minecraft:planks",
+    "w": "nekomasfixed:glowing_red_wool"
+  },
+  "pattern": [
+    "www",
+    "ppp"
+  ],
+  "result": {
+    "id": "nekomasfixed:glowing_red_bed"
+  }
+}

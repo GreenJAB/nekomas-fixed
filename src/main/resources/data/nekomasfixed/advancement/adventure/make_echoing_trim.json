@@ -1,15 +1,15 @@
 {
-  "parent": "ectolum:adventure/make_trim_glow",
+  "parent": "nekomasfixed:adventure/make_trim_glow",
   "criteria": {
     "make_it_fade": {
       "conditions": {
-        "recipe_id": "ectolum:echoing_fade_smithing"
+        "recipe_id": "nekomasfixed:echoing_fade_smithing"
       },
       "trigger": "minecraft:recipe_crafted"
     },
     "make_it_twinkle": {
       "conditions": {
-        "recipe_id": "ectolum:echoing_twinkle_smithing"
+        "recipe_id": "nekomasfixed:echoing_twinkle_smithing"
       },
       "trigger": "minecraft:recipe_crafted"
     }
@@ -17,17 +17,17 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.ectolum.adventure.make_echoing_trim.description"
+      "translate": "advancements.nekomasfixed.adventure.make_echoing_trim.description"
     },
     "frame": "task",
     "hidden": false,
     "icon": {
       "id": "minecraft:netherite_chestplate",
-      "components": {"trim": {"material": "gold", "pattern": "dune"}, "ectolum:echoing_layers": [{}, {"hidden": true}]}
+      "components": {"trim": {"material": "gold", "pattern": "dune"}, "minecraft:echoing_layers": [{}, {"hidden": true}]}
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.ectolum.adventure.make_echoing_trim.title"
+      "translate": "advancements.nekomasfixed.adventure.make_echoing_trim.title"
     }
   },
   "requirements": [

@@ -40,7 +40,7 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.ectolum.husbandry.make_banner_glow_in_daylight.description"
+      "translate": "advancements.nekomasfixed.husbandry.make_banner_glow_in_daylight.description"
     },
     "frame": "task",
     "hidden": false,
@@ -49,7 +49,7 @@
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.ectolum.husbandry.make_banner_glow_in_daylight.title"
+      "translate": "advancements.nekomasfixed.husbandry.make_banner_glow_in_daylight.title"
     }
   },
   "requirements": [

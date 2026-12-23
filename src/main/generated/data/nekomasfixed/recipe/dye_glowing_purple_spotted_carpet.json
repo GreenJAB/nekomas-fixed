@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dye_glowing_spotted_wool_carpet",
+  "ingredients": [
+    "minecraft:purple_dye",
+    "#nekomasfixed:glowing_spotted_wool_carpets"
+  ],
+  "result": {
+    "id": "nekomasfixed:purple_spotted_carpet"
+  }
+}

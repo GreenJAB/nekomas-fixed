@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ectolum:echoing_twinkle_smithing"
+        "recipe": "nekomasfixed:echoing_twinkle_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "ectolum:echoing_twinkle_smithing"
+      "nekomasfixed:echoing_twinkle_smithing"
     ]
   },
   "sends_telemetry_event": false

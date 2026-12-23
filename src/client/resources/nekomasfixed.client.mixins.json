@@ -32,8 +32,20 @@
     "defaultRequire": 1
   },
   "mixins": [
-    "AtlasManagerMixin",
+    "AbstractSignRendererMixin",
+    "BakedQuad$MaterialInfoMixin",
     "BannerRendererMixin",
-    "IllagerModelMixin"
+    "BannerRenderStateMixin",
+    "BlockModelRenderStateMixin",
+    "BlockStateDefinitionsMixin",
+    "DecoratedPotRendererMixin",
+    "DecoratedPotRenderStateMixin",
+    "IllagerModelMixin",
+    "ItemFrameRendererMixin",
+    "ItemFrameRenderStateMixin",
+    "ItemModelResolverMixin",
+    "ShieldSpecialRendererMixin",
+    "SignRenderStateMixin",
+    "accessor.ItemRenderStateAccessor"
   ]
 }

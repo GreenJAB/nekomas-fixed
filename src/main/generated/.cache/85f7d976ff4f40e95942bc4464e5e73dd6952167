@@ -1,4 +1,7 @@
-// 26.2	-999999999-01-01T00:00:00	Nekomas Fixed Minecraft/Tags for minecraft:item
-f514fcc36431ee8f78a3568125735367bd130e5c data/minecraft/tags/item/dyes.json
-f514fcc36431ee8f78a3568125735367bd130e5c data/minecraft/tags/item/loom_dyes.json
-795418c3fc82205c9fd59a9aecd9d538169b911c data/nekomasfixed/tags/item/can_be_engraved.json
+// 26.1.2	-999999999-01-01T00:00:00	Nekomas Fixed Minecraft/Tags for minecraft:item
+fc6037d74896a4b6d8b9cc384d3abae0a12a881c data/nekomasfixed/tags/item/glowing_banners.json
+addf71e8fd960ec3658035c5314d07c805021639 data/nekomasfixed/tags/item/glowing_beds.json
+033ab97c1f68b9360501440d79b3a6c119367a59 data/nekomasfixed/tags/item/glowing_spotted_wool.json
+ceccc52eefd13130dc9ba7f879af2daaac8805e5 data/nekomasfixed/tags/item/glowing_spotted_wool_carpets.json
+cf76ac2e15ed016d919e7fa95455fc88b1bff5f2 data/nekomasfixed/tags/item/glowing_wool.json
+5ae57fca28c45c8beb67b2549c48470ba29ec7ed data/nekomasfixed/tags/item/glowing_wool_carpets.json

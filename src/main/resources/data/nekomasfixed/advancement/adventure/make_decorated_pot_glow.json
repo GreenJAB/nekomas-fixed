@@ -12,7 +12,7 @@
                 "blocks": [
                   "minecraft:decorated_pot"
                 ],
-                "components": {"ectolum:sherd_glow_overrides": [true, true, true, true]}
+                "components": {"minecraft:sherd_glow_overrides": [true, true, true, true]}
               }
             }
           },
@@ -31,7 +31,7 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.ectolum.adventure.make_decorated_pot_glow.description"
+      "translate": "advancements.nekomasfixed.adventure.make_decorated_pot_glow.description"
     },
     "frame": "task",
     "hidden": false,
@@ -45,11 +45,11 @@
           "minecraft:explorer_pottery_sherd"
         ]
       },
-      "ectolum:sherd_glow_overrides": [1,1,1,1]
+      "minecraft:sherd_glow_overrides": [1,1,1,1]
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.ectolum.adventure.make_decorated_pot_glow.title"
+      "translate": "advancements.nekomasfixed.adventure.make_decorated_pot_glow.title"
     }
   },
   "requirements": [

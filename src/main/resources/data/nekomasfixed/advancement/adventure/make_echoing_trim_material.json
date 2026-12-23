@@ -1,9 +1,9 @@
 {
-  "parent": "ectolum:adventure/make_echoing_trim",
+  "parent": "nekomasfixed:adventure/make_echoing_trim",
   "criteria": {
     "make_echoing_trim_material": {
       "conditions": {
-        "recipe_id": "ectolum:echoing_pigment_smithing"
+        "recipe_id": "nekomasfixed:echoing_pigment_smithing"
       },
       "trigger": "minecraft:recipe_crafted"
     }
@@ -11,17 +11,17 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.ectolum.adventure.make_echoing_trim_material.description"
+      "translate": "advancements.nekomasfixed.adventure.make_echoing_trim_material.description"
     },
     "frame": "task",
     "hidden": false,
     "icon": {
       "id": "minecraft:netherite_chestplate",
-      "components": {"trim": {"material": "diamond", "pattern": "dune"}, "ectolum:echoing_layers": [{}, {"material": "amethyst"}]}
+      "components": {"trim": {"material": "diamond", "pattern": "dune"}, "minecraft:echoing_layers": [{}, {"material": "amethyst"}]}
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.ectolum.adventure.make_echoing_trim_material.title"
+      "translate": "advancements.nekomasfixed.adventure.make_echoing_trim_material.title"
     }
   },
   "requirements": [

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "glow_spotted_wool_carpet",
+  "ingredients": [
+    "minecraft:glow_ink_sac",
+    "nekomasfixed:green_spotted_carpet"
+  ],
+  "result": {
+    "id": "nekomasfixed:glowing_spotted_green_carpet"
+  }
+}

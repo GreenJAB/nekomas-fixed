@@ -1,6 +1,5 @@
 package net.greenjab.nekomasfixed.registry.registries;
 
-import net.fabricmc.fabric.api.client.model.loading.v1.BlockStateResolver;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.item.*;
 import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
@@ -26,16 +25,11 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.component.*;
-import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
-import net.minecraft.world.level.block.entity.BlockEntityTypes;
-import net.minecraft.world.level.block.entity.PotDecorations;
 import net.minecraft.world.waypoints.Waypoint;
 import java.util.List;
 import java.util.Optional;
@@ -223,6 +217,9 @@ public class ItemRegistry {
 
     public static final Item SPECIAL_STEW = register("special_stew",SpecialSoupItem::new, new Item.Properties().stacksTo(1).food((new FoodProperties.Builder()).nutrition(0).saturationModifier(0.0F).build()).usingConvertsTo(Items.BOWL));
     public static final Holder<Potion> LIGHTNING = register("lightning", new Potion("lightning", new MobEffectInstance(EffectRegistry.LIGHTNING, 1)));
+    public static final Item CLEAR_ITEM_FRAME = register("clear_item_frame",
+            settings -> new ClearItemFrameItem(EntityTypeRegistry.CLEAR_ITEM_FRAME, settings), new Item.Properties());
+
     private static Holder<Potion> register(String name, Potion potion) {
         return Registry.registerForHolder(BuiltInRegistries.POTION, NekomasFixed.id(name), potion);
     }
@@ -291,10 +288,10 @@ public class ItemRegistry {
     public static final Item INDIGO_HARNESS = register("indigo_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE,HarnessHelper.ofHarness(ModColors.INDIGO)));
     public static final Item MAROON_HARNESS = register("maroon_harness",(new Item.Properties()).stacksTo(1).component(DataComponents.EQUIPPABLE,HarnessHelper.ofHarness(ModColors.MAROON)));
 
-    public static final Item AMBER_DYE = registerDye("amber_dye", BlockRegistry.customDye("amber"));
-    public static final Item AQUA_DYE = registerDye("aqua_dye", BlockRegistry.customDye("aqua"));
-    public static final Item INDIGO_DYE = registerDye("indigo_dye", BlockRegistry.customDye("indigo"));
-    public static final Item MAROON_DYE = registerDye("maroon_dye", BlockRegistry.customDye("maroon"));
+    public static final Item AMBER_DYE = registerDye("amber_dye", ExtraDyes.AMBER);
+    public static final Item AQUA_DYE = registerDye("aqua_dye", ExtraDyes.AQUA);
+    public static final Item INDIGO_DYE = registerDye("indigo_dye", ExtraDyes.INDIGO);
+    public static final Item MAROON_DYE = registerDye("maroon_dye", ExtraDyes.MAROON);
 
 
     public static final Item WHITE_DYED_BRUSH = register("white_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.WHITE, settings), new Item.Properties().stacksTo(1).durability(64));
@@ -442,32 +439,157 @@ public class ItemRegistry {
     public static final Item INDIGO_SPOTTED_WOOL = register(BlockRegistry.INDIGO_SPOTTED_WOOL);
     public static final Item MAROON_SPOTTED_WOOL = register(BlockRegistry.MAROON_SPOTTED_WOOL);
 
-    public static final Item WHITE_SPOTTED_CARPET = register(BlockRegistry.WHITE_SPOTTED_CARPET);
-    public static final Item LIGHT_GRAY_SPOTTED_CARPET = register(BlockRegistry.LIGHT_GRAY_SPOTTED_CARPET);
-    public static final Item GRAY_SPOTTED_CARPET = register(BlockRegistry.GRAY_SPOTTED_CARPET);
-    public static final Item BLACK_SPOTTED_CARPET = register(BlockRegistry.BLACK_SPOTTED_CARPET);
-    public static final Item BROWN_SPOTTED_CARPET = register(BlockRegistry.BROWN_SPOTTED_CARPET);
-    public static final Item RED_SPOTTED_CARPET = register(BlockRegistry.RED_SPOTTED_CARPET);
-    public static final Item ORANGE_SPOTTED_CARPET = register(BlockRegistry.ORANGE_SPOTTED_CARPET);
-    public static final Item YELLOW_SPOTTED_CARPET = register(BlockRegistry.YELLOW_SPOTTED_CARPET);
-    public static final Item LIME_SPOTTED_CARPET = register(BlockRegistry.LIME_SPOTTED_CARPET);
-    public static final Item GREEN_SPOTTED_CARPET = register(BlockRegistry.GREEN_SPOTTED_CARPET);
-    public static final Item CYAN_SPOTTED_CARPET = register(BlockRegistry.CYAN_SPOTTED_CARPET);
-    public static final Item LIGHT_BLUE_SPOTTED_CARPET = register(BlockRegistry.LIGHT_BLUE_SPOTTED_CARPET);
-    public static final Item BLUE_SPOTTED_CARPET = register(BlockRegistry.BLUE_SPOTTED_CARPET);
-    public static final Item PURPLE_SPOTTED_CARPET = register(BlockRegistry.PURPLE_SPOTTED_CARPET);
-    public static final Item MAGENTA_SPOTTED_CARPET = register(BlockRegistry.MAGENTA_SPOTTED_CARPET);
-    public static final Item PINK_SPOTTED_CARPET = register(BlockRegistry.PINK_SPOTTED_CARPET);
-    public static final Item AMBER_SPOTTED_CARPET = register(BlockRegistry.AMBER_SPOTTED_CARPET);
-    public static final Item AQUA_SPOTTED_CARPET = register(BlockRegistry.AQUA_SPOTTED_CARPET);
-    public static final Item INDIGO_SPOTTED_CARPET = register(BlockRegistry.INDIGO_SPOTTED_CARPET);
-    public static final Item MAROON_SPOTTED_CARPET = register(BlockRegistry.MAROON_SPOTTED_CARPET);
+    public static final Item WHITE_SPOTTED_CARPET = registerCarpet(BlockRegistry.WHITE_SPOTTED_CARPET, DyeColor.WHITE);
+    public static final Item LIGHT_GRAY_SPOTTED_CARPET = registerCarpet(BlockRegistry.LIGHT_GRAY_SPOTTED_CARPET, DyeColor.LIGHT_GRAY);
+    public static final Item GRAY_SPOTTED_CARPET = registerCarpet(BlockRegistry.GRAY_SPOTTED_CARPET, DyeColor.GRAY);
+    public static final Item BLACK_SPOTTED_CARPET = registerCarpet(BlockRegistry.BLACK_SPOTTED_CARPET, DyeColor.BLACK);
+    public static final Item BROWN_SPOTTED_CARPET = registerCarpet(BlockRegistry.BROWN_SPOTTED_CARPET, DyeColor.BROWN);
+    public static final Item RED_SPOTTED_CARPET = registerCarpet(BlockRegistry.RED_SPOTTED_CARPET, DyeColor.RED);
+    public static final Item ORANGE_SPOTTED_CARPET = registerCarpet(BlockRegistry.ORANGE_SPOTTED_CARPET, DyeColor.ORANGE);
+    public static final Item YELLOW_SPOTTED_CARPET = registerCarpet(BlockRegistry.YELLOW_SPOTTED_CARPET, DyeColor.YELLOW);
+    public static final Item LIME_SPOTTED_CARPET = registerCarpet(BlockRegistry.LIME_SPOTTED_CARPET, DyeColor.LIME);
+    public static final Item GREEN_SPOTTED_CARPET = registerCarpet(BlockRegistry.GREEN_SPOTTED_CARPET, DyeColor.GREEN);
+    public static final Item CYAN_SPOTTED_CARPET = registerCarpet(BlockRegistry.CYAN_SPOTTED_CARPET, DyeColor.CYAN);
+    public static final Item LIGHT_BLUE_SPOTTED_CARPET = registerCarpet(BlockRegistry.LIGHT_BLUE_SPOTTED_CARPET, DyeColor.LIGHT_BLUE);
+    public static final Item BLUE_SPOTTED_CARPET = registerCarpet(BlockRegistry.BLUE_SPOTTED_CARPET, DyeColor.BLUE);
+    public static final Item PURPLE_SPOTTED_CARPET = registerCarpet(BlockRegistry.PURPLE_SPOTTED_CARPET, DyeColor.PURPLE);
+    public static final Item MAGENTA_SPOTTED_CARPET = registerCarpet(BlockRegistry.MAGENTA_SPOTTED_CARPET, DyeColor.MAGENTA);
+    public static final Item PINK_SPOTTED_CARPET = registerCarpet(BlockRegistry.PINK_SPOTTED_CARPET, DyeColor.PINK);
+    public static final Item AMBER_SPOTTED_CARPET = registerCarpet(BlockRegistry.AMBER_SPOTTED_CARPET, ExtraDyes.AMBER);
+    public static final Item AQUA_SPOTTED_CARPET = registerCarpet(BlockRegistry.AQUA_SPOTTED_CARPET, ExtraDyes.AQUA);
+    public static final Item INDIGO_SPOTTED_CARPET = registerCarpet(BlockRegistry.INDIGO_SPOTTED_CARPET, ExtraDyes.INDIGO);
+    public static final Item MAROON_SPOTTED_CARPET = registerCarpet(BlockRegistry.MAROON_SPOTTED_CARPET, ExtraDyes.MAROON);
 
-    public static final Item AMBER_BANNER = register("amber_banner", (p)->new BannerItem(BlockRegistry.AMBER_BANNER, BlockRegistry.AMBER_WALL_BANNER, p), new Item.Properties().stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY));
-    public static final Item AQUA_BANNER = register("aqua_banner", (p)->new BannerItem(BlockRegistry.AQUA_BANNER, BlockRegistry.AQUA_WALL_BANNER, p), new Item.Properties().stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY));
-    public static final Item MAROON_BANNER = register("maroon_banner", (p)->new BannerItem(BlockRegistry.MAROON_BANNER, BlockRegistry.MAROON_WALL_BANNER, p), new Item.Properties().stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY));
-    public static final Item INDIGO_BANNER = register("indigo_banner", (p)->new BannerItem(BlockRegistry.INDIGO_BANNER, BlockRegistry.INDIGO_WALL_BANNER, p), new Item.Properties().stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY));
+    public static final Item GLOWING_WHITE_WOOL = register(BlockRegistry.GLOWING_WHITE_WOOL);
+    public static final Item GLOWING_LIGHT_GRAY_WOOL = register(BlockRegistry.GLOWING_LIGHT_GRAY_WOOL);
+    public static final Item GLOWING_GRAY_WOOL = register(BlockRegistry.GLOWING_GRAY_WOOL);
+    public static final Item GLOWING_BLACK_WOOL = register(BlockRegistry.GLOWING_BLACK_WOOL);
+    public static final Item GLOWING_BROWN_WOOL = register(BlockRegistry.GLOWING_BROWN_WOOL);
+    public static final Item GLOWING_RED_WOOL = register(BlockRegistry.GLOWING_RED_WOOL);
+    public static final Item GLOWING_ORANGE_WOOL = register(BlockRegistry.GLOWING_ORANGE_WOOL);
+    public static final Item GLOWING_YELLOW_WOOL = register(BlockRegistry.GLOWING_YELLOW_WOOL);
+    public static final Item GLOWING_LIME_WOOL = register(BlockRegistry.GLOWING_LIME_WOOL);
+    public static final Item GLOWING_GREEN_WOOL = register(BlockRegistry.GLOWING_GREEN_WOOL);
+    public static final Item GLOWING_CYAN_WOOL = register(BlockRegistry.GLOWING_CYAN_WOOL);
+    public static final Item GLOWING_LIGHT_BLUE_WOOL = register(BlockRegistry.GLOWING_LIGHT_BLUE_WOOL);
+    public static final Item GLOWING_BLUE_WOOL = register(BlockRegistry.GLOWING_BLUE_WOOL);
+    public static final Item GLOWING_PURPLE_WOOL = register(BlockRegistry.GLOWING_PURPLE_WOOL);
+    public static final Item GLOWING_MAGENTA_WOOL = register(BlockRegistry.GLOWING_MAGENTA_WOOL);
+    public static final Item GLOWING_PINK_WOOL = register(BlockRegistry.GLOWING_PINK_WOOL);
+    public static final Item GLOWING_AMBER_WOOL = register(BlockRegistry.GLOWING_AMBER_WOOL);
+    public static final Item GLOWING_AQUA_WOOL = register(BlockRegistry.GLOWING_AQUA_WOOL);
+    public static final Item GLOWING_INDIGO_WOOL = register(BlockRegistry.GLOWING_INDIGO_WOOL);
+    public static final Item GLOWING_MAROON_WOOL = register(BlockRegistry.GLOWING_MAROON_WOOL);
 
+    public static final Item GLOWING_WHITE_CARPET = registerCarpet(BlockRegistry.GLOWING_WHITE_CARPET, DyeColor.WHITE);
+    public static final Item GLOWING_LIGHT_GRAY_CARPET = registerCarpet(BlockRegistry.GLOWING_LIGHT_GRAY_CARPET, DyeColor.LIGHT_GRAY);
+    public static final Item GLOWING_GRAY_CARPET = registerCarpet(BlockRegistry.GLOWING_GRAY_CARPET, DyeColor.GRAY);
+    public static final Item GLOWING_BLACK_CARPET = registerCarpet(BlockRegistry.GLOWING_BLACK_CARPET, DyeColor.BLACK);
+    public static final Item GLOWING_BROWN_CARPET = registerCarpet(BlockRegistry.GLOWING_BROWN_CARPET, DyeColor.BROWN);
+    public static final Item GLOWING_RED_CARPET = registerCarpet(BlockRegistry.GLOWING_RED_CARPET, DyeColor.RED);
+    public static final Item GLOWING_ORANGE_CARPET = registerCarpet(BlockRegistry.GLOWING_ORANGE_CARPET, DyeColor.ORANGE);
+    public static final Item GLOWING_YELLOW_CARPET = registerCarpet(BlockRegistry.GLOWING_YELLOW_CARPET, DyeColor.YELLOW);
+    public static final Item GLOWING_LIME_CARPET = registerCarpet(BlockRegistry.GLOWING_LIME_CARPET, DyeColor.LIME);
+    public static final Item GLOWING_GREEN_CARPET = registerCarpet(BlockRegistry.GLOWING_GREEN_CARPET, DyeColor.GREEN);
+    public static final Item GLOWING_CYAN_CARPET = registerCarpet(BlockRegistry.GLOWING_CYAN_CARPET, DyeColor.CYAN);
+    public static final Item GLOWING_LIGHT_BLUE_CARPET = registerCarpet(BlockRegistry.GLOWING_LIGHT_BLUE_CARPET, DyeColor.LIGHT_BLUE);
+    public static final Item GLOWING_BLUE_CARPET = registerCarpet(BlockRegistry.GLOWING_BLUE_CARPET, DyeColor.BLUE);
+    public static final Item GLOWING_PURPLE_CARPET = registerCarpet(BlockRegistry.GLOWING_PURPLE_CARPET, DyeColor.PURPLE);
+    public static final Item GLOWING_MAGENTA_CARPET = registerCarpet(BlockRegistry.GLOWING_MAGENTA_CARPET, DyeColor.MAGENTA);
+    public static final Item GLOWING_PINK_CARPET = registerCarpet(BlockRegistry.GLOWING_PINK_CARPET, DyeColor.PINK);
+    public static final Item GLOWING_AMBER_CARPET = registerCarpet(BlockRegistry.GLOWING_AMBER_CARPET, ExtraDyes.AMBER);
+    public static final Item GLOWING_AQUA_CARPET = registerCarpet(BlockRegistry.GLOWING_AQUA_CARPET, ExtraDyes.AQUA);
+    public static final Item GLOWING_INDIGO_CARPET = registerCarpet(BlockRegistry.GLOWING_INDIGO_CARPET, ExtraDyes.INDIGO);
+    public static final Item GLOWING_MAROON_CARPET = registerCarpet(BlockRegistry.GLOWING_MAROON_CARPET, ExtraDyes.MAROON);
+
+    public static final Item GLOWING_SPOTTED_WHITE_WOOL = register(BlockRegistry.GLOWING_SPOTTED_WHITE_WOOL);
+    public static final Item GLOWING_SPOTTED_LIGHT_GRAY_WOOL = register(BlockRegistry.GLOWING_SPOTTED_LIGHT_GRAY_WOOL);
+    public static final Item GLOWING_SPOTTED_GRAY_WOOL = register(BlockRegistry.GLOWING_SPOTTED_GRAY_WOOL);
+    public static final Item GLOWING_SPOTTED_BLACK_WOOL = register(BlockRegistry.GLOWING_SPOTTED_BLACK_WOOL);
+    public static final Item GLOWING_SPOTTED_BROWN_WOOL = register(BlockRegistry.GLOWING_SPOTTED_BROWN_WOOL);
+    public static final Item GLOWING_SPOTTED_RED_WOOL = register(BlockRegistry.GLOWING_SPOTTED_RED_WOOL);
+    public static final Item GLOWING_SPOTTED_ORANGE_WOOL = register(BlockRegistry.GLOWING_SPOTTED_ORANGE_WOOL);
+    public static final Item GLOWING_SPOTTED_YELLOW_WOOL = register(BlockRegistry.GLOWING_SPOTTED_YELLOW_WOOL);
+    public static final Item GLOWING_SPOTTED_LIME_WOOL = register(BlockRegistry.GLOWING_SPOTTED_LIME_WOOL);
+    public static final Item GLOWING_SPOTTED_GREEN_WOOL = register(BlockRegistry.GLOWING_SPOTTED_GREEN_WOOL);
+    public static final Item GLOWING_SPOTTED_CYAN_WOOL = register(BlockRegistry.GLOWING_SPOTTED_CYAN_WOOL);
+    public static final Item GLOWING_SPOTTED_LIGHT_BLUE_WOOL = register(BlockRegistry.GLOWING_SPOTTED_LIGHT_BLUE_WOOL);
+    public static final Item GLOWING_SPOTTED_BLUE_WOOL = register(BlockRegistry.GLOWING_SPOTTED_BLUE_WOOL);
+    public static final Item GLOWING_SPOTTED_PURPLE_WOOL = register(BlockRegistry.GLOWING_SPOTTED_PURPLE_WOOL);
+    public static final Item GLOWING_SPOTTED_MAGENTA_WOOL = register(BlockRegistry.GLOWING_SPOTTED_MAGENTA_WOOL);
+    public static final Item GLOWING_SPOTTED_PINK_WOOL = register(BlockRegistry.GLOWING_SPOTTED_PINK_WOOL);
+    public static final Item GLOWING_SPOTTED_AMBER_WOOL = register(BlockRegistry.GLOWING_SPOTTED_AMBER_WOOL);
+    public static final Item GLOWING_SPOTTED_AQUA_WOOL = register(BlockRegistry.GLOWING_SPOTTED_AQUA_WOOL);
+    public static final Item GLOWING_SPOTTED_INDIGO_WOOL = register(BlockRegistry.GLOWING_SPOTTED_INDIGO_WOOL);
+    public static final Item GLOWING_SPOTTED_MAROON_WOOL = register(BlockRegistry.GLOWING_SPOTTED_MAROON_WOOL);
+
+    public static final Item GLOWING_SPOTTED_WHITE_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_WHITE_CARPET, DyeColor.WHITE);
+    public static final Item GLOWING_SPOTTED_LIGHT_GRAY_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_LIGHT_GRAY_CARPET, DyeColor.LIGHT_GRAY);
+    public static final Item GLOWING_SPOTTED_GRAY_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_GRAY_CARPET, DyeColor.GRAY);
+    public static final Item GLOWING_SPOTTED_BLACK_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_BLACK_CARPET, DyeColor.BLACK);
+    public static final Item GLOWING_SPOTTED_BROWN_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_BROWN_CARPET, DyeColor.BROWN);
+    public static final Item GLOWING_SPOTTED_RED_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_RED_CARPET, DyeColor.RED);
+    public static final Item GLOWING_SPOTTED_ORANGE_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_ORANGE_CARPET, DyeColor.ORANGE);
+    public static final Item GLOWING_SPOTTED_YELLOW_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_YELLOW_CARPET, DyeColor.YELLOW);
+    public static final Item GLOWING_SPOTTED_LIME_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_LIME_CARPET, DyeColor.LIME);
+    public static final Item GLOWING_SPOTTED_GREEN_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_GREEN_CARPET, DyeColor.GREEN);
+    public static final Item GLOWING_SPOTTED_CYAN_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_CYAN_CARPET, DyeColor.CYAN);
+    public static final Item GLOWING_SPOTTED_LIGHT_BLUE_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_LIGHT_BLUE_CARPET, DyeColor.LIGHT_BLUE);
+    public static final Item GLOWING_SPOTTED_BLUE_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_BLUE_CARPET, DyeColor.BLUE);
+    public static final Item GLOWING_SPOTTED_PURPLE_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_PURPLE_CARPET, DyeColor.PURPLE);
+    public static final Item GLOWING_SPOTTED_MAGENTA_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_MAGENTA_CARPET, DyeColor.MAGENTA);
+    public static final Item GLOWING_SPOTTED_PINK_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_PINK_CARPET, DyeColor.PINK);
+    public static final Item GLOWING_SPOTTED_AMBER_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_AMBER_CARPET, ExtraDyes.AMBER);
+    public static final Item GLOWING_SPOTTED_AQUA_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_AQUA_CARPET, ExtraDyes.AQUA);
+    public static final Item GLOWING_SPOTTED_INDIGO_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_INDIGO_CARPET, ExtraDyes.INDIGO);
+    public static final Item GLOWING_SPOTTED_MAROON_CARPET = registerCarpet(BlockRegistry.GLOWING_SPOTTED_MAROON_CARPET, ExtraDyes.MAROON);
+
+    public static final Item GLOWING_WHITE_BED = registerBed(BlockRegistry.GLOWING_WHITE_BED);
+    public static final Item GLOWING_LIGHT_GRAY_BED = registerBed(BlockRegistry.GLOWING_LIGHT_GRAY_BED);
+    public static final Item GLOWING_GRAY_BED = registerBed(BlockRegistry.GLOWING_GRAY_BED);
+    public static final Item GLOWING_BLACK_BED = registerBed(BlockRegistry.GLOWING_BLACK_BED);
+    public static final Item GLOWING_BROWN_BED = registerBed(BlockRegistry.GLOWING_BROWN_BED);
+    public static final Item GLOWING_RED_BED = registerBed(BlockRegistry.GLOWING_RED_BED);
+    public static final Item GLOWING_ORANGE_BED = registerBed(BlockRegistry.GLOWING_ORANGE_BED);
+    public static final Item GLOWING_YELLOW_BED = registerBed(BlockRegistry.GLOWING_YELLOW_BED);
+    public static final Item GLOWING_LIME_BED = registerBed(BlockRegistry.GLOWING_LIME_BED);
+    public static final Item GLOWING_GREEN_BED = registerBed(BlockRegistry.GLOWING_GREEN_BED);
+    public static final Item GLOWING_CYAN_BED = registerBed(BlockRegistry.GLOWING_CYAN_BED);
+    public static final Item GLOWING_LIGHT_BLUE_BED = registerBed(BlockRegistry.GLOWING_LIGHT_BLUE_BED);
+    public static final Item GLOWING_BLUE_BED = registerBed(BlockRegistry.GLOWING_BLUE_BED);
+    public static final Item GLOWING_PURPLE_BED = registerBed(BlockRegistry.GLOWING_PURPLE_BED);
+    public static final Item GLOWING_MAGENTA_BED = registerBed(BlockRegistry.GLOWING_MAGENTA_BED);
+    public static final Item GLOWING_PINK_BED = registerBed(BlockRegistry.GLOWING_PINK_BED);
+    public static final Item GLOWING_AMBER_BED = register(BlockRegistry.GLOWING_AMBER_BED);
+    public static final Item GLOWING_AQUA_BED = register(BlockRegistry.GLOWING_AQUA_BED);
+    public static final Item GLOWING_INDIGO_BED = register(BlockRegistry.GLOWING_INDIGO_BED);
+    public static final Item GLOWING_MAROON_BED = register(BlockRegistry.GLOWING_MAROON_BED);
+
+    public static final Item GLOWING_WHITE_BANNER = registerBanner(BlockRegistry.GLOWING_WHITE_BANNER, BlockRegistry.GLOWING_WHITE_WALL_BANNER);
+    public static final Item GLOWING_LIGHT_GRAY_BANNER = registerBanner(BlockRegistry.GLOWING_LIGHT_GRAY_BANNER, BlockRegistry.GLOWING_LIGHT_GRAY_WALL_BANNER);
+    public static final Item GLOWING_GRAY_BANNER = registerBanner(BlockRegistry.GLOWING_GRAY_BANNER, BlockRegistry.GLOWING_GRAY_WALL_BANNER);
+    public static final Item GLOWING_BLACK_BANNER = registerBanner(BlockRegistry.GLOWING_BLACK_BANNER, BlockRegistry.GLOWING_BLACK_WALL_BANNER);
+    public static final Item GLOWING_BROWN_BANNER = registerBanner(BlockRegistry.GLOWING_BROWN_BANNER, BlockRegistry.GLOWING_BROWN_WALL_BANNER);
+    public static final Item GLOWING_RED_BANNER = registerBanner(BlockRegistry.GLOWING_RED_BANNER, BlockRegistry.GLOWING_RED_WALL_BANNER);
+    public static final Item GLOWING_ORANGE_BANNER = registerBanner(BlockRegistry.GLOWING_ORANGE_BANNER, BlockRegistry.GLOWING_ORANGE_WALL_BANNER);
+    public static final Item GLOWING_YELLOW_BANNER = registerBanner(BlockRegistry.GLOWING_YELLOW_BANNER, BlockRegistry.GLOWING_YELLOW_WALL_BANNER);
+    public static final Item GLOWING_LIME_BANNER = registerBanner(BlockRegistry.GLOWING_LIME_BANNER, BlockRegistry.GLOWING_LIME_WALL_BANNER);
+    public static final Item GLOWING_GREEN_BANNER = registerBanner(BlockRegistry.GLOWING_GREEN_BANNER, BlockRegistry.GLOWING_GREEN_WALL_BANNER);
+    public static final Item GLOWING_CYAN_BANNER = registerBanner(BlockRegistry.GLOWING_CYAN_BANNER, BlockRegistry.GLOWING_CYAN_WALL_BANNER);
+    public static final Item GLOWING_LIGHT_BLUE_BANNER = registerBanner(BlockRegistry.GLOWING_LIGHT_BLUE_BANNER, BlockRegistry.GLOWING_LIGHT_BLUE_WALL_BANNER);
+    public static final Item GLOWING_BLUE_BANNER = registerBanner(BlockRegistry.GLOWING_BLUE_BANNER, BlockRegistry.GLOWING_BLUE_WALL_BANNER);
+    public static final Item GLOWING_PURPLE_BANNER = registerBanner(BlockRegistry.GLOWING_PURPLE_BANNER, BlockRegistry.GLOWING_PURPLE_WALL_BANNER);
+    public static final Item GLOWING_MAGENTA_BANNER = registerBanner(BlockRegistry.GLOWING_MAGENTA_BANNER, BlockRegistry.GLOWING_MAGENTA_WALL_BANNER);
+    public static final Item GLOWING_PINK_BANNER = registerBanner(BlockRegistry.GLOWING_PINK_BANNER, BlockRegistry.GLOWING_PINK_WALL_BANNER);
+    public static final Item GLOWING_AMBER_BANNER = registerBanner(BlockRegistry.GLOWING_AMBER_BANNER, BlockRegistry.GLOWING_AMBER_WALL_BANNER);
+    public static final Item GLOWING_AQUA_BANNER = registerBanner(BlockRegistry.GLOWING_AQUA_BANNER, BlockRegistry.GLOWING_AQUA_WALL_BANNER);
+    public static final Item GLOWING_INDIGO_BANNER = registerBanner(BlockRegistry.GLOWING_INDIGO_BANNER, BlockRegistry.GLOWING_INDIGO_WALL_BANNER);
+    public static final Item GLOWING_MAROON_BANNER = registerBanner(BlockRegistry.GLOWING_MAROON_BANNER, BlockRegistry.GLOWING_MAROON_WALL_BANNER);
+
+    public static final Item AMBER_BANNER = registerBanner(BlockRegistry.AMBER_BANNER, BlockRegistry.AMBER_WALL_BANNER);
+    public static final Item AQUA_BANNER = registerBanner(BlockRegistry.AQUA_BANNER, BlockRegistry.AQUA_WALL_BANNER);
+    public static final Item INDIGO_BANNER = registerBanner(BlockRegistry.INDIGO_BANNER, BlockRegistry.INDIGO_WALL_BANNER);
+    public static final Item MAROON_BANNER = registerBanner(BlockRegistry.MAROON_BANNER, BlockRegistry.MAROON_WALL_BANNER);
 
     public static Item register(String id, Item.Properties settings) {
         return register(keyOf(id), Item::new, settings);
@@ -528,5 +650,18 @@ public class ItemRegistry {
         return register(
                 ResourceKey.create(Registries.ITEM, EntityType.getKey(type).withSuffix("_spawn_egg")), SpawnEggItem::new, new Item.Properties().spawnEgg(type)
         );
+    }
+    private static Item registerCarpet(Block carpet, DyeColor color) {
+        return register(carpet, (block, settings) -> new BlockItem(block, settings.component(DataComponents.EQUIPPABLE, Equippable.llamaSwag(color))));
+    }
+    private static Item registerBed(Block block) {
+        return register(block, BedItem::new, (new Item.Properties()).stacksTo(1));
+    }
+    private static Item registerBanner(Block banner, Block wallBanner) {
+        return register(banner,
+                (block, settings) -> new BannerItem(block, wallBanner, settings),
+                (new Item.Properties()).stacksTo(16)
+                        .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY));
+
     }
 }

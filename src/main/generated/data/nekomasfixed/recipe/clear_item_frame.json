@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:item_frame",
+    "minecraft:phantom_membrane"
+  ],
+  "result": {
+    "id": "nekomasfixed:clear_item_frame"
+  }
+}

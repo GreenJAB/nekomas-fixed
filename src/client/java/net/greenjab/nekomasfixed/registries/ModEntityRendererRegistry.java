@@ -4,6 +4,7 @@ import net.greenjab.nekomasfixed.registry.registries.EntityTypeRegistry;
 import net.greenjab.nekomasfixed.render.entity.*;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ItemFrameRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 public class ModEntityRendererRegistry {
@@ -54,5 +55,6 @@ public class ModEntityRendererRegistry {
         EntityRenderers.register(EntityTypeRegistry.DERELICT, DerelictRenderer::new);
         EntityRenderers.register(EntityTypeRegistry.RIME, RimeRenderer::new);
 
+        EntityRenderers.register(EntityTypeRegistry.CLEAR_ITEM_FRAME, ItemFrameRenderer::new);
     }
 }

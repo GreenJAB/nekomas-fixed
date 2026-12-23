@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dye_glowing_bed",
+  "ingredients": [
+    "nekomasfixed:indigo_dye",
+    "#nekomasfixed:glowing_beds"
+  ],
+  "result": {
+    "id": "nekomasfixed:indigo_bed"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dye_glowing_wool_carpet",
+  "ingredients": [
+    "nekomasfixed:aqua_dye",
+    "#nekomasfixed:glowing_wool_carpets"
+  ],
+  "result": {
+    "id": "nekomasfixed:aqua_carpet"
+  }
+}

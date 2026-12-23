@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "#": "nekomasfixed:indigo_wool",
     "S": "minecraft:stick"

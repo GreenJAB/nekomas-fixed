@@ -3,7 +3,7 @@
   "criteria": {
     "make_trim_glow": {
       "conditions": {
-        "recipe_id": "ectolum:glowing_smithing"
+        "recipe_id": "nekomasfixed:glowing_smithing"
       },
       "trigger": "minecraft:recipe_crafted"
     }
@@ -11,17 +11,17 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.ectolum.adventure.make_trim_glow.description"
+      "translate": "advancements.nekomasfixed.adventure.make_trim_glow.description"
     },
     "frame": "task",
     "hidden": false,
     "icon": {
       "id": "minecraft:netherite_chestplate",
-      "components": {"trim": {"material": "diamond", "pattern": "dune"}, "ectolum:echoing_layers": [{"glowing": true}]}
+      "components": {"trim": {"material": "diamond", "pattern": "dune"}, "minecraft:echoing_layers": [{"glowing": true}]}
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.ectolum.adventure.make_trim_glow.title"
+      "translate": "advancements.nekomasfixed.adventure.make_trim_glow.title"
     }
   },
   "requirements": [

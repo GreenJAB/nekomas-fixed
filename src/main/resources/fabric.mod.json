@@ -26,7 +26,7 @@
 			"net.greenjab.nekomasfixed.NekomasFixedDataGenerator"
 		],
 		"jei_mod_plugin": [
-			"com.greenjab.nekomasfixed.jei.Plugin"
+			"net.greenjab.nekomasfixed.integration.jei.Plugin"
 		]
 	},
 	"mixins": [

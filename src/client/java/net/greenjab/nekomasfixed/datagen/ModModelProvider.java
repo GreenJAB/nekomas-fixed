@@ -1,23 +1,38 @@
 package net.greenjab.nekomasfixed.datagen;
 
+import com.mojang.math.Transformation;
+import net.greenjab.nekomasfixed.NekomasFixed;
+import net.greenjab.nekomasfixed.util.EctolumBlockDyeMap;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
-import net.greenjab.nekomasfixed.render.block.item.TerracottaDecoratedPotSpecialRenderer;
-import net.minecraft.client.data.*;
+import net.greenjab.nekomasfixed.util.ExtraDyes;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
+import net.minecraft.client.renderer.blockentity.BedRenderer;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.special.BannerSpecialRenderer;
+import net.minecraft.client.renderer.special.BedSpecialRenderer;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3f;
 import org.jspecify.annotations.NonNull;
-
-import java.util.Optional;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
@@ -113,6 +128,36 @@ public class ModModelProvider extends FabricModelProvider {
         registerWall(blockStateModelGenerator, BlockRegistry.AQUA_BRICKS, BlockRegistry.AQUA_BRICK_WALL);
         registerWall(blockStateModelGenerator, BlockRegistry.INDIGO_BRICKS, BlockRegistry.INDIGO_BRICK_WALL);
         registerWall(blockStateModelGenerator, BlockRegistry.MAROON_BRICKS, BlockRegistry.MAROON_BRICK_WALL);
+
+        EctolumBlockDyeMap.GLOWING_WOOL.forEach((color, block) ->
+                registerParentedWithItem(blockStateModelGenerator, EctolumBlockDyeMap.WOOL.get(color), block));
+        EctolumBlockDyeMap.GLOWING_CARPET.forEach((color, block) ->
+                registerParentedWithItem(blockStateModelGenerator, EctolumBlockDyeMap.CARPET.get(color), block));
+        EctolumBlockDyeMap.GLOWING_SPOTTED_WOOL.forEach((color, block) ->
+                registerParentedWithItem(blockStateModelGenerator, EctolumBlockDyeMap.SPOTTED_WOOL.get(color), block));
+        EctolumBlockDyeMap.GLOWING_SPOTTED_CARPET.forEach((color, block) ->
+                registerParentedWithItem(blockStateModelGenerator, EctolumBlockDyeMap.SPOTTED_CARPET.get(color), block));
+        EctolumBlockDyeMap.GLOWING_BANNER.forEach((color, block) -> {
+            registerParented(blockStateModelGenerator, ModelLocationUtils.decorateBlockModelLocation("banner"), block);
+            Item item = block.asItem();
+            Identifier itemModel = ModelLocationUtils.decorateItemModelLocation("template_banner");
+            blockStateModelGenerator.itemModelOutput.accept(item, ItemModelUtils.specialModel(itemModel, BannerRenderer.TRANSFORMATIONS.freeTransformations(0), new BannerSpecialRenderer.Unbaked(color, BannerBlock.AttachmentType.GROUND)));
+        });
+        EctolumBlockDyeMap.GLOWING_WALL_BANNER.forEach((color, block) -> {
+            registerParented(blockStateModelGenerator, ModelLocationUtils.decorateBlockModelLocation("banner"), block);
+        });
+
+        EctolumBlockDyeMap.GLOWING_BED.forEach((color, block) -> {
+            registerParented(blockStateModelGenerator, ModelLocationUtils.decorateBlockModelLocation("bed"), block);
+            Item item = block.asItem();
+            Item parent = EctolumBlockDyeMap.BED.get(color).asItem();
+            Identifier parentModel = ModelLocationUtils.getModelLocation(parent);
+            Transformation headTransformation = BedRenderer.modelTransform(Direction.SOUTH);
+            ItemModel.Unbaked headPart = ItemModelUtils.specialModel(parentModel, headTransformation, new BedSpecialRenderer.Unbaked(getSprite(color), BedPart.HEAD));
+            Transformation footTransformation = (new Transformation(new Vector3f(0.0F, 0.0F, -1.0F), null, null, null)).compose(headTransformation);
+            ItemModel.Unbaked footPart = ItemModelUtils.specialModel(parentModel, footTransformation, new BedSpecialRenderer.Unbaked(getSprite(color), BedPart.FOOT));
+            blockStateModelGenerator.itemModelOutput.accept(item, ItemModelUtils.composite(headPart, footPart));
+        });
     }
 
 
@@ -170,4 +215,32 @@ public class ModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.registerSimpleItemModel(wall, identifier);
     }
 
+    public void registerParentedWithItem(@NotNull BlockModelGenerators blockStateModelGenerator, Block parent, Block block) {
+        registerParented(blockStateModelGenerator, ModelLocationUtils.getModelLocation(parent), block);
+        blockStateModelGenerator.registerSimpleItemModel(block, ModelLocationUtils.getModelLocation(parent));
+    }
+
+    /**
+     * Registers block_state same as provided parent block
+     */
+    public void registerParented(@NotNull BlockModelGenerators blockStateModelGenerator, Identifier parent, Block block) {
+        blockStateModelGenerator.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(
+                        block,
+                        new MultiVariant(WeightedList.of(new Variant(parent)))
+                )
+        );
+    }
+
+    public Identifier getSprite(DyeColor color) {
+        if (
+                color == ExtraDyes.AMBER ||
+                color == ExtraDyes.AQUA ||
+                color == ExtraDyes.INDIGO ||
+                color == ExtraDyes.MAROON
+        ) {
+            return NekomasFixed.id(color.getName());
+        }
+        return Sheets.colorToResourceSprite(color);
+    }
 }

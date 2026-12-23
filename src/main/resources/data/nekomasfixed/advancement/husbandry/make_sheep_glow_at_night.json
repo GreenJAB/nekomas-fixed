@@ -1,5 +1,5 @@
 {
-  "parent": "ectolum:husbandry/make_banner_glow_in_daylight",
+  "parent": "nekomasfixed:husbandry/make_banner_glow_in_daylight",
   "criteria": {
     "make_sheep_glow_at_night": {
       "trigger": "minecraft:player_interacted_with_entity",
@@ -33,7 +33,7 @@
   "display": {
     "announce_to_chat": true,
     "description": {
-      "translate": "advancements.ectolum.husbandry.make_sheep_glow_at_night.description"
+      "translate": "advancements.nekomasfixed.husbandry.make_sheep_glow_at_night.description"
     },
     "frame": "task",
     "hidden": false,
@@ -42,7 +42,7 @@
     },
     "show_toast": true,
     "title": {
-      "translate": "advancements.ectolum.husbandry.make_sheep_glow_at_night.title"
+      "translate": "advancements.nekomasfixed.husbandry.make_sheep_glow_at_night.title"
     }
   },
   "requirements": [

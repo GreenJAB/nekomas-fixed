@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "glowing_spotted_carpet",
+  "key": {
+    "w": "nekomasfixed:glowing_spotted_white_wool"
+  },
+  "pattern": [
+    "ww"
+  ],
+  "result": {
+    "count": 3,
+    "id": "nekomasfixed:glowing_spotted_white_carpet"
+  }
+}
