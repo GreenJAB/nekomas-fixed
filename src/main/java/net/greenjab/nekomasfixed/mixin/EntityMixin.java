@@ -2,7 +2,7 @@ package net.greenjab.nekomasfixed.mixin;
 
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
-import net.greenjab.nekomasfixed.util.SpottedSheepAccess;
+import net.greenjab.nekomasfixed.target_access.SheepAccess;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -30,7 +30,7 @@ public abstract class EntityMixin {
             at = @At("HEAD"),argsOnly = true)
     private ItemStack replaceSpottedSheepDrops(ItemStack itemStack) {
         if ((Object) this instanceof Sheep sheep) {
-            if (((SpottedSheepAccess) sheep).nekomasfixed$isSpotted()) {
+            if (((SheepAccess) sheep).nekomasfixed$isSpotted()) {
                 Item replacementItem = this.getSpottedWoolItem(itemStack.getItem());
                 if (replacementItem != null) return new ItemStack(replacementItem, itemStack.getCount());
             }

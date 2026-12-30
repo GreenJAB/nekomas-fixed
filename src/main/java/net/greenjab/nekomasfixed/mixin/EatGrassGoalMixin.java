@@ -2,7 +2,7 @@ package net.greenjab.nekomasfixed.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.greenjab.nekomasfixed.util.SpottedSheepAccess;
+import net.greenjab.nekomasfixed.target_access.SheepAccess;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.EatBlockGoal;
 import net.minecraft.world.entity.animal.sheep.Sheep;
@@ -29,10 +29,10 @@ public abstract class EatGrassGoalMixin {
     private boolean eatMycelium(BlockState instance, Object o, Operation<Boolean> original) {
         if (mob instanceof Sheep sheep) {
             if (instance.is(Blocks.MYCELIUM)) {
-                if (sheep.isSheared()) ((SpottedSheepAccess) sheep).nekomasfixed$setSpotted(true);
+                if (sheep.isSheared()) ((SheepAccess) sheep).nekomasfixed$setSpotted(true);
                 return true;
             } else {
-                if (sheep.isSheared()) ((SpottedSheepAccess) sheep).nekomasfixed$setSpotted(false);
+                if (sheep.isSheared()) ((SheepAccess) sheep).nekomasfixed$setSpotted(false);
             }
         }
         return original.call(instance, o);

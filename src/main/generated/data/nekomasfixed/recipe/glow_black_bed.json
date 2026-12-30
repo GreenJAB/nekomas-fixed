@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "light_bed",
+  "ingredients": [
+    "minecraft:glow_ink_sac",
+    "minecraft:black_bed"
+  ],
+  "result": {
+    "id": "nekomasfixed:glowing_black_bed"
+  }
+}

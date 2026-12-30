@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "glowing_banner",
+  "key": {
+    "/": "minecraft:stick",
+    "w": "nekomasfixed:glowing_cyan_wool"
+  },
+  "pattern": [
+    "www",
+    "www",
+    " / "
+  ],
+  "result": {
+    "id": "nekomasfixed:glowing_cyan_banner"
+  }
+}

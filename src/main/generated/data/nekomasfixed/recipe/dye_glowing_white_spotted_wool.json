@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "dye_glowing_spotted_wool",
+  "ingredients": [
+    "minecraft:white_dye",
+    "#nekomasfixed:glowing_spotted_wool"
+  ],
+  "result": {
+    "id": "nekomasfixed:white_spotted_wool"
+  }
+}

@@ -32,6 +32,20 @@
     "defaultRequire": 1
   },
   "mixins": [
-    "IllagerModelMixin"
+    "AbstractSignRendererMixin",
+    "BakedQuad$MaterialInfoMixin",
+    "BannerRendererMixin",
+    "BannerRenderStateMixin",
+    "BlockModelRenderStateMixin",
+    "BlockStateDefinitionsMixin",
+    "DecoratedPotRendererMixin",
+    "DecoratedPotRenderStateMixin",
+    "IllagerModelMixin",
+    "ItemFrameRendererMixin",
+    "ItemFrameRenderStateMixin",
+    "ItemModelResolverMixin",
+    "ShieldSpecialRendererMixin",
+    "SignRenderStateMixin",
+    "accessor.ItemRenderStateAccessor"
   ]
 }

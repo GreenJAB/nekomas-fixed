@@ -1,11 +1,18 @@
 package net.greenjab.nekomasfixed.registry.registries;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.greenjab.nekomasfixed.util.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+
+import java.util.List;
+import java.util.Map;
 
 public class ItemGroupRegistry {
 
@@ -30,6 +37,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.ENDERMAN_HEAD);
                         entries.accept(ItemRegistry.REDSTONE_STRIKER);
                         entries.accept(ItemRegistry.GLOW_TORCH);
+                        entries.accept(ItemRegistry.CLEAR_ITEM_FRAME);
                         entries.accept(ItemRegistry.TARGET_DUMMY);
                         entries.accept(ItemRegistry.TURTLE_CHESTPLATE);
                         entries.accept(ItemRegistry.TURTLE_LEGGINGS);
@@ -208,116 +216,21 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.INDIGO_HARNESS);
                         entries.accept(ItemRegistry.MAROON_HARNESS);
 
+                        entries.accept(ItemRegistry.AMBER_BANNER);
+                        entries.accept(ItemRegistry.AQUA_BANNER);
+                        entries.accept(ItemRegistry.INDIGO_BANNER);
+                        entries.accept(ItemRegistry.MAROON_BANNER);
+
                         entries.accept(ItemRegistry.AMBER_DYE);
                         entries.accept(ItemRegistry.AQUA_DYE);
                         entries.accept(ItemRegistry.INDIGO_DYE);
                         entries.accept(ItemRegistry.MAROON_DYE);
 
-
-                        entries.accept(ItemRegistry.WHITE_DYED_BRUSH);
-                        entries.accept(ItemRegistry.LIGHT_GRAY_DYED_BRUSH);
-                        entries.accept(ItemRegistry.GRAY_DYED_BRUSH);
-                        entries.accept(ItemRegistry.BLACK_DYED_BRUSH);
-                        entries.accept(ItemRegistry.BROWN_DYED_BRUSH);
-                        entries.accept(ItemRegistry.RED_DYED_BRUSH);
-                        entries.accept(ItemRegistry.ORANGE_DYED_BRUSH);
-                        entries.accept(ItemRegistry.YELLOW_DYED_BRUSH);
-                        entries.accept(ItemRegistry.LIME_DYED_BRUSH);
-                        entries.accept(ItemRegistry.GREEN_DYED_BRUSH);
-                        entries.accept(ItemRegistry.CYAN_DYED_BRUSH);
-                        entries.accept(ItemRegistry.LIGHT_BLUE_DYED_BRUSH);
-                        entries.accept(ItemRegistry.BLUE_DYED_BRUSH);
-                        entries.accept(ItemRegistry.PURPLE_DYED_BRUSH);
-                        entries.accept(ItemRegistry.MAGENTA_DYED_BRUSH);
-                        entries.accept(ItemRegistry.PINK_DYED_BRUSH);
-                        entries.accept(ItemRegistry.AMBER_DYED_BRUSH);
-                        entries.accept(ItemRegistry.AQUA_DYED_BRUSH);
-                        entries.accept(ItemRegistry.INDIGO_DYED_BRUSH);
-                        entries.accept(ItemRegistry.MAROON_DYED_BRUSH);
-
-                        entries.accept(ItemRegistry.WHITE_BRICKS);
-                        entries.accept(ItemRegistry.LIGHT_GRAY_BRICKS);
-                        entries.accept(ItemRegistry.GRAY_BRICKS);
-                        entries.accept(ItemRegistry.BLACK_BRICKS);
-                        entries.accept(ItemRegistry.BROWN_BRICKS);
-                        entries.accept(ItemRegistry.RED_BRICKS);
-                        entries.accept(ItemRegistry.ORANGE_BRICKS);
-                        entries.accept(ItemRegistry.YELLOW_BRICKS);
-                        entries.accept(ItemRegistry.LIME_BRICKS);
-                        entries.accept(ItemRegistry.GREEN_BRICKS);
-                        entries.accept(ItemRegistry.CYAN_BRICKS);
-                        entries.accept(ItemRegistry.LIGHT_BLUE_BRICKS);
-                        entries.accept(ItemRegistry.BLUE_BRICKS);
-                        entries.accept(ItemRegistry.PURPLE_BRICKS);
-                        entries.accept(ItemRegistry.MAGENTA_BRICKS);
-                        entries.accept(ItemRegistry.PINK_BRICKS);
-                        entries.accept(ItemRegistry.AMBER_BRICKS);
-                        entries.accept(ItemRegistry.AQUA_BRICKS);
-                        entries.accept(ItemRegistry.INDIGO_BRICKS);
-                        entries.accept(ItemRegistry.MAROON_BRICKS);
-
-                        entries.accept(ItemRegistry.WHITE_BRICK_SLAB);
-                        entries.accept(ItemRegistry.LIGHT_GRAY_BRICK_SLAB);
-                        entries.accept(ItemRegistry.GRAY_BRICK_SLAB);
-                        entries.accept(ItemRegistry.BLACK_BRICK_SLAB);
-                        entries.accept(ItemRegistry.BROWN_BRICK_SLAB);
-                        entries.accept(ItemRegistry.RED_BRICK_SLAB);
-                        entries.accept(ItemRegistry.ORANGE_BRICK_SLAB);
-                        entries.accept(ItemRegistry.YELLOW_BRICK_SLAB);
-                        entries.accept(ItemRegistry.LIME_BRICK_SLAB);
-                        entries.accept(ItemRegistry.GREEN_BRICK_SLAB);
-                        entries.accept(ItemRegistry.CYAN_BRICK_SLAB);
-                        entries.accept(ItemRegistry.LIGHT_BLUE_BRICK_SLAB);
-                        entries.accept(ItemRegistry.BLUE_BRICK_SLAB);
-                        entries.accept(ItemRegistry.PURPLE_BRICK_SLAB);
-                        entries.accept(ItemRegistry.MAGENTA_BRICK_SLAB);
-                        entries.accept(ItemRegistry.PINK_BRICK_SLAB);
-                        entries.accept(ItemRegistry.AMBER_BRICK_SLAB);
-                        entries.accept(ItemRegistry.AQUA_BRICK_SLAB);
-                        entries.accept(ItemRegistry.INDIGO_BRICK_SLAB);
-                        entries.accept(ItemRegistry.MAROON_BRICK_SLAB);
-
-                        entries.accept(ItemRegistry.WHITE_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.LIGHT_GRAY_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.GRAY_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.BLACK_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.BROWN_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.RED_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.ORANGE_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.YELLOW_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.LIME_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.GREEN_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.CYAN_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.LIGHT_BLUE_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.BLUE_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.PURPLE_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.MAGENTA_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.PINK_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.AMBER_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.AQUA_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.INDIGO_BRICK_STAIRS);
-                        entries.accept(ItemRegistry.MAROON_BRICK_STAIRS);
-
-                        entries.accept(ItemRegistry.WHITE_BRICK_WALL);
-                        entries.accept(ItemRegistry.LIGHT_GRAY_BRICK_WALL);
-                        entries.accept(ItemRegistry.GRAY_BRICK_WALL);
-                        entries.accept(ItemRegistry.BLACK_BRICK_WALL);
-                        entries.accept(ItemRegistry.BROWN_BRICK_WALL);
-                        entries.accept(ItemRegistry.RED_BRICK_WALL);
-                        entries.accept(ItemRegistry.ORANGE_BRICK_WALL);
-                        entries.accept(ItemRegistry.YELLOW_BRICK_WALL);
-                        entries.accept(ItemRegistry.LIME_BRICK_WALL);
-                        entries.accept(ItemRegistry.GREEN_BRICK_WALL);
-                        entries.accept(ItemRegistry.CYAN_BRICK_WALL);
-                        entries.accept(ItemRegistry.LIGHT_BLUE_BRICK_WALL);
-                        entries.accept(ItemRegistry.BLUE_BRICK_WALL);
-                        entries.accept(ItemRegistry.PURPLE_BRICK_WALL);
-                        entries.accept(ItemRegistry.MAGENTA_BRICK_WALL);
-                        entries.accept(ItemRegistry.PINK_BRICK_WALL);
-                        entries.accept(ItemRegistry.AMBER_BRICK_WALL);
-                        entries.accept(ItemRegistry.AQUA_BRICK_WALL);
-                        entries.accept(ItemRegistry.INDIGO_BRICK_WALL);
-                        entries.accept(ItemRegistry.MAROON_BRICK_WALL);
+                        entries.acceptAll(orderDyedItems(EctolumItemDyeMap.BRUSH));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.BRICKS));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.BRICK_SLAB));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.BRICK_STAIRS));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.BRICK_WALL));
                         
 
                         entries.accept(ItemRegistry.CLEAR_FROGLIGHT);
@@ -338,48 +251,40 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.THULIAN_FROGLIGHT);
                         entries.accept(ItemRegistry.SAKURA_FROGLIGHT);
 
-                        entries.accept(ItemRegistry.WHITE_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.LIGHT_GRAY_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.GRAY_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.BLACK_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.BROWN_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.RED_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.ORANGE_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.YELLOW_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.LIME_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.GREEN_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.CYAN_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.LIGHT_BLUE_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.BLUE_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.PURPLE_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.MAGENTA_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.PINK_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.AMBER_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.AQUA_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.INDIGO_SPOTTED_WOOL);
-                        entries.accept(ItemRegistry.MAROON_SPOTTED_WOOL);
-
-                        entries.accept(ItemRegistry.WHITE_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.LIGHT_GRAY_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.GRAY_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.BLACK_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.BROWN_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.RED_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.ORANGE_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.YELLOW_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.LIME_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.GREEN_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.CYAN_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.LIGHT_BLUE_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.BLUE_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.PURPLE_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.MAGENTA_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.PINK_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.AMBER_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.AQUA_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.INDIGO_SPOTTED_CARPET);
-                        entries.accept(ItemRegistry.MAROON_SPOTTED_CARPET);
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.SPOTTED_WOOL));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.SPOTTED_CARPET));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.GLOWING_WOOL));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.GLOWING_CARPET));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.GLOWING_SPOTTED_WOOL));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.GLOWING_SPOTTED_CARPET));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.GLOWING_BED));
+                        entries.acceptAll(orderDyedItems(EctolumBlockDyeMap.GLOWING_BANNER));
                     }).build();
+
+    private static List<ItemStack> orderDyedItems(Map<DyeColor, ? extends ItemLike> map) {
+        return List.of(
+                new ItemStack(map.get(DyeColor.WHITE)),
+                new ItemStack(map.get(DyeColor.LIGHT_GRAY)),
+                new ItemStack(map.get(DyeColor.GRAY)),
+                new ItemStack(map.get(DyeColor.BLACK)),
+                new ItemStack(map.get(DyeColor.BROWN)),
+                new ItemStack(map.get(DyeColor.RED)),
+                new ItemStack(map.get(DyeColor.ORANGE)),
+                new ItemStack(map.get(DyeColor.YELLOW)),
+                new ItemStack(map.get(DyeColor.LIME)),
+                new ItemStack(map.get(DyeColor.GREEN)),
+                new ItemStack(map.get(DyeColor.CYAN)),
+                new ItemStack(map.get(DyeColor.LIGHT_BLUE)),
+                new ItemStack(map.get(DyeColor.BLUE)),
+                new ItemStack(map.get(DyeColor.PURPLE)),
+                new ItemStack(map.get(DyeColor.MAGENTA)),
+                new ItemStack(map.get(DyeColor.PINK)),
+                new ItemStack(map.get(ExtraDyes.AMBER)),
+                new ItemStack(map.get(ExtraDyes.AQUA)),
+                new ItemStack(map.get(ExtraDyes.INDIGO)),
+                new ItemStack(map.get(ExtraDyes.MAROON))
+        );
+    }
 
     public static void registerItemGroup() {
         System.out.println("register ItemGroup");

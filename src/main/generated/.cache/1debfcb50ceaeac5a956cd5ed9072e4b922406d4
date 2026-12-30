@@ -1,17 +1,23 @@
-// 1.21.11	-999999999-01-01T00:00:00	Nekomas Fixed Minecraft/Tags for minecraft:block
-dc66709a9f7c6746fd97a3e465fc4656eb876b05 data/minecraft/tags/block/slabs.json
-32fc3aeb40dde7152028df199a283b2b19dbc85b data/minecraft/tags/block/stairs.json
-ab585463eabec5a572000f58a11101ea2ec0c31f data/minecraft/tags/block/walls.json
-160587fd196e71aefb1bb5c3b2aebb5cd76d33ab data/nekomasfixed/tags/block/can_be_dyed_with_brush.json
+// 26.1.2	-999999999-01-01T00:00:00	Nekomas Fixed Minecraft/Tags for minecraft:block
+621c59b4d33a0cceafda11100cf87b41de7a6823 data/minecraft/tags/block/banners.json
+f9479c10c7df98b0cf7fac35769141e9e9193072 data/nekomasfixed/tags/block/can_be_dyed_with_brush.json
 5d327ebedc30c5df3d1585f6e8d78052745d48d9 data/nekomasfixed/tags/block/concrete_powders.json
 2506dff323c1a71bab7c0ec4cbf10a9cab6f346b data/nekomasfixed/tags/block/concretes.json
 dc66709a9f7c6746fd97a3e465fc4656eb876b05 data/nekomasfixed/tags/block/dyed_brick_slabs.json
 32fc3aeb40dde7152028df199a283b2b19dbc85b data/nekomasfixed/tags/block/dyed_brick_stairs.json
 ab585463eabec5a572000f58a11101ea2ec0c31f data/nekomasfixed/tags/block/dyed_brick_walls.json
 64ed10adf08214781495bbb198308b11bb18985e data/nekomasfixed/tags/block/dyed_bricks.json
-059cbc49daf66467891ffb9ee9dc91f470d30c8d data/nekomasfixed/tags/block/froglights.json
+2e260c94bdb59a39f0b6dcc0c9595a157aa46bee data/nekomasfixed/tags/block/froglights.json
 773c30f7142728ede9c78dcff866611d882b308a data/nekomasfixed/tags/block/glazed_terracottas.json
+d0f8d7cede9b4bbe2913afb46480ed189c250d8a data/nekomasfixed/tags/block/glowing_banners.json
+addf71e8fd960ec3658035c5314d07c805021639 data/nekomasfixed/tags/block/glowing_beds.json
+033ab97c1f68b9360501440d79b3a6c119367a59 data/nekomasfixed/tags/block/glowing_spotted_wool.json
+ceccc52eefd13130dc9ba7f879af2daaac8805e5 data/nekomasfixed/tags/block/glowing_spotted_wool_carpets.json
+875214f659fec17686c3cc917e8a9f577ca3b506 data/nekomasfixed/tags/block/glowing_wall_banners.json
+cf76ac2e15ed016d919e7fa95455fc88b1bff5f2 data/nekomasfixed/tags/block/glowing_wool.json
+5ae57fca28c45c8beb67b2549c48470ba29ec7ed data/nekomasfixed/tags/block/glowing_wool_carpets.json
 f73e41c1264148ca3b490e5491dbcf14ee272ad1 data/nekomasfixed/tags/block/spotted_carpets.json
 3d0f841cf8a65990db78c3fc0e28e31b8c670783 data/nekomasfixed/tags/block/spotted_wools.json
 d80bbc066a147edf4387ddc05419baa947b91490 data/nekomasfixed/tags/block/stained_glass_panes.json
 52666c5253ade4f7e7f0d82dd0f86eb82cb6083e data/nekomasfixed/tags/block/stained_glasses.json
+08f8599b4c8cdb4782ef03aa750815b1e7bf349a data/nekomasfixed/tags/block/torches.json

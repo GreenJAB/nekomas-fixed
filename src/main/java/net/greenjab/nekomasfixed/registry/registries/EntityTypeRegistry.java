@@ -108,7 +108,10 @@ public class EntityTypeRegistry {
     public static final EntityType<Drenched> DRENCHED = register("drenched",
             EntityType.Builder.of(Drenched::new, MobCategory.MONSTER)
                     .sized(0.6f, 1.99f).notInPeaceful());
-
+    public static final EntityType<ClearItemFrameEntity> CLEAR_ITEM_FRAME = register("clear_item_frame",
+            EntityType.Builder.<ClearItemFrameEntity>of(ClearItemFrameEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE)
+    );
 
 
     private static <T extends Entity> EntityType<T> register(String id, EntityType.Builder<T> type) {

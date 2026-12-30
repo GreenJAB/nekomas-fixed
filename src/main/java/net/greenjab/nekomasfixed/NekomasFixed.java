@@ -3,6 +3,7 @@ package net.greenjab.nekomasfixed;
 import net.fabricmc.api.ModInitializer;
 import net.greenjab.nekomasfixed.network.SyncHandler;
 import net.greenjab.nekomasfixed.registry.block.cauldron.CauldronBehaviour;
+import net.greenjab.nekomasfixed.registry.registries.EntitySubPredicateTypeRegistry;
 import net.greenjab.nekomasfixed.registry.other.DyedBrushBehaviour;
 import net.greenjab.nekomasfixed.registry.registries.*;
 import net.greenjab.nekomasfixed.registry.worldgen.BiomeAdditions;
@@ -25,6 +26,8 @@ public class NekomasFixed implements ModInitializer {
 	public static final String NAMESPACE = "nekomasfixed";
 	public static final Logger LOGGER = LoggerFactory.getLogger(NAMESPACE);
 
+	public static final int ECHOING_LAYER_LIMIT = 8;
+
 	@Override
 	public void onInitialize() {
 		BlockRegistry.registerBlocks();
@@ -46,9 +49,13 @@ public class NekomasFixed implements ModInitializer {
 		SyncHandler.init();
 		CauldronBehaviour.register();
 		ScreenHandlerRegistry.registerScreenHandlers();
+		SoundRegistry.register();
+		EntitySubPredicateTypeRegistry.register();
 
 		BiomeAdditions.addSpawns();
 		LootTableAdditions.registerLootTableAdds();
+
+		BlockUseCallackRegistry.register();
 
 		ItemDyeMap.BRUSH.values().forEach(brush->DispenserBlock.registerBehavior(brush, new DyedBrushBehaviour()));
 

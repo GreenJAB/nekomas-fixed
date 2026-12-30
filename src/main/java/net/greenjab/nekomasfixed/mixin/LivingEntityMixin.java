@@ -6,12 +6,14 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.item.WildfireShieldItem;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
+import net.greenjab.nekomasfixed.target_access.SheepAccess;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -126,5 +128,13 @@ public abstract class LivingEntityMixin {
         } else {
             return 0.0F;
         }
+    }
+
+    @WrapOperation(method = "lambda$dropFromLootTable$0", at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/LivingEntity;spawnAtLocation(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"
+    ))
+    private ItemEntity swapWoolType(LivingEntity instance, ServerLevel level, ItemStack itemStack, Operation<ItemEntity> original) {
+        return original.call(instance, level, instance instanceof SheepAccess sheep ? sheep.nekomasfixed$getWool(itemStack) : itemStack);
     }
 }
